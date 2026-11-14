@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+:root {
+  /* Specification Color Palette Tokens */
+  --paper-ivory: #F5F0E7;       /* Main invitation paper */
+  --paper-cream: #EEE7DA;       /* Alternate paper sections */
+  --paper-light: #FAF7F0;       /* Highlighted paper areas */
+  --olive: #85866B;             /* Buttons, small accents, timeline markers */
+  --olive-dark: #696B55;        /* Hover and active states */
+  --ink: #49463E;               /* Main text */
+  --ink-soft: #777166;          /* Secondary text */
+  --taupe: #B7A991;             /* Fine lines and decorative details */
+
+  /* Soft dusty blue accent for social sharing */
+  --dusty-blue: #DDE5EB;
+  --dusty-blue-text: #4D6273;
+
+  /* Fonts */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-editorial-body: "Lora", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Great Vibes", "Alex Brush", cursive;
+  --font-devanagari: "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans), var(--font-devanagari);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans), var(--font-devanagari), system-ui, sans-serif;
+    background-color: #2D2A26;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #2D2A26;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  .font-body-serif {
+    font-family: var(--font-editorial-body), Georgia, serif;
+  }
+
+  .font-script {
+    font-family: var(--font-script), cursive;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic Handmade Cotton-Fibre Paper Texture Treatment */
+.paper-panel {
+  background-color: var(--paper-ivory);
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 80%),
+    radial-gradient(circle at 20% 80%, rgba(183, 169, 145, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(183, 169, 145, 0.06) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  box-shadow: 
+    0 4px 6px -1px rgba(40, 35, 30, 0.05),
+    0 10px 25px -3px rgba(40, 35, 30, 0.08),
+    0 25px 60px -12px rgba(25, 20, 15, 0.22);
+}
+
+.paper-card {
+  background-color: var(--paper-light);
+  border: 1px solid rgba(183, 169, 145, 0.35);
+}
+
+.paper-cream {
+  background-color: var(--paper-cream);
+}
+
+/* Specification Olive Pill Button */
+.btn-olive {
+  background-color: var(--olive);
+  color: #FAF7F0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(105, 107, 85, 0.2);
+}
+
+.btn-olive:hover {
+  background-color: var(--olive-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(105, 107, 85, 0.28);
+}
+
+.btn-olive:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   INVITATION THEME SHELL — shared by home & couple dashboard
+   ========================================================== */
+
+/* Charcoal photographic stage that invitation paper floats on */
+.invite-stage {
+  position: relative;
+  min-height: 100vh;
+  background-color: #262320;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(183, 169, 145, 0.14), transparent 60%),
+    radial-gradient(ellipse at 105% 105%, rgba(133, 134, 107, 0.1), transparent 55%),
+    linear-gradient(to bottom, #2b2825, #221f1c);
+  color: var(--ink);
+}
+
+.invite-stage-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.06;
+}
+
+.invite-stage-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 20%, transparent 30%, rgba(12, 10, 8, 0.55));
+}
+
+/* Soft-focus monochrome wedding photograph behind the home stage */
+.photo-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.photo-stage-image {
+  position: absolute;
+  inset: -12%;
+  background-image: url("/images/wedding-backdrop.jpg");
+  background-position: center 32%;
+  background-size: cover;
+  filter: grayscale(1) blur(20px) brightness(1.12) contrast(1.08);
+  transform: scale(1.06);
+  opacity: 1;
+}
+
+.photo-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      95% 75% at 50% 28%,
+      rgba(26, 23, 20, 0) 0%,
+      rgba(26, 23, 20, 0.28) 55%,
+      rgba(20, 18, 16, 0.78) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(30, 27, 24, 0.34) 0%,
+      rgba(30, 27, 24, 0.12) 40%,
+      rgba(24, 22, 20, 0.58) 100%
+    );
+}
+
+/* Large paper stationery sheet */
+.paper-sheet {
+  background-color: var(--paper-ivory);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  border-radius: 36px;
+  box-shadow:
+    0 4px 6px -1px rgba(25, 20, 15, 0.18),
+    0 24px 60px -12px rgba(15, 12, 9, 0.55);
+}
+
+/* Small tracked stationery label */
+.invite-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Thin taupe hairline */
+.invite-rule {
+  height: 1px;
+  background-color: rgba(183, 169, 145, 0.4);
+}
+
+/* Cream outline action on the dark stage */
+.btn-ivory-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(250, 247, 240, 0.35);
+  border-radius: 999px;
+  color: var(--paper-light);
+  background-color: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-ivory-ghost:hover {
+  border-color: rgba(250, 247, 240, 0.65);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* Serif headings everywhere inside the invitation-styled app surfaces */
+.invite-scope :is(h1, h2, h3):not(.font-script) {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+}
+
+/* Dark editorial ledger surface (couple dashboard) */
+.dashboard-dark {
+  color: var(--paper-light);
+}
+
+.dashboard-dark :is(input, select, textarea) {
+  color: var(--paper-light);
+  color-scheme: dark;
+}
+
+.dashboard-dark :is(input, select, textarea)::placeholder {
+  color: rgba(238, 231, 218, 0.35);
+}
+
+.dashboard-dark :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: #85866B;
+}
+
+.dashboard-dark select option {
+  background-color: #1e1b18;
+  color: var(--paper-light);
+}
+
+/* Restrained motion and gentle reveals */
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-left {
+  animation: panelReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-panel-right {
+  animation: panelReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+@keyframes subtleSlowScale {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-subtle-scale {
+  animation: subtleSlowScale 24s ease-in-out infinite;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-left,
+  .animate-panel-right,
+  .animate-subtle-scale {
+    animation: none !important;
+    transform: none !important;
+  }
+  .btn-olive:hover {
+    transform: none !important;
+  }
+}
