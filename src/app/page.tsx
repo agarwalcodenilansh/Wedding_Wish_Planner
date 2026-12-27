@@ -80,13 +80,13 @@ const FEATURES = [
   },
   {
     icon: Users,
-    title: "Guest list + travel details",
-    body: "Kaun kis side se hai, kitne log, khana kaisa, train/flight kab, pickup chahiye ya nahi — sab ek saaf list me, Excel ke jhanjhat bina.",
+    title: "Guest list, ek saaf jagah",
+    body: "Kaun kis side se hai, kitne log aayenge, khana kaisa — sab ek saaf list me, Excel ke jhanjhat bina. Travel / pickup details jald aa rahe hain (coming soon).",
   },
   {
     icon: BellRing,
-    title: "WhatsApp reminders (opt-in)",
-    body: "Guest khud haan bole tabhi reminder jaata hai — function se pehle samay aur jagah ki yaad. Spam nahi, sirf kaam ki baat.",
+    title: "WhatsApp reminders — coming soon",
+    body: "Guest ka opt-in aaj hi record ho jaata hai. Automatic WhatsApp reminders abhi ban rahe hain — jab launch honge, sirf haan bolne walon ko function se pehle samay aur jagah ki yaad jayegi. Spam nahi.",
   },
   {
     icon: Mail,
@@ -106,7 +106,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Ladkiwale / ladkewale privacy",
-    body: "Dono parivaaron ki list aur jaankari alag-alag surakshit. Kisko kya dikhega, ye couple tay karta hai.",
+    body: "Ladkiwale / ladkewale side-wise list, aur guest page par naam ya rakam dikhegi ya nahi — ye couple tay karta hai.",
   },
   {
     icon: Camera,
@@ -129,7 +129,7 @@ const STEPS = [
   {
     n: "3",
     title: "Sab automatic",
-    body: "RSVP, headcount, khana count, reminders aur shagun — dashboard par sab khud update hota rehta hai. Aap shaadi enjoy karo.",
+    body: "RSVP, har function ka headcount aur shagun — dashboard par sab khud update hota rehta hai. Aap shaadi enjoy karo.",
   },
 ];
 
@@ -156,7 +156,7 @@ const FAQS = [
   },
   {
     q: "Wedding planner ke liye kya hai?",
-    a: "Planners ke liye pilot chal raha hai — ek dashboard se kai shaadiyon ke guest, RSVP aur headcount sambhalein. Neeche planner section se baat shuru karein.",
+    a: "Kai shaadiyon wala planner dashboard abhi ban raha hai (coming soon). Pilot me planners humse baat karke ek-ek shaadi AreOne par chala sakte hain — neeche planner section se baat shuru karein.",
   },
 ];
 
@@ -594,16 +594,23 @@ export default async function HomePage() {
             </article>
             <article className="rounded-[30px] border border-[#C9A227]/60 bg-[#420615] p-8 shadow-[0_20px_44px_-24px_rgba(66,6,21,0.8)] sm:p-10">
               <Car className="h-7 w-7 text-[#C9A227]" />
-              <h3 className="mt-4 text-3xl text-[#FFF9EE]">Wedding planners ke liye</h3>
+              <h3 className="mt-4 text-3xl text-[#FFF9EE]">
+                Wedding planners ke liye{" "}
+                <span className="align-middle text-xs font-bold uppercase tracking-[0.14em] text-[#C9A227]">
+                  Coming soon
+                </span>
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-[#EEE7DA]/90">
-                Har shaadi ke guest, RSVP, travel aur pickup details ek dashboard
-                par. Caterer ko guess nahi, pakka number dein — aur client ko
-                professional experience.
+                Kai shaadiyon ke guest, RSVP aur headcount ek dashboard par —
+                ye planner dashboard abhi ban raha hai. Pilot me hum planners
+                ke saath milkar ise bana rahe hain, taaki caterer ko guess
+                nahi, pakka number mile.
               </p>
               <ul className="mt-5 space-y-2 text-sm font-medium text-[#F6E7C1]">
                 {[
-                  "Kai shaadiyaan, ek dashboard",
-                  "Per-function headcount + khana count",
+                  "Kai shaadiyaan, ek dashboard (coming soon)",
+                  "Per-function headcount, aaj hi live hai",
+                  "Travel / pickup details (coming soon)",
                   "Pilot batch me seedhi baat-cheet",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2">
@@ -658,8 +665,8 @@ export default async function HomePage() {
                   {[
                     "Guest list + har function ka RSVP",
                     "Invitation card designs + live wedding page",
-                    "Travel / pickup details aur headcount",
-                    "WhatsApp reminders (guest ki marzi se)",
+                    "Per-function headcount (travel / pickup details coming soon)",
+                    "WhatsApp reminders — coming soon (guest ki marzi se)",
                     "Shagun goals — seedha UPI, 0% cut",
                     "Hindi + English guest experience",
                   ].map((item) => (

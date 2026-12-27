@@ -193,8 +193,13 @@ export function WeddingPlannerTab({
   }
 
   // Delete Event
-  async function handleDeleteEvent(eventId: string) {
-    if (!confirm("Are you sure you want to remove this event from your timeline?")) return;
+  async function handleDeleteEvent(eventId: string, title?: string) {
+    if (
+      !confirm(
+        `Remove ${title ? `"${title}"` : "this event"} from your timeline?\n\nAll guest RSVPs for this function will also be permanently deleted. This cannot be undone.`
+      )
+    )
+      return;
     try {
       const res = await fetch(
         `/api/weddings/${wedding.id}/events?eventId=${encodeURIComponent(eventId)}`,
@@ -582,7 +587,7 @@ export function WeddingPlannerTab({
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleDeleteEvent(evt.id)}
+                          onClick={() => handleDeleteEvent(evt.id, evt.title)}
                           title="Remove event"
                           className="text-[#EEE7DA]/70 hover:text-red-600"
                         >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -17,7 +17,14 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { GOAL_TEMPLATES, IMAGE_PRESETS, type GoalTemplate } from "@/lib/templates";
-import { buildUpiLink, formatINR, isValidUpiId } from "@/lib/format";
+import {
+  buildUpiLink,
+  formatINR,
+  isPastCalendarDate,
+  isValidCalendarDate,
+  isValidUpiId,
+  todayCalendarDate,
+} from "@/lib/format";
 import { ImagePicker } from "@/components/ImagePicker";
 import { QrCodeImage } from "@/components/QrCodeCanvas";
 
@@ -107,6 +114,87 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
   const [allowAnonymous, setAllowAnonymous] = useState(false);
   const [language, setLanguage] = useState<"en" | "hi">("en");
 
+  // Draft persistence: a refresh mid-setup must not lose everything.
+  // Stored locally only; the QR image (a large data URL) is excluded.
+  const draftKey = `areone-setup-draft-v1:${couplePhone}`;
+  const draftLoadedRef = useRef(false);
+
+  useEffect(() => {
+    // One-time restore after mount: reading localStorage during render
+    // or in a lazy initializer would hydration-mismatch the server HTML.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    try {
+      const raw = window.localStorage.getItem(draftKey);
+      if (raw) {
+        const d = JSON.parse(raw) as Record<string, unknown>;
+        if (typeof d.step === "number" && d.step >= 1 && d.step <= 4) setStep(d.step);
+        if (typeof d.partner1Name === "string") setPartner1Name(d.partner1Name);
+        if (typeof d.partner2Name === "string") setPartner2Name(d.partner2Name);
+        if (typeof d.weddingDate === "string" && d.weddingDate) setWeddingDate(d.weddingDate);
+        if (typeof d.story === "string") setStory(d.story);
+        if (typeof d.coverImage === "string" || d.coverImage === null) {
+          setCoverImage(d.coverImage as string | null);
+        }
+        if (Array.isArray(d.goalsList) && d.goalsList.length > 0) {
+          setGoalsList(d.goalsList as DraftGoal[]);
+        }
+        if (Array.isArray(d.receivedList)) setReceivedList(d.receivedList as DraftReceived[]);
+        if (typeof d.upiId === "string") setUpiId(d.upiId);
+        if (typeof d.showNames === "boolean") setShowNames(d.showNames);
+        if (typeof d.showAmounts === "boolean") setShowAmounts(d.showAmounts);
+        if (typeof d.allowAnonymous === "boolean") setAllowAnonymous(d.allowAnonymous);
+        if (d.language === "en" || d.language === "hi") setLanguage(d.language);
+      }
+    } catch {
+      // Corrupt/blocked storage: start fresh rather than crash setup.
+    }
+    draftLoadedRef.current = true;
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [draftKey]);
+
+  useEffect(() => {
+    if (!draftLoadedRef.current) return;
+    try {
+      window.localStorage.setItem(
+        draftKey,
+        JSON.stringify({
+          step,
+          partner1Name,
+          partner2Name,
+          weddingDate,
+          story,
+          // Only persist lightweight cover references, not data URLs.
+          coverImage:
+            coverImage && coverImage.length < 500 ? coverImage : null,
+          goalsList,
+          receivedList,
+          upiId,
+          showNames,
+          showAmounts,
+          allowAnonymous,
+          language,
+        })
+      );
+    } catch {
+      // Storage full/blocked: setup still works without the draft.
+    }
+  }, [
+    draftKey,
+    step,
+    partner1Name,
+    partner2Name,
+    weddingDate,
+    story,
+    coverImage,
+    goalsList,
+    receivedList,
+    upiId,
+    showNames,
+    showAmounts,
+    allowAnonymous,
+    language,
+  ]);
+
   const coupleDisplayName =
     partner1Name.trim() && partner2Name.trim()
       ? `${partner1Name.trim()} & ${partner2Name.trim()}`
@@ -178,8 +266,12 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
         setError("Please enter both partners’ names.");
         return false;
       }
-      if (!weddingDate) {
-        setError("Please pick your wedding date.");
+      if (!isValidCalendarDate(weddingDate)) {
+        setError("Please pick a real wedding date.");
+        return false;
+      }
+      if (isPastCalendarDate(weddingDate)) {
+        setError("Your wedding date is in the past — please pick the upcoming date.");
         return false;
       }
       if (!story.trim() || story.length > 300) {
@@ -256,6 +348,11 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
         return;
       }
 
+      try {
+        window.localStorage.removeItem(draftKey);
+      } catch {
+        // ignore
+      }
       router.push("/couple/dashboard?welcome=1");
       router.refresh();
     } catch {
@@ -390,6 +487,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
               </label>
               <input
                 type="date"
+                min={todayCalendarDate()}
                 value={weddingDate}
                 onChange={(e) => setWeddingDate(e.target.value)}
                 className="min-h-[48px] w-full rounded-2xl border border-[#D2C5B1] bg-white px-4 text-base text-[#49463E] focus:border-[#85866B] focus:outline-none focus:ring-2 focus:ring-[#85866B]/20 sm:w-64"

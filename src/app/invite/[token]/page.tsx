@@ -325,7 +325,12 @@ export default function InvitePage({
                         type="button"
                         aria-label="Ek zyada"
                         onClick={() =>
-                          setAnswer(ev.id, { partyCount: Math.min(50, ans.partyCount + 1) })
+                          setAnswer(ev.id, {
+                            partyCount: Math.min(
+                              data.guest.partySize || 1,
+                              ans.partyCount + 1
+                            ),
+                          })
                         }
                         className="h-12 w-12 rounded-full border-2 border-[#E5DCC8] bg-[#FDFBF7] text-2xl font-bold"
                       >

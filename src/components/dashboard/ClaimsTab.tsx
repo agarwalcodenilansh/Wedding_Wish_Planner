@@ -54,9 +54,10 @@ export function ClaimsTab({
     const q = search.trim().toLowerCase();
     return claims.filter((c) => {
       if (statusFilter === "needs_review" && !c.needsReview) return false;
+      if (statusFilter === "expired" && !c.expired) return false;
       if (
         ["claimed", "received", "cancelled"].includes(statusFilter) &&
-        c.status !== statusFilter
+        (c.effectiveStatus ?? c.status) !== statusFilter
       ) {
         return false;
       }
@@ -187,7 +188,8 @@ export function ClaimsTab({
             { id: "all", label: "All" },
             { id: "claimed", label: "Pledged" },
             { id: "received", label: "Received" },
-            { id: "needs_review", label: "Needs review (14d+)" },
+            { id: "needs_review", label: "Needs review (7d+)" },
+            { id: "expired", label: "Expired holds" },
             { id: "cancelled", label: "Cancelled" },
           ].map((f) => {
             const active = statusFilter === f.id;
@@ -256,10 +258,16 @@ export function ClaimsTab({
                           Received
                         </span>
                       )}
-                      {claim.status === "claimed" && (
+                      {claim.status === "claimed" && !claim.expired && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-[#D9B98A]/18 px-2.5 py-0.5 text-xs font-semibold text-[#D9B98A]">
                           <Clock className="h-3.5 w-3.5" />
                           Pledged
+                        </span>
+                      )}
+                      {claim.expired && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF7F0]/[0.07] px-2.5 py-0.5 text-xs font-semibold text-[#EEE7DA]/80">
+                          <Clock className="h-3.5 w-3.5" />
+                          Expired hold — goal reopened
                         </span>
                       )}
                       {claim.status === "cancelled" && (

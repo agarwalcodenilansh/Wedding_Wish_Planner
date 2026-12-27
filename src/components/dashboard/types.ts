@@ -55,6 +55,8 @@ export interface DashboardClaim {
   createdAt: string;
   confirmedAt: string | null;
   needsReview: boolean;
+  expired?: boolean;
+  effectiveStatus?: string;
 }
 
 export interface DashboardReceivedGift {
