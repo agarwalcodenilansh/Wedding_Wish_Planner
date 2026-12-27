@@ -13,6 +13,8 @@ import {
   PhotoCollage,
   type CollagePhoto,
 } from "@/components/PhotoCollage";
+import { CARD_TEMPLATES } from "@/lib/card-templates";
+import { InvitationCardPreview } from "@/components/InvitationCardPreview";
 
 export const dynamic = "force-dynamic";
 
@@ -139,11 +141,17 @@ export default async function HomePage() {
         <Link href="/" className="group inline-flex items-center gap-3">
           <span className="font-script text-2xl leading-none text-[#FAF7F0] sm:text-3xl">AreOne</span>
           <span className="hidden border-l border-[#FAF7F0]/25 pl-3 text-xs font-semibold tracking-[0.14em] text-[#EEE7DA] sm:inline">
-            A little story of us
+            Shagun with meaning
           </span>
         </Link>
 
         <nav className="flex items-center gap-5">
+          <Link
+            href="/wedding-cards"
+            className="inline-flex min-h-[44px] items-center text-xs font-semibold tracking-[0.12em] text-[#F6E7C1] transition hover:text-[#FAF7F0]"
+          >
+            Invitation Cards
+          </Link>
           <Link
             href={`/w/${DEMO_SLUG}`}
             className="hidden min-h-[44px] items-center text-xs font-semibold tracking-[0.12em] text-[#EEE7DA] transition hover:text-[#FAF7F0] sm:inline-flex"
@@ -182,7 +190,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href={coupleCtaHref}
-              className="btn-olive inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-xs font-semibold tracking-[0.12em] sm:w-auto sm:px-8"
+              className="btn-invite inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 text-xs font-semibold tracking-[0.12em] sm:w-auto sm:px-8"
             >
               {couple
                 ? existingWedding
@@ -267,6 +275,61 @@ export default async function HomePage() {
           })}
         </section>
 
+        {/* Invitation cards teaser */}
+        <section className="mx-auto mt-24 w-full max-w-6xl px-5 sm:mt-32 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A227]">
+                ॥ शुभ विवाह ॥ · Invitation Cards
+              </p>
+              <h2 className="mt-4 max-w-2xl text-3xl leading-tight text-[#FAF7F0] sm:text-5xl">
+                Har function ka apna card —{" "}
+                <span className="italic text-[#F6E7C1]">preview bilkul free.</span>
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#EEE7DA]/90">
+                Haldi, mehndi, sangeet, shaadi, reception, walima — design chunein
+                aur wahi card guests ke liye live wedding page ban jaata hai, RSVP
+                aur shagun ke saath juda hua.
+              </p>
+            </div>
+            <Link
+              href="/wedding-cards"
+              className="btn-invite inline-flex min-h-[52px] items-center gap-2 rounded-full px-7 text-xs font-semibold uppercase tracking-[0.14em]"
+            >
+              Saare designs dekho
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            {CARD_TEMPLATES.filter((t) =>
+              ["haldi-marigold", "mehndi-charpai", "sangeet-dancefloor", "shaadi-pheras"].includes(t.id)
+            ).map((t) => (
+              <Link
+                key={t.id}
+                href="/wedding-cards"
+                className="group overflow-hidden rounded-[22px] border border-[#FAF7F0]/15 bg-[#1E1B18] transition hover:border-[#C9A227]/70"
+              >
+                <InvitationCardPreview
+                  template={t}
+                  partner1Name="Aarav"
+                  partner2Name="Diya"
+                  dateLabel="14/02/2027"
+                />
+                <span className="flex items-center justify-between px-4 py-3">
+                  <span>
+                    <span className="block text-sm font-semibold text-[#FAF7F0]">
+                      {t.name}
+                    </span>
+                    <span className="block text-xs text-[#EEE7DA]/55">{t.tagline}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#C9A227] transition group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Final call to action */}
         <section className="mx-auto mt-24 max-w-3xl px-5 text-center sm:mt-32 sm:px-8">
           <div className="mx-auto h-px w-12 bg-[#B7A991]/60" />
@@ -281,7 +344,7 @@ export default async function HomePage() {
           </p>
           <Link
             href={coupleCtaHref}
-            className="btn-olive mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full px-8 text-xs font-semibold tracking-[0.12em]"
+            className="btn-invite mt-8 inline-flex min-h-[52px] items-center gap-2 rounded-full px-8 text-xs font-semibold tracking-[0.12em]"
           >
             Let&apos;s create your wedding story
             <ArrowRight className="h-4 w-4" />
@@ -294,13 +357,17 @@ export default async function HomePage() {
         <div className="mx-auto h-px w-24 bg-[#FAF7F0]/20" />
         <p className="font-script mt-6 text-4xl text-[#FAF7F0]">AreOne</p>
         <p className="mt-1.5 text-xs font-semibold tracking-[0.14em] text-[#B7A991]">
-          A little story of us
+          Shagun with meaning
         </p>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#EEE7DA]">
           Designed with warm intention for couples and families. Every gift reaches the
           couple directly via UPI — no holding, no transaction fees.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-x-7 gap-y-2 text-xs font-semibold tracking-[0.1em] text-[#EEE7DA]">
+          <Link href="/wedding-cards" className="transition hover:text-[#FAF7F0]">
+            Invitation Cards
+          </Link>
+          <span className="text-[#B7A991]">·</span>
           <Link href={`/w/${DEMO_SLUG}`} className="transition hover:text-[#FAF7F0]">
             Explore a wedding
           </Link>

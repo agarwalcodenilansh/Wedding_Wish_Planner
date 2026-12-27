@@ -85,6 +85,7 @@ export default async function PlannerStudioPage() {
         hashtag: wedding.hashtag,
         driveUrl: wedding.driveUrl,
         showPlaylist: wedding.showPlaylist,
+        cardTemplateId: wedding.cardTemplateId,
       }}
       initialEvents={studioEvents}
       initialSongs={studioSongs}

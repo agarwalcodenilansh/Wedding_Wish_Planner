@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#5C0A1E"/>
+  <path d="M14 54 V30 C14 18 22 10 32 10 C42 10 50 18 50 30 V54" fill="none" stroke="#C9A227" stroke-width="3"/>
+  <path d="M19 54 V31 C19 21 25 15 32 15 C39 15 45 21 45 31 V54" fill="none" stroke="#C9A227" stroke-width="1.4" opacity="0.55"/>
+  <text x="32" y="46" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#F6E7C1" text-anchor="middle">W</text>
+  <circle cx="32" cy="8" r="2.2" fill="#C9A227"/>
+</svg>

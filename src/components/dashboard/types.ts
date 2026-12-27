@@ -20,6 +20,7 @@ export interface DashboardWedding {
   spotifyUrl?: string | null;
   driveUrl?: string | null;
   showPlaylist: boolean;
+  cardTemplateId?: string | null;
 }
 
 export interface DashboardGoal {

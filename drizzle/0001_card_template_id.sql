@@ -1,0 +1,1 @@
+ALTER TABLE "weddings" ADD COLUMN "card_template_id" text;

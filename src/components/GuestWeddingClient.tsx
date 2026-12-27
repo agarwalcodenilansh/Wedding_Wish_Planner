@@ -22,7 +22,9 @@ import {
   X,
 } from "lucide-react";
 import { GUEST_COPY, type SupportedLang } from "@/lib/i18n";
-import { formatINR, formatWeddingDate } from "@/lib/format";
+import { formatINR, formatTime12h, formatWeddingDate } from "@/lib/format";
+import { resolveCardTemplate } from "@/lib/card-templates";
+import { InvitationCardPreview } from "@/components/InvitationCardPreview";
 import { GuestClaimSheet, type PublicGoal } from "@/components/GuestClaimSheet";
 import {
   BotanicalCornerSprig,
@@ -59,6 +61,7 @@ export interface PublicWeddingPayload {
     spotifyUrl?: string | null;
     driveUrl?: string | null;
     showPlaylist: boolean;
+    cardTemplateId?: string | null;
   };
   goals: PublicGoal[];
   receivedGifts: Array<{
@@ -71,6 +74,10 @@ export interface PublicWeddingPayload {
     time: string;
     title: string;
     location: string | null;
+    eventDate?: string | null;
+    venueAddress?: string | null;
+    mapUrl?: string | null;
+    dressCode?: string | null;
     description: string | null;
     icon: string;
     sortOrder: number;
@@ -113,6 +120,10 @@ export function GuestWeddingClient({
     time: string;
     title: string;
     location: string | null;
+    eventDate?: string | null;
+    venueAddress?: string | null;
+    mapUrl?: string | null;
+    dressCode?: string | null;
     description: string | null;
   } | null>(null);
 
@@ -295,20 +306,19 @@ export function GuestWeddingClient({
     }
   }
 
-  // Fallback ceremony & reception data if custom events not specified
-  const ceremonyEvent = events.find((e) => e.icon === "ceremony") || {
-    time: "16:00",
-    title: "Ceremony",
-    location: wedding.venueName || "Santa María Chapel",
-    description: wedding.venueAddress || "Ronda, Málaga",
-  };
-
-  const receptionEvent = events.find((e) => e.icon === "toast" || e.icon === "dinner") || {
-    time: "18:30",
-    title: "Reception",
-    location: wedding.venueName || "Finca La Concepción",
-    description: wedding.venueAddress || "Marbella, Málaga",
-  };
+  // Only real, couple-entered events are shown — never fabricated venues.
+  const cardTemplate = resolveCardTemplate(wedding.cardTemplateId);
+  const ceremonyEvent =
+    events.find((e) => /shaadi|vivah|ceremony|pheras|nikah/i.test(e.title)) ||
+    events.find((e) => e.icon === "ceremony") ||
+    null;
+  const receptionEvent =
+    events.find(
+      (e) => e !== ceremonyEvent && /reception|walima/i.test(e.title)
+    ) || null;
+  const venueLine = [wedding.venueName, wedding.venueAddress]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#2A050F] pb-24 text-[#49463E]">
@@ -389,38 +399,52 @@ export function GuestWeddingClient({
           {/* LEFT PANEL --- MAIN INVITATION CARD                  */}
           {/* ==================================================== */}
           <article className="invite-card animate-panel-left relative overflow-hidden rounded-[36px] pb-10">
-            {/* 1. Hero Photograph */}
-            <div className="px-5 pt-6 sm:px-7"><div className="invite-arch relative aspect-[4/4.6] w-full overflow-hidden bg-[#F3E6CF]">
-              <img
-                src={coverPhoto}
-                alt={coupleName}
-                className="h-full w-full object-cover object-top"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#420615]/85 via-[#5C0A1E]/15 to-transparent" />
+            {/* 1. Invitation card hero — chosen template artwork, or
+                the classic maroon arch photo design */}
+            {cardTemplate.artwork ? (
+              <div className="px-4 pt-4 sm:px-5 sm:pt-5">
+                <InvitationCardPreview
+                  template={cardTemplate}
+                  partner1Name={wedding.partner1Name}
+                  partner2Name={wedding.partner2Name}
+                  dateLabel={formatWeddingDate(wedding.weddingDate, lang)}
+                  venueLabel={venueLine || null}
+                  className="rounded-[28px] shadow-[0_18px_44px_-16px_rgba(66,6,21,0.55)] ring-1 ring-[#C9A227]/50"
+                />
+              </div>
+            ) : (
+              <div className="px-5 pt-6 sm:px-7"><div className="invite-arch relative aspect-[4/4.6] w-full overflow-hidden bg-[#F3E6CF]">
+                <img
+                  src={coverPhoto}
+                  alt={coupleName}
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#420615]/85 via-[#5C0A1E]/15 to-transparent" />
 
-              {/* Invitation Introduction Overlay */}
-              <div className="absolute inset-x-0 bottom-6 px-6 text-center text-[#FAF7F0] sm:px-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#F6E7C1]">
-                  We&apos;re Getting Married
-                </p>
+                {/* Invitation Introduction Overlay */}
+                <div className="absolute inset-x-0 bottom-6 px-6 text-center text-[#FAF7F0] sm:px-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#F6E7C1]">
+                    We&apos;re Getting Married
+                  </p>
 
-                {/* Expressive Script Names */}
-                <h1 className="font-script my-1.5 text-6xl font-normal leading-tight text-[#FFF9EE] drop-shadow-[0_2px_10px_rgba(66,6,21,0.6)] sm:text-7xl">
-                  {wedding.partner1Name} & {wedding.partner2Name}
-                </h1>
+                  {/* Expressive Script Names */}
+                  <h1 className="font-script my-1.5 text-6xl font-normal leading-tight text-[#FFF9EE] drop-shadow-[0_2px_10px_rgba(66,6,21,0.6)] sm:text-7xl">
+                    {wedding.partner1Name} & {wedding.partner2Name}
+                  </h1>
 
-                {/* Refined Serif Wedding Date */}
-                <p className="font-editorial text-xl font-semibold tracking-[0.18em] text-[#F6E7C1]">
-                  {formatWeddingDate(wedding.weddingDate, lang)}
-                </p>
+                  {/* Refined Serif Wedding Date */}
+                  <p className="font-editorial text-xl font-semibold tracking-[0.18em] text-[#F6E7C1]">
+                    {formatWeddingDate(wedding.weddingDate, lang)}
+                  </p>
 
-                {/* Subtle Botanical Sprig Overlay */}
-                <div className="mt-2 flex justify-center text-[#FAF7F0]/65">
-                  <span className="text-sm tracking-[0.5em] text-[#C9A227]">◆ ◆ ◆</span>
+                  {/* Subtle Botanical Sprig Overlay */}
+                  <div className="mt-2 flex justify-center text-[#FAF7F0]/65">
+                    <span className="text-sm tracking-[0.5em] text-[#C9A227]">◆ ◆ ◆</span>
+                  </div>
                 </div>
               </div>
-            </div>
-            </div>
+              </div>
+            )}
 
             {/* Gold divider under the arch */}
             <div className="mx-8 mt-7 flex items-center justify-center gap-2 text-[#C9A227]">
@@ -471,68 +495,114 @@ export function GuestWeddingClient({
                 <BotanicalSprig className="w-24 text-[#C9A227]" />
               </div>
 
-              {/* 4. Ceremony Details */}
-              <section className="space-y-3 py-2">
-                <div className="flex justify-center">
-                  <VenueChapelIcon className="h-11 w-11 text-[#C9A227]" />
-                </div>
-                <h2 className="font-editorial text-3xl font-semibold text-[#5C0A1E] sm:text-4xl">
-                  Ceremony
-                </h2>
-                <div className="text-sm font-semibold uppercase tracking-[0.22em] text-[#9A7B1E]">
-                  <span>— {ceremonyEvent.time} —</span>
-                </div>
-                <p className="font-editorial text-lg font-semibold uppercase tracking-wider text-[#5C0A1E]">
-                  {ceremonyEvent.location || "Santa María Chapel"}
-                </p>
-                <p className="text-[15px] text-[#6B5A4E]">
-                  {ceremonyEvent.description || "Ronda, Málaga"}
-                </p>
+              {/* 4. Main function details — only what the couple entered */}
+              {ceremonyEvent ? (
+                <section className="space-y-3 py-2">
+                  <div className="flex justify-center">
+                    <VenueChapelIcon className="h-11 w-11 text-[#C9A227]" />
+                  </div>
+                  <h2 className="font-editorial text-3xl font-semibold text-[#5C0A1E] sm:text-4xl">
+                    {ceremonyEvent.title}
+                  </h2>
+                  <div className="text-sm font-semibold uppercase tracking-[0.22em] text-[#9A7B1E]">
+                    <span>
+                      —{" "}
+                      {[
+                        ceremonyEvent.eventDate
+                          ? formatWeddingDate(ceremonyEvent.eventDate, lang)
+                          : null,
+                        formatTime12h(ceremonyEvent.time),
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}{" "}
+                      —
+                    </span>
+                  </div>
+                  {(ceremonyEvent.location || wedding.venueName) && (
+                    <p className="font-editorial text-lg font-semibold uppercase tracking-wider text-[#5C0A1E]">
+                      {ceremonyEvent.location || wedding.venueName}
+                    </p>
+                  )}
+                  {(ceremonyEvent.venueAddress || ceremonyEvent.description) && (
+                    <p className="text-[15px] text-[#6B5A4E]">
+                      {ceremonyEvent.venueAddress || ceremonyEvent.description}
+                    </p>
+                  )}
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setViewingEvent(ceremonyEvent)}
+                      className="btn-invite inline-flex min-h-[48px] items-center rounded-full px-8 text-sm font-semibold uppercase tracking-[0.16em]"
+                    >
+                      View Details
+                    </button>
+                  </div>
+                </section>
+              ) : venueLine ? (
+                <section className="space-y-3 py-2">
+                  <div className="flex justify-center">
+                    <VenueChapelIcon className="h-11 w-11 text-[#C9A227]" />
+                  </div>
+                  <h2 className="font-editorial text-3xl font-semibold text-[#5C0A1E] sm:text-4xl">
+                    {lang === "hi" ? "स्थान" : "Venue"}
+                  </h2>
+                  <p className="font-editorial text-lg font-semibold uppercase tracking-wider text-[#5C0A1E]">
+                    {wedding.venueName}
+                  </p>
+                  {wedding.venueAddress && (
+                    <p className="text-[15px] text-[#6B5A4E]">{wedding.venueAddress}</p>
+                  )}
+                </section>
+              ) : null}
 
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setViewingEvent(ceremonyEvent)}
-                    className="btn-invite inline-flex min-h-[48px] items-center rounded-full px-8 text-sm font-semibold uppercase tracking-[0.16em]"
-                  >
-                    View Details
-                  </button>
-                </div>
-              </section>
-
-              {/* Divider */}
-              <div className="my-6 flex justify-center">
-                <BotanicalSprig className="w-24 text-[#C9A227]" />
-              </div>
-
-              {/* 5. Reception Details */}
-              <section className="space-y-3 py-2">
-                <div className="flex justify-center">
-                  <ToastGlassesIcon className="h-11 w-11 text-[#C9A227]" />
-                </div>
-                <h2 className="font-editorial text-3xl font-semibold text-[#5C0A1E] sm:text-4xl">
-                  Reception
-                </h2>
-                <div className="text-sm font-semibold uppercase tracking-[0.22em] text-[#9A7B1E]">
-                  <span>— {receptionEvent.time} —</span>
-                </div>
-                <p className="font-editorial text-lg font-semibold uppercase tracking-wider text-[#5C0A1E]">
-                  {receptionEvent.location || "Finca La Concepción"}
-                </p>
-                <p className="text-[15px] text-[#6B5A4E]">
-                  {receptionEvent.description || "Marbella, Málaga"}
-                </p>
-
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setViewingEvent(receptionEvent)}
-                    className="btn-invite inline-flex min-h-[48px] items-center rounded-full px-8 text-sm font-semibold uppercase tracking-[0.16em]"
-                  >
-                    View Details
-                  </button>
-                </div>
-              </section>
+              {receptionEvent && (
+                <>
+                  <div className="my-6 flex justify-center">
+                    <BotanicalSprig className="w-24 text-[#C9A227]" />
+                  </div>
+                  <section className="space-y-3 py-2">
+                    <div className="flex justify-center">
+                      <ToastGlassesIcon className="h-11 w-11 text-[#C9A227]" />
+                    </div>
+                    <h2 className="font-editorial text-3xl font-semibold text-[#5C0A1E] sm:text-4xl">
+                      {receptionEvent.title}
+                    </h2>
+                    <div className="text-sm font-semibold uppercase tracking-[0.22em] text-[#9A7B1E]">
+                      <span>
+                        —{" "}
+                        {[
+                          receptionEvent.eventDate
+                            ? formatWeddingDate(receptionEvent.eventDate, lang)
+                            : null,
+                          formatTime12h(receptionEvent.time),
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}{" "}
+                        —
+                      </span>
+                    </div>
+                    {(receptionEvent.location || wedding.venueName) && (
+                      <p className="font-editorial text-lg font-semibold uppercase tracking-wider text-[#5C0A1E]">
+                        {receptionEvent.location || wedding.venueName}
+                      </p>
+                    )}
+                    {(receptionEvent.venueAddress || receptionEvent.description) && (
+                      <p className="text-[15px] text-[#6B5A4E]">
+                        {receptionEvent.venueAddress || receptionEvent.description}
+                      </p>
+                    )}
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setViewingEvent(receptionEvent)}
+                        className="btn-invite inline-flex min-h-[48px] items-center rounded-full px-8 text-sm font-semibold uppercase tracking-[0.16em]"
+                      >
+                        View Details
+                      </button>
+                    </div>
+                  </section>
+                </>
+              )}
             </div>
 
             {/* 6. Closing Photograph with Torn Deckled Transition */}
@@ -583,74 +653,64 @@ export function GuestWeddingClient({
               </div>
               <div className="mx-auto mt-4 flex items-center justify-center gap-2"><span className="h-px w-12 bg-gradient-to-r from-transparent to-[#C9A227]" /><span className="text-[10px] text-[#C9A227]">◆</span><span className="h-px w-12 bg-gradient-to-l from-transparent to-[#C9A227]" /></div>
 
-              {/* 2. Event Timeline */}
-              <div className="relative mx-auto mt-8 max-w-xs space-y-7 text-left before:absolute before:bottom-3 before:left-[19px] before:top-3 before:w-[1px] before:bg-[#C9A227]/60">
-                {events.length > 0 ? (
-                  events.map((evt) => (
-                    <div key={evt.id} className="relative flex items-center gap-5 pl-1">
+              {/* 2. Event Timeline — real functions only */}
+              {events.length > 0 ? (
+                <div className="relative mx-auto mt-8 max-w-sm space-y-7 text-left before:absolute before:bottom-3 before:left-[19px] before:top-3 before:w-[1px] before:bg-[#C9A227]/60">
+                  {events.map((evt) => (
+                    <div key={evt.id} className="relative flex items-start gap-5 pl-1">
                       <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
                         {getTimelineIcon(evt.icon)}
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 pt-0.5">
                         <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">
-                          {evt.time}
+                          {[
+                            evt.eventDate
+                              ? formatWeddingDate(evt.eventDate, lang)
+                              : null,
+                            formatTime12h(evt.time),
+                          ]
+                            .filter(Boolean)
+                            .join(" · ")}
                         </span>
                         <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">
                           {evt.title}
                         </p>
+                        {(evt.location || evt.venueAddress) && (
+                          <p className="mt-0.5 text-sm text-[#6B5A4E]">
+                            {[evt.location, evt.venueAddress]
+                              .filter(Boolean)
+                              .join(", ")}
+                            {evt.mapUrl && (
+                              <>
+                                {" · "}
+                                <a
+                                  href={evt.mapUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="font-semibold text-[#5C0A1E] underline decoration-[#C9A227] underline-offset-2"
+                                >
+                                  {lang === "hi" ? "Map dekhein" : "View map"}
+                                </a>
+                              </>
+                            )}
+                          </p>
+                        )}
+                        {evt.dressCode && (
+                          <p className="mt-0.5 text-xs uppercase tracking-wider text-[#9A7B1E]">
+                            {lang === "hi" ? "Pehnaava" : "Dress"}: {evt.dressCode}
+                          </p>
+                        )}
                       </div>
                     </div>
-                  ))
-                ) : (
-                  <>
-                    <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
-                        <LocationArrivalIcon className="h-6 w-6 text-[#C9A227]" />
-                      </div>
-                      <div>
-                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">15:00</span>
-                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Location arrival</p>
-                      </div>
-                    </div>
-                    <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
-                        <VenueChapelIcon className="h-6 w-6 text-[#C9A227]" />
-                      </div>
-                      <div>
-                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">16:00</span>
-                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Ceremony</p>
-                      </div>
-                    </div>
-                    <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
-                        <ToastGlassesIcon className="h-6 w-6 text-[#C9A227]" />
-                      </div>
-                      <div>
-                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">17:00</span>
-                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Toast</p>
-                      </div>
-                    </div>
-                    <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
-                        <DinnerSettingIcon className="h-6 w-6 text-[#C9A227]" />
-                      </div>
-                      <div>
-                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">18:30</span>
-                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Dinner</p>
-                      </div>
-                    </div>
-                    <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
-                        <DiscoBallPartyIcon className="h-6 w-6 text-[#C9A227]" />
-                      </div>
-                      <div>
-                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">21:00</span>
-                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Party</p>
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="mx-auto mt-8 max-w-xs rounded-3xl border border-[#C9A227]/40 bg-[#FFF9EE]/70 px-5 py-6 text-center text-sm leading-relaxed text-[#6B5A4E]">
+                  {lang === "hi"
+                    ? "Karyakramon ki jaankari jald yahan aayegi."
+                    : "Function details will appear here soon."}
+                </p>
+              )}
             </div>
 
             {/* 3. Embedded Joyful Couple Photograph with Torn Edges */}
@@ -779,6 +839,18 @@ export function GuestWeddingClient({
         {/* ======================================================== */}
         {/* SHAGUN REGISTRY & MEANINGFUL GOALS (Preserved Backend)   */}
         {/* ======================================================== */}
+        {wedding.isPaused && (
+          <div className="mt-12 flex items-start gap-3 rounded-[28px] border border-[#C9A227]/60 bg-[#5C0A1E] px-6 py-5 text-[#F6E7C1] shadow-lg">
+            <PauseCircle className="mt-0.5 h-6 w-6 shrink-0 text-[#C9A227]" />
+            <div>
+              <p className="font-editorial text-xl font-semibold">{t.pausedTitle}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#F6E7C1]/85">
+                {t.pausedBody}
+              </p>
+            </div>
+          </div>
+        )}
+
         <section className="paper-panel mt-12 rounded-[36px] p-6 sm:p-10 shadow-lg">
           <div className="text-center">
             <span className="font-editorial text-xs font-semibold tracking-widest text-[#85866B]">
@@ -794,6 +866,13 @@ export function GuestWeddingClient({
           </div>
 
           {/* Goal Cards Grid */}
+          {goals.length === 0 && (
+            <p className="mx-auto mt-10 max-w-md rounded-3xl border border-[#C9A227]/40 bg-[#FFF9EE] px-6 py-8 text-center text-sm leading-relaxed text-[#6B5A4E]">
+              {lang === "hi"
+                ? "Abhi shagun ke liye koi goal nahi rakha gaya hai — aapka aashirvaad aur upasthiti hi sabse bada uphaar hai."
+                : "No shagun goals have been added yet — your blessings and presence are the greatest gift."}
+            </p>
+          )}
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {goals.map((goal) => {
               const isItemTaken =
@@ -944,7 +1023,7 @@ export function GuestWeddingClient({
                         <button
                           type="button"
                           onClick={() => setSelectedGoal(goal)}
-                          className="btn-olive min-h-[46px] w-full rounded-full text-xs font-semibold uppercase tracking-[0.16em]"
+                          className="btn-invite min-h-[46px] w-full rounded-full text-xs font-semibold uppercase tracking-[0.16em]"
                         >
                           {t.goalButton}
                         </button>
@@ -1045,7 +1124,7 @@ export function GuestWeddingClient({
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Can't Take My Eyes Off You"
+                  placeholder="e.g. Kala Chashma"
                   value={songTitle}
                   onChange={(e) => setSongTitle(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[#B7A991]/40 bg-[#FAF7F0] px-3.5 py-2 text-xs text-[#49463E] focus:bg-white focus:outline-none"
@@ -1059,7 +1138,7 @@ export function GuestWeddingClient({
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Frankie Valli"
+                  placeholder="e.g. Amar Arshi & Badshah"
                   value={songArtist}
                   onChange={(e) => setSongArtist(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[#B7A991]/40 bg-[#FAF7F0] px-3.5 py-2 text-xs text-[#49463E] focus:bg-white focus:outline-none"
@@ -1103,8 +1182,15 @@ export function GuestWeddingClient({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
           <div className="paper-panel w-full max-w-sm rounded-[32px] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <span className="font-editorial text-lg font-semibold tabular-nums text-[#85866B]">
-                {viewingEvent.time}
+              <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">
+                {[
+                  viewingEvent.eventDate
+                    ? formatWeddingDate(viewingEvent.eventDate, lang)
+                    : null,
+                  formatTime12h(viewingEvent.time),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </span>
               <button
                 type="button"
@@ -1119,10 +1205,32 @@ export function GuestWeddingClient({
               {viewingEvent.title}
             </h3>
 
-            {viewingEvent.location && (
-              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#85866B]">
-                <MapPin className="h-4 w-4" />
-                {viewingEvent.location}
+            {(viewingEvent.location || viewingEvent.venueAddress) && (
+              <p className="mt-2 flex items-start gap-1.5 text-sm font-medium text-[#5C0A1E]">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>
+                  {[viewingEvent.location, viewingEvent.venueAddress]
+                    .filter(Boolean)
+                    .join(", ")}
+                  {viewingEvent.mapUrl && (
+                    <>
+                      {" · "}
+                      <a
+                        href={viewingEvent.mapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline decoration-[#C9A227] underline-offset-2"
+                      >
+                        {lang === "hi" ? "Map dekhein" : "View map"}
+                      </a>
+                    </>
+                  )}
+                </span>
+              </p>
+            )}
+            {viewingEvent.dressCode && (
+              <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#9A7B1E]">
+                {lang === "hi" ? "Pehnaava" : "Dress"}: {viewingEvent.dressCode}
               </p>
             )}
 

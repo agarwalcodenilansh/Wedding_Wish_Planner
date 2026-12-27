@@ -11,6 +11,7 @@ import {
   weddings,
 } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
+import { isCardTemplateId } from "@/lib/card-templates";
 import {
   computeGoalProgress,
   isNeedsReview,
@@ -299,6 +300,16 @@ export async function PATCH(
 
     if (typeof body.showPlaylist === "boolean") {
       updates.showPlaylist = body.showPlaylist;
+    }
+
+    if (body.cardTemplateId !== undefined) {
+      if (!isCardTemplateId(body.cardTemplateId)) {
+        return NextResponse.json(
+          { error: "Please choose a valid invitation card design." },
+          { status: 400 }
+        );
+      }
+      updates.cardTemplateId = body.cardTemplateId;
     }
 
     const [updated] = await db

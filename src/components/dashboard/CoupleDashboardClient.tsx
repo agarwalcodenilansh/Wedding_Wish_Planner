@@ -12,6 +12,7 @@ import {
   LogOut,
   PauseCircle,
   PlayCircle,
+  Mail,
   Settings,
   Share2,
   Sparkles,
@@ -25,10 +26,18 @@ import { GoalsTab } from "./GoalsTab";
 import { ReceivedGiftsTab } from "./ReceivedGiftsTab";
 import { SettingsTab } from "./SettingsTab";
 import { WeddingPlannerTab } from "./WeddingPlannerTab";
+import { InvitationCardTab } from "./InvitationCardTab";
 import { ShareToolkit } from "./ShareModal";
 import type { DashboardPayload } from "./types";
 
-type TabId = "claims" | "guests" | "goals" | "planner" | "received" | "settings";
+type TabId =
+  | "claims"
+  | "card"
+  | "guests"
+  | "goals"
+  | "planner"
+  | "received"
+  | "settings";
 
 export function CoupleDashboardClient({
   initialData,
@@ -259,6 +268,12 @@ export function CoupleDashboardClient({
                 icon: Users,
               },
               {
+                id: "card",
+                label: "Invitation Card",
+                count: null,
+                icon: Mail,
+              },
+              {
                 id: "guests",
                 label: "Guests & RSVP",
                 count: null,
@@ -329,6 +344,10 @@ export function CoupleDashboardClient({
               goals={goals}
               onRefresh={refreshDashboard}
             />
+          )}
+
+          {activeTab === "card" && (
+            <InvitationCardTab wedding={wedding} onRefresh={refreshDashboard} />
           )}
 
           {activeTab === "guests" && <GuestsTab weddingId={wedding.id} />}

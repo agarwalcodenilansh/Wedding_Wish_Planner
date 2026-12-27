@@ -42,11 +42,11 @@ const { rows: [couple] } = await client.query(
 const { rows: [wedding] } = await client.query(
   `INSERT INTO weddings
      (couple_id, slug, partner_1_name, partner_2_name, wedding_date, story,
-      upi_id, show_names, show_amounts, language, hashtag, venue_name, venue_address)
+      upi_id, show_names, show_amounts, language, hashtag, venue_name, venue_address, card_template_id)
    VALUES ($1,$2,'Aarav','Diya','2027-02-14',
            'College ki library se shuru hui kahani, ab shaadi tak pahunch gayi hai.',
            'aaravdiya@okhdfcbank', true, false, 'hi', 'AaravWedsDiya',
-           'Shree Vatika Lawns', 'MG Road, Jaipur, Rajasthan')
+           'Shree Vatika Lawns', 'MG Road, Jaipur, Rajasthan', 'shaadi-pheras')
    RETURNING id`,
   [couple.id, SLUG]
 );

@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { goals, receivedGifts, weddings } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
 import { generateWeddingSlug, isValidUpiId } from "@/lib/format";
+import { isCardTemplateId } from "@/lib/card-templates";
 
 interface IncomingGoal {
   title: string;
@@ -57,6 +58,9 @@ export async function POST(request: Request) {
     const showAmounts = Boolean(body.showAmounts);
     const allowAnonymous = Boolean(body.allowAnonymous);
     const language = body.language === "hi" ? "hi" : "en";
+    const cardTemplateId = isCardTemplateId(body.cardTemplateId)
+      ? body.cardTemplateId
+      : null;
     const incomingGoals: IncomingGoal[] = Array.isArray(body.goals) ? body.goals : [];
     const incomingReceived: IncomingReceivedGift[] = Array.isArray(body.receivedGifts)
       ? body.receivedGifts
@@ -151,6 +155,7 @@ export async function POST(request: Request) {
           allowAnonymous,
           isPaused: false,
           language,
+          cardTemplateId,
         })
         .returning();
 

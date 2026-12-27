@@ -69,6 +69,9 @@ export const weddings = pgTable(
     spotifyUrl: text("spotify_url"),
     driveUrl: text("drive_url"),
     showPlaylist: boolean("show_playlist").default(true).notNull(),
+    // Invitation card template id (src/lib/card-templates.ts). Nullable:
+    // app layer defaults to 'shaadi-pheras' when null.
+    cardTemplateId: text("card_template_id"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
   },
@@ -151,7 +154,7 @@ export const weddingEvents = pgTable(
     // Multi-day functions (haldi/mehndi/sangeet/...): nullable for
     // backward compatibility with single-day timelines.
     eventDate: text("event_date"), // e.g. "2027-02-14"
-    location: text("location"), // e.g. "Santa María Chapel"
+    location: text("location"), // e.g. "Shree Vatika Lawns"
     venueAddress: text("venue_address"),
     mapUrl: text("map_url"),
     dressCode: text("dress_code"),

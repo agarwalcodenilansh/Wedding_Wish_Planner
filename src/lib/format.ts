@@ -32,6 +32,18 @@ export function formatIndianDate(dateStr: string | null | undefined): string {
   return `${d.padStart(2, "0")}/${m.padStart(2, "0")}/${y}`;
 }
 
+/** "19:30" -> "7:30 pm" for guest-facing display. Passes through anything else. */
+export function formatTime12h(time: string | null | undefined): string {
+  if (!time) return "";
+  const m = /^(\d{1,2}):(\d{2})$/.exec(time.trim());
+  if (!m) return time;
+  const h24 = Number(m[1]);
+  if (h24 > 23) return time;
+  const suffix = h24 >= 12 ? "pm" : "am";
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${m[2]} ${suffix}`;
+}
+
 export function formatRelativeTime(isoOrDate: string | Date): string {
   const date = typeof isoOrDate === "string" ? new Date(isoOrDate) : isoOrDate;
   const diffMs = Date.now() - date.getTime();

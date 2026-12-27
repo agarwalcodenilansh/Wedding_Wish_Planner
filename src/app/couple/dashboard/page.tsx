@@ -122,6 +122,7 @@ export default async function CoupleDashboardPage({
       spotifyUrl: wedding.spotifyUrl,
       driveUrl: wedding.driveUrl,
       showPlaylist: wedding.showPlaylist,
+      cardTemplateId: wedding.cardTemplateId,
     },
     couple: {
       id: couple.id,

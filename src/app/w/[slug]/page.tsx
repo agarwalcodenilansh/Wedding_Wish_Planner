@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
@@ -9,7 +10,12 @@ import {
   weddingSongs,
   weddings,
 } from "@/db/schema";
-import { computeGoalProgress, parseWeddingPhotos } from "@/lib/format";
+import {
+  computeGoalProgress,
+  formatWeddingDate,
+  parseWeddingPhotos,
+} from "@/lib/format";
+import { resolveCardTemplate } from "@/lib/card-templates";
 import { ensureDemoSeeded } from "@/lib/seed";
 import {
   GuestWeddingClient,
@@ -17,6 +23,47 @@ import {
 } from "@/components/GuestWeddingClient";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const rows = await db
+    .select()
+    .from(weddings)
+    .where(eq(weddings.slug, slug))
+    .limit(1)
+    .catch(() => []);
+  if (rows.length === 0) {
+    return { title: "AreOne — Shagun with meaning" };
+  }
+  const wedding = rows[0];
+  const couple = `${wedding.partner1Name} & ${wedding.partner2Name}`;
+  const template = resolveCardTemplate(wedding.cardTemplateId);
+  const image = template.artwork ?? wedding.coverImage ?? undefined;
+  const description = `${couple} ki shaadi — ${formatWeddingDate(
+    wedding.weddingDate,
+    "en"
+  )}${wedding.venueName ? `, ${wedding.venueName}` : ""}. Karyakram, RSVP aur shagun, sab ek hi link par.`;
+  return {
+    title: `${couple} — AreOne Invitation`,
+    description,
+    openGraph: {
+      title: `${couple} — AreOne Invitation`,
+      description,
+      type: "website",
+      images: image ? [{ url: image, width: 900, height: 1200 }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${couple} — AreOne Invitation`,
+      description,
+      images: image ? [image] : undefined,
+    },
+  };
+}
 
 export default async function GuestWeddingPage({
   params,
@@ -89,6 +136,7 @@ export default async function GuestWeddingPage({
       spotifyUrl: wedding.spotifyUrl,
       driveUrl: wedding.driveUrl,
       showPlaylist: wedding.showPlaylist,
+      cardTemplateId: wedding.cardTemplateId,
     },
     goals: allGoals
       .filter((g) => g.status !== "hidden" && g.status !== "deleted")

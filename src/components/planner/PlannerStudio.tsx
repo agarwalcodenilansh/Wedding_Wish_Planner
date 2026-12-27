@@ -66,6 +66,7 @@ export interface StudioWedding {
   hashtag: string | null;
   driveUrl: string | null;
   showPlaylist: boolean;
+  cardTemplateId?: string | null;
 }
 
 const inputClass =

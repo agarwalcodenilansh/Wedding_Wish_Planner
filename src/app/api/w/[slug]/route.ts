@@ -137,6 +137,7 @@ export async function GET(
         spotifyUrl: wedding.spotifyUrl,
         driveUrl: wedding.driveUrl,
         showPlaylist: wedding.showPlaylist,
+      cardTemplateId: wedding.cardTemplateId,
       },
       goals: visibleGoals,
       receivedGifts: publicReceivedGifts,
