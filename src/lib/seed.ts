@@ -27,26 +27,16 @@ export async function ensureDemoSeeded(): Promise<void> {
 }
 
 async function runSeed(): Promise<void> {
-  const existingCouple = await db
-    .select()
-    .from(couples)
-    .where(eq(couples.phone, DEMO_PHONE))
-    .limit(1);
-
-  if (existingCouple.length === 0) {
-    await seedDemoWedding();
-    return;
-  }
-
-  // Ensure planner items exist for existing demo wedding
+  // The public demo wedding is identified by slug, not by phone: locally,
+  // seed-local.mjs uses the same demo phone for the Aarav/Diya wedding,
+  // and the landing "Demo dekho" link must never 404.
   const existingWedding = await db
     .select()
     .from(weddings)
-    .where(eq(weddings.coupleId, existingCouple[0].id))
+    .where(eq(weddings.slug, DEMO_SLUG))
     .limit(1);
 
   if (existingWedding.length === 0) {
-    // The demo couple can outlive its wedding if the sample page is deleted.
     await seedDemoWedding();
     return;
   }
@@ -233,18 +223,39 @@ export async function seedDemoWedding(): Promise<{
 
   let coupleId: string;
   if (existingCouple.length > 0) {
-    coupleId = existingCouple[0].id;
     const existingWedding = await db
       .select()
       .from(weddings)
-      .where(eq(weddings.coupleId, coupleId))
+      .where(eq(weddings.coupleId, existingCouple[0].id))
       .limit(1);
-    if (existingWedding.length > 0) {
+    if (existingWedding.length > 0 && existingWedding[0].slug === DEMO_SLUG) {
       return {
-        coupleId,
+        coupleId: existingCouple[0].id,
         weddingId: existingWedding[0].id,
         slug: existingWedding[0].slug,
       };
+    }
+    if (existingWedding.length === 0) {
+      coupleId = existingCouple[0].id;
+    } else {
+      // Demo phone already owns another (local seed) wedding — give the
+      // public demo its own couple row so /w/<DEMO_SLUG> always exists.
+      const fallbackPhone = "+919876543211";
+      const [fallback] = await db
+        .insert(couples)
+        .values({ phone: fallbackPhone })
+        .onConflictDoNothing()
+        .returning();
+      if (fallback) {
+        coupleId = fallback.id;
+      } else {
+        const [row] = await db
+          .select()
+          .from(couples)
+          .where(eq(couples.phone, fallbackPhone))
+          .limit(1);
+        coupleId = row.id;
+      }
     }
   } else {
     const [insertedCouple] = await db
