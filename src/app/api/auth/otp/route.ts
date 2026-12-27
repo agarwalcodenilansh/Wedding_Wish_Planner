@@ -5,6 +5,8 @@ import { db } from "@/db";
 import { otpCodes } from "@/db/schema";
 import { normalizeIndianPhone } from "@/lib/format";
 import { ensureDemoSeeded } from "@/lib/seed";
+import { hashOtp } from "@/lib/security";
+import { deliverOtp } from "@/lib/otp";
 
 export async function POST(request: Request) {
   try {
@@ -46,17 +48,19 @@ export async function POST(request: Request) {
 
     await db.insert(otpCodes).values({
       phone: normalized,
-      code,
+      code: hashOtp(normalized, code),
       expiresAt,
       used: false,
     });
+
+    const delivery = await deliverOtp(normalized, code);
 
     return NextResponse.json({
       ok: true,
       phone: normalized,
       cooldownSeconds: 30,
-      // Prototype mode: surfaced in UI banner since no paid SMS gateway is attached
-      devOtp: code,
+      // Present only in local development; never in production.
+      ...(delivery.devOtp ? { devOtp: delivery.devOtp } : {}),
     });
   } catch (err) {
     console.error("POST /api/auth/otp error:", err);

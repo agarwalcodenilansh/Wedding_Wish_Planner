@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { and, eq, gt } from "drizzle-orm";
 import { db } from "@/db";
 import { couples, sessions, weddings } from "@/db/schema";
+import { hashSessionToken } from "@/lib/security";
 
 export const SESSION_COOKIE_NAME = "wg_session";
 const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
@@ -13,7 +14,7 @@ export async function createSession(coupleId: string): Promise<string> {
 
   await db.insert(sessions).values({
     coupleId,
-    token,
+    token: hashSessionToken(token),
     expiresAt,
   });
 
@@ -33,7 +34,7 @@ export async function clearSession(): Promise<void> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (token) {
-    await db.delete(sessions).where(eq(sessions.token, token));
+    await db.delete(sessions).where(eq(sessions.token, hashSessionToken(token)));
   }
   cookieStore.delete(SESSION_COOKIE_NAME);
 }
@@ -51,7 +52,7 @@ export async function getSessionCouple() {
     })
     .from(sessions)
     .innerJoin(couples, eq(sessions.coupleId, couples.id))
-    .where(and(eq(sessions.token, token), gt(sessions.expiresAt, now)))
+    .where(and(eq(sessions.token, hashSessionToken(token)), gt(sessions.expiresAt, now)))
     .limit(1);
 
   if (rows.length === 0) return null;

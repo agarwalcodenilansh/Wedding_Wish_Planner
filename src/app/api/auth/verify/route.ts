@@ -5,6 +5,7 @@ import { couples, otpCodes } from "@/db/schema";
 import { normalizeIndianPhone } from "@/lib/format";
 import { createSession, getCouplePrimaryWedding } from "@/lib/auth";
 import { ensureDemoSeeded } from "@/lib/seed";
+import { hashOtp } from "@/lib/security";
 
 export async function POST(request: Request) {
   try {
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
       .where(
         and(
           eq(otpCodes.phone, normalized),
-          eq(otpCodes.code, otp),
+          eq(otpCodes.code, hashOtp(normalized, otp)),
           eq(otpCodes.used, false),
           gt(otpCodes.expiresAt, now)
         )

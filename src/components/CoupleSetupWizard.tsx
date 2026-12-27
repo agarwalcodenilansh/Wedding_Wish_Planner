@@ -115,7 +115,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
     }
     setError(null);
     setEditingGoal({
-      localId: `goal-${Date.now()}`,
+      localId: `goal-${crypto.randomUUID()}`,
       title: tpl.title,
       description: tpl.description,
       type: tpl.type,

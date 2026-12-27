@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   X,
   Smartphone,
@@ -81,32 +81,27 @@ export function GuestClaimSheet({
   const [submittedAmount, setSubmittedAmount] = useState<number | null>(null);
   const [submittedMethod, setSubmittedMethod] = useState<"upi" | "cash">("upi");
   const [copied, setCopied] = useState(false);
-  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const isMobileDevice = useSyncExternalStore(
+    () => () => {},
+    () =>
+      /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      window.innerWidth < 768,
+    () => false
+  );
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const mobile =
-        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-        window.innerWidth < 768;
-      setIsMobileDevice(mobile);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (goal) {
-      setStep("form");
-      setError(null);
-      setPaymentData(null);
-      setCopied(false);
-      // Pre-suggest a warm amount for contribution/open goals, empty for item goals
-      if (goal.type === "item") {
-        setAmount("");
-      } else {
-        setAmount("2100");
-      }
-      setMethod(goal.type === "item" ? "cash" : "upi");
-    }
-  }, [goal]);
+  // Reset the sheet whenever a different goal is opened
+  // (React "adjust state during render" pattern).
+  const [lastGoalId, setLastGoalId] = useState<string | null>(null);
+  if (goal && goal.id !== lastGoalId) {
+    setLastGoalId(goal.id);
+    setStep("form");
+    setError(null);
+    setPaymentData(null);
+    setCopied(false);
+    // Pre-suggest a warm amount for contribution/open goals, empty for item goals
+    setAmount(goal.type === "item" ? "" : "2100");
+    setMethod(goal.type === "item" ? "cash" : "upi");
+  }
 
   if (!goal) return null;
 
