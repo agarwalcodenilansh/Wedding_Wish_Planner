@@ -60,7 +60,7 @@ export default function PrivacyPage() {
       <main className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-8">
         <h1 className="text-4xl leading-tight text-[#1A1714] sm:text-5xl">Privacy, in plain words</h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5A5348]">
-          This page explains how AreOne looks after your and your guests' information. No hidden meanings — what is written is what it is.
+          This page explains how AreOne looks after your and your guests&rsquo; information. No hidden meanings — what is written is what it is.
         </p>
         <div className="mt-12 space-y-10">
           {SECTIONS.map((section) => (
