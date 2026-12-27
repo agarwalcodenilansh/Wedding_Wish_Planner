@@ -34,16 +34,16 @@ export async function generateMetadata({
     .limit(1)
     .catch(() => []);
   if (rows.length === 0) {
-    return { title: "AreOne — Shagun with meaning" };
+    return { title: "AreOne — Gifts with meaning" };
   }
   const wedding = rows[0];
   const couple = `${wedding.partner1Name} & ${wedding.partner2Name}`;
   const template = resolveCardTemplate(wedding.cardTemplateId);
   const image = template.artwork ?? wedding.coverImage ?? undefined;
-  const description = `${couple} ki shaadi — ${formatWeddingDate(
+  const description = `The wedding of ${couple} — ${formatWeddingDate(
     wedding.weddingDate,
     "en"
-  )}${wedding.venueName ? `, ${wedding.venueName}` : ""}. Karyakram, RSVP aur shagun, sab ek hi link par.`;
+  )}${wedding.venueName ? `, ${wedding.venueName}` : ""}. Celebrations, RSVP and gifts, all on one link.`;
   return {
     title: `${couple} — AreOne Invitation`,
     description,
