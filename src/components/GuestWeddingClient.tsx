@@ -37,8 +37,6 @@ import {
 import {
   TornEdgeBottom,
   TornEdgeTop,
-  TornPaperBlueBottom,
-  TornPaperBlueTop,
 } from "@/components/TornPaperDivider";
 
 export interface PublicWeddingPayload {
@@ -283,17 +281,17 @@ export function GuestWeddingClient({
   function getTimelineIcon(icon: string) {
     switch (icon) {
       case "arrival":
-        return <LocationArrivalIcon className="h-6 w-6 text-[#85866B]" />;
+        return <LocationArrivalIcon className="h-6 w-6 text-[#C9A227]" />;
       case "ceremony":
-        return <VenueChapelIcon className="h-6 w-6 text-[#85866B]" />;
+        return <VenueChapelIcon className="h-6 w-6 text-[#C9A227]" />;
       case "toast":
-        return <ToastGlassesIcon className="h-6 w-6 text-[#85866B]" />;
+        return <ToastGlassesIcon className="h-6 w-6 text-[#C9A227]" />;
       case "dinner":
-        return <DinnerSettingIcon className="h-6 w-6 text-[#85866B]" />;
+        return <DinnerSettingIcon className="h-6 w-6 text-[#C9A227]" />;
       case "party":
-        return <DiscoBallPartyIcon className="h-6 w-6 text-[#85866B]" />;
+        return <DiscoBallPartyIcon className="h-6 w-6 text-[#C9A227]" />;
       default:
-        return <VenueChapelIcon className="h-6 w-6 text-[#85866B]" />;
+        return <VenueChapelIcon className="h-6 w-6 text-[#C9A227]" />;
     }
   }
 
@@ -313,7 +311,7 @@ export function GuestWeddingClient({
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#2D2A26] pb-24 text-[#49463E]">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#2A050F] pb-24 text-[#49463E]">
       {/* ======================================================== */}
       {/* FULL-SCREEN MUTED GRAYSCALE BLURRED PHOTOGRAPHIC BG      */}
       {/* ======================================================== */}
@@ -321,9 +319,9 @@ export function GuestWeddingClient({
         <img
           src={coverPhoto}
           alt=""
-          className="h-full w-full object-cover grayscale brightness-50 contrast-125 blur-md scale-105 animate-subtle-scale"
+          className="h-full w-full object-cover brightness-[0.45] contrast-110 sepia-[0.35] blur-md scale-105 animate-subtle-scale"
         />
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#420615]/70 via-[#5C0A1E]/45 to-[#2A050F]/85 backdrop-blur-[2px]" />
       </div>
 
       {/* Preview banner for couples inspecting guest view */}
@@ -343,9 +341,9 @@ export function GuestWeddingClient({
       <header className="relative z-20 mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 rounded-full bg-black/30 px-3.5 py-1.5 backdrop-blur-md transition hover:bg-black/45"
+          className="group inline-flex items-center gap-2 rounded-full border border-[#C9A227]/50 bg-[#420615]/60 px-4 py-1.5 backdrop-blur-md transition hover:bg-[#420615]/80"
         >
-          <span className="font-script text-xl text-[#FAF7F0]">AreOne</span>
+          <span className="font-script text-2xl text-[#F6E7C1]">AreOne</span>
           <span className="text-[10px] uppercase tracking-[0.2em] text-[#EEE7DA]/80">
             Invitation
           </span>
@@ -362,7 +360,7 @@ export function GuestWeddingClient({
             onClick={() => setLang("en")}
             className={`min-h-[28px] rounded-full px-3 text-xs font-semibold transition ${
               lang === "en"
-                ? "bg-[#85866B] text-white"
+                ? "bg-[#5C0A1E] text-[#F6E7C1] ring-1 ring-[#C9A227]/70"
                 : "text-white/80 hover:text-white"
             }`}
           >
@@ -373,7 +371,7 @@ export function GuestWeddingClient({
             onClick={() => setLang("hi")}
             className={`min-h-[28px] rounded-full px-3 text-xs font-semibold transition ${
               lang === "hi"
-                ? "bg-[#85866B] text-white"
+                ? "bg-[#5C0A1E] text-[#F6E7C1] ring-1 ring-[#C9A227]/70"
                 : "text-white/80 hover:text-white"
             }`}
           >
@@ -390,74 +388,79 @@ export function GuestWeddingClient({
           {/* ==================================================== */}
           {/* LEFT PANEL --- MAIN INVITATION CARD                  */}
           {/* ==================================================== */}
-          <article className="paper-panel animate-panel-left relative overflow-hidden rounded-[36px] pb-10 transition-shadow">
+          <article className="invite-card animate-panel-left relative overflow-hidden rounded-[36px] pb-10">
             {/* 1. Hero Photograph */}
-            <div className="relative aspect-[4/4.8] w-full overflow-hidden bg-[#EEE7DA]">
+            <div className="px-5 pt-6 sm:px-7"><div className="invite-arch relative aspect-[4/4.6] w-full overflow-hidden bg-[#F3E6CF]">
               <img
                 src={coverPhoto}
                 alt={coupleName}
                 className="h-full w-full object-cover object-top"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/35" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#420615]/85 via-[#5C0A1E]/15 to-transparent" />
 
               {/* Invitation Introduction Overlay */}
               <div className="absolute inset-x-0 bottom-6 px-6 text-center text-[#FAF7F0] sm:px-8">
-                <p className="text-[11px] font-medium uppercase tracking-[0.25em] text-[#FAF7F0]/85">
+                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#F6E7C1]">
                   We&apos;re Getting Married
                 </p>
 
                 {/* Expressive Script Names */}
-                <h1 className="font-script my-1.5 text-5xl font-normal leading-tight text-white drop-shadow-sm sm:text-6xl">
+                <h1 className="font-script my-1.5 text-6xl font-normal leading-tight text-[#FFF9EE] drop-shadow-[0_2px_10px_rgba(66,6,21,0.6)] sm:text-7xl">
                   {wedding.partner1Name} & {wedding.partner2Name}
                 </h1>
 
                 {/* Refined Serif Wedding Date */}
-                <p className="font-editorial text-lg tracking-widest text-[#FAF7F0]/95">
+                <p className="font-editorial text-xl font-semibold tracking-[0.18em] text-[#F6E7C1]">
                   {formatWeddingDate(wedding.weddingDate, lang)}
                 </p>
 
                 {/* Subtle Botanical Sprig Overlay */}
                 <div className="mt-2 flex justify-center text-[#FAF7F0]/65">
-                  <span className="text-sm">~««»»~</span>
+                  <span className="text-sm tracking-[0.5em] text-[#C9A227]">◆ ◆ ◆</span>
                 </div>
               </div>
             </div>
+            </div>
 
-            {/* Organic Torn Paper Edge Transition */}
-            <TornEdgeBottom fillColor="#F5F0E7" className="w-full -mt-5 relative z-10 block" />
+            {/* Gold divider under the arch */}
+            <div className="mx-8 mt-7 flex items-center justify-center gap-2 text-[#C9A227]">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#C9A227]" />
+              <span className="text-xs">◆</span>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#C9A227]" />
+            </div>
 
             {/* 3. Countdown Section */}
             <div className="px-6 pt-3 pb-6 text-center sm:px-8">
-              <div className="grid grid-cols-4 divide-x divide-[#B7A991]/35 border-b border-[#B7A991]/30 pb-6 pt-1 text-center">
+              <div className="grid grid-cols-4 divide-x divide-[#C9A227]/40 border-b border-[#C9A227]/35 pb-6 pt-1 text-center">
                 <div className="px-1">
-                  <span className="font-editorial block text-3xl font-light tabular-nums text-[#49463E] sm:text-4xl">
+                  <span className="font-editorial block text-4xl font-semibold tabular-nums text-[#5C0A1E] sm:text-[42px]">
                     {timeLeft.days}
                   </span>
-                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#777166]">
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A7B1E]">
                     Days
                   </p>
                 </div>
                 <div className="px-1">
-                  <span className="font-editorial block text-3xl font-light tabular-nums text-[#49463E] sm:text-4xl">
+                  <span className="font-editorial block text-4xl font-semibold tabular-nums text-[#5C0A1E] sm:text-[42px]">
                     {timeLeft.hours}
                   </span>
-                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#777166]">
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A7B1E]">
                     Hours
                   </p>
                 </div>
                 <div className="px-1">
-                  <span className="font-editorial block text-3xl font-light tabular-nums text-[#49463E] sm:text-4xl">
+                  <span className="font-editorial block text-4xl font-semibold tabular-nums text-[#5C0A1E] sm:text-[42px]">
                     {timeLeft.minutes}
                   </span>
-                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#777166]">
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A7B1E]">
                     Minutes
                   </p>
                 </div>
                 <div className="px-1">
-                  <span className="font-editorial block text-3xl font-light tabular-nums text-[#85866B] sm:text-4xl">
+                  <span className="font-editorial block text-4xl font-semibold tabular-nums text-[#C9A227] sm:text-[42px]">
                     {timeLeft.seconds}
                   </span>
-                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#777166]">
+                  <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A7B1E]">
                     Seconds
                   </p>
                 </div>
@@ -465,24 +468,24 @@ export function GuestWeddingClient({
 
               {/* Delicate Botanical Divider */}
               <div className="my-6 flex justify-center">
-                <BotanicalSprig className="w-24 text-[#B7A991]" />
+                <BotanicalSprig className="w-24 text-[#C9A227]" />
               </div>
 
               {/* 4. Ceremony Details */}
               <section className="space-y-3 py-2">
                 <div className="flex justify-center">
-                  <VenueChapelIcon className="h-10 w-10 text-[#85866B]" />
+                  <VenueChapelIcon className="h-11 w-11 text-[#C9A227]" />
                 </div>
-                <h2 className="font-editorial text-2xl font-normal text-[#49463E] sm:text-3xl">
+                <h2 className="font-editorial text-3xl font-semibold text-[#5C0A1E] sm:text-4xl">
                   Ceremony
                 </h2>
-                <div className="text-xs uppercase tracking-widest text-[#777166]">
+                <div className="text-sm font-semibold uppercase tracking-[0.22em] text-[#9A7B1E]">
                   <span>— {ceremonyEvent.time} —</span>
                 </div>
-                <p className="font-editorial text-sm font-semibold uppercase tracking-wider text-[#49463E]">
+                <p className="font-editorial text-lg font-semibold uppercase tracking-wider text-[#5C0A1E]">
                   {ceremonyEvent.location || "Santa María Chapel"}
                 </p>
-                <p className="text-xs text-[#777166]">
+                <p className="text-[15px] text-[#6B5A4E]">
                   {ceremonyEvent.description || "Ronda, Málaga"}
                 </p>
 
@@ -490,7 +493,7 @@ export function GuestWeddingClient({
                   <button
                     type="button"
                     onClick={() => setViewingEvent(ceremonyEvent)}
-                    className="btn-olive inline-flex items-center rounded-full px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                    className="btn-invite inline-flex min-h-[48px] items-center rounded-full px-8 text-sm font-semibold uppercase tracking-[0.16em]"
                   >
                     View Details
                   </button>
@@ -499,24 +502,24 @@ export function GuestWeddingClient({
 
               {/* Divider */}
               <div className="my-6 flex justify-center">
-                <BotanicalSprig className="w-24 text-[#B7A991]" />
+                <BotanicalSprig className="w-24 text-[#C9A227]" />
               </div>
 
               {/* 5. Reception Details */}
               <section className="space-y-3 py-2">
                 <div className="flex justify-center">
-                  <ToastGlassesIcon className="h-10 w-10 text-[#85866B]" />
+                  <ToastGlassesIcon className="h-11 w-11 text-[#C9A227]" />
                 </div>
-                <h2 className="font-editorial text-2xl font-normal text-[#49463E] sm:text-3xl">
+                <h2 className="font-editorial text-3xl font-semibold text-[#5C0A1E] sm:text-4xl">
                   Reception
                 </h2>
-                <div className="text-xs uppercase tracking-widest text-[#777166]">
+                <div className="text-sm font-semibold uppercase tracking-[0.22em] text-[#9A7B1E]">
                   <span>— {receptionEvent.time} —</span>
                 </div>
-                <p className="font-editorial text-sm font-semibold uppercase tracking-wider text-[#49463E]">
+                <p className="font-editorial text-lg font-semibold uppercase tracking-wider text-[#5C0A1E]">
                   {receptionEvent.location || "Finca La Concepción"}
                 </p>
-                <p className="text-xs text-[#777166]">
+                <p className="text-[15px] text-[#6B5A4E]">
                   {receptionEvent.description || "Marbella, Málaga"}
                 </p>
 
@@ -524,7 +527,7 @@ export function GuestWeddingClient({
                   <button
                     type="button"
                     onClick={() => setViewingEvent(receptionEvent)}
-                    className="btn-olive inline-flex items-center rounded-full px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                    className="btn-invite inline-flex min-h-[48px] items-center rounded-full px-8 text-sm font-semibold uppercase tracking-[0.16em]"
                   >
                     View Details
                   </button>
@@ -534,7 +537,7 @@ export function GuestWeddingClient({
 
             {/* 6. Closing Photograph with Torn Deckled Transition */}
             <div className="relative mt-4">
-              <TornEdgeTop fillColor="#F5F0E7" className="w-full -mb-5 relative z-10 block rotate-180" />
+              <TornEdgeTop fillColor="#FFF9EE" className="w-full -mb-5 relative z-10 block rotate-180" />
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EEE7DA]">
                 <img
                   src={thirdPhoto}
@@ -567,32 +570,32 @@ export function GuestWeddingClient({
           {/* ==================================================== */}
           {/* RIGHT PANEL --- WEDDING EXPERIENCE CARD              */}
           {/* ==================================================== */}
-          <article className="paper-panel animate-panel-right relative overflow-hidden rounded-[36px] transition-shadow">
+          <article className="invite-card animate-panel-right relative overflow-hidden rounded-[36px]">
             {/* 1. Monogram & Header */}
             <div className="px-6 pt-8 pb-5 text-center sm:px-8">
               <div className="flex items-center justify-center gap-3">
-                <span className="font-script text-4xl text-[#49463E]">AreOne</span>
+                <span className="font-script text-5xl text-[#5C0A1E]">AreOne</span>
               </div>
-              <div className="mt-1 flex items-center justify-center gap-3 text-xs uppercase tracking-[0.2em] text-[#777166]">
-                <span className="text-[#85866B]">🌿</span>
+              <div className="mt-1 flex items-center justify-center gap-3 text-[13px] font-semibold uppercase tracking-[0.24em] text-[#9A7B1E]">
+                <span className="text-[#C9A227]">◆</span>
                 <span>The Wedding Day</span>
-                <span className="text-[#85866B]">🌿</span>
+                <span className="text-[#C9A227]">◆</span>
               </div>
-              <div className="mx-auto mt-4 h-[1px] w-16 bg-[#B7A991]/40" />
+              <div className="mx-auto mt-4 flex items-center justify-center gap-2"><span className="h-px w-12 bg-gradient-to-r from-transparent to-[#C9A227]" /><span className="text-[10px] text-[#C9A227]">◆</span><span className="h-px w-12 bg-gradient-to-l from-transparent to-[#C9A227]" /></div>
 
               {/* 2. Event Timeline */}
-              <div className="relative mx-auto mt-8 max-w-xs space-y-7 text-left before:absolute before:bottom-3 before:left-[19px] before:top-3 before:w-[1px] before:bg-[#B7A991]/50">
+              <div className="relative mx-auto mt-8 max-w-xs space-y-7 text-left before:absolute before:bottom-3 before:left-[19px] before:top-3 before:w-[1px] before:bg-[#C9A227]/60">
                 {events.length > 0 ? (
                   events.map((evt) => (
                     <div key={evt.id} className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/40 bg-[#FAF7F0] shadow-xs">
+                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
                         {getTimelineIcon(evt.icon)}
                       </div>
                       <div className="flex-1">
-                        <span className="font-editorial text-sm font-semibold tabular-nums text-[#85866B]">
+                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">
                           {evt.time}
                         </span>
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#49463E]">
+                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">
                           {evt.title}
                         </p>
                       </div>
@@ -601,48 +604,48 @@ export function GuestWeddingClient({
                 ) : (
                   <>
                     <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/40 bg-[#FAF7F0] shadow-xs">
-                        <LocationArrivalIcon className="h-6 w-6 text-[#85866B]" />
+                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
+                        <LocationArrivalIcon className="h-6 w-6 text-[#C9A227]" />
                       </div>
                       <div>
-                        <span className="font-editorial text-sm font-semibold tabular-nums text-[#85866B]">15:00</span>
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#49463E]">Location arrival</p>
+                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">15:00</span>
+                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Location arrival</p>
                       </div>
                     </div>
                     <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/40 bg-[#FAF7F0] shadow-xs">
-                        <VenueChapelIcon className="h-6 w-6 text-[#85866B]" />
+                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
+                        <VenueChapelIcon className="h-6 w-6 text-[#C9A227]" />
                       </div>
                       <div>
-                        <span className="font-editorial text-sm font-semibold tabular-nums text-[#85866B]">16:00</span>
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#49463E]">Ceremony</p>
+                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">16:00</span>
+                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Ceremony</p>
                       </div>
                     </div>
                     <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/40 bg-[#FAF7F0] shadow-xs">
-                        <ToastGlassesIcon className="h-6 w-6 text-[#85866B]" />
+                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
+                        <ToastGlassesIcon className="h-6 w-6 text-[#C9A227]" />
                       </div>
                       <div>
-                        <span className="font-editorial text-sm font-semibold tabular-nums text-[#85866B]">17:00</span>
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#49463E]">Toast</p>
+                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">17:00</span>
+                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Toast</p>
                       </div>
                     </div>
                     <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/40 bg-[#FAF7F0] shadow-xs">
-                        <DinnerSettingIcon className="h-6 w-6 text-[#85866B]" />
+                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
+                        <DinnerSettingIcon className="h-6 w-6 text-[#C9A227]" />
                       </div>
                       <div>
-                        <span className="font-editorial text-sm font-semibold tabular-nums text-[#85866B]">18:30</span>
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#49463E]">Dinner</p>
+                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">18:30</span>
+                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Dinner</p>
                       </div>
                     </div>
                     <div className="relative flex items-center gap-5 pl-1">
-                      <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/40 bg-[#FAF7F0] shadow-xs">
-                        <DiscoBallPartyIcon className="h-6 w-6 text-[#85866B]" />
+                      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C9A227]/70 bg-[#5C0A1E] shadow-[0_6px_16px_-6px_rgba(92,10,30,0.7)]">
+                        <DiscoBallPartyIcon className="h-6 w-6 text-[#C9A227]" />
                       </div>
                       <div>
-                        <span className="font-editorial text-sm font-semibold tabular-nums text-[#85866B]">21:00</span>
-                        <p className="text-xs font-medium uppercase tracking-wider text-[#49463E]">Party</p>
+                        <span className="font-editorial text-lg font-semibold tabular-nums text-[#5C0A1E]">21:00</span>
+                        <p className="text-sm font-semibold uppercase tracking-wider text-[#6B5A4E]">Party</p>
                       </div>
                     </div>
                   </>
@@ -652,7 +655,7 @@ export function GuestWeddingClient({
 
             {/* 3. Embedded Joyful Couple Photograph with Torn Edges */}
             <div className="relative my-4">
-              <TornEdgeTop fillColor="#F5F0E7" className="w-full -mb-5 relative z-10 block rotate-180" />
+              <TornEdgeTop fillColor="#FFF9EE" className="w-full -mb-5 relative z-10 block rotate-180" />
               <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#EEE7DA]">
                 <img
                   src={secondPhoto}
@@ -660,20 +663,19 @@ export function GuestWeddingClient({
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-              <TornEdgeBottom fillColor="#F5F0E7" className="w-full -mt-5 relative z-10 block" />
+              <TornEdgeBottom fillColor="#FFF9EE" className="w-full -mt-5 relative z-10 block" />
             </div>
 
             {/* 4. Social Sharing Section (Dusty Blue Paper Panel) */}
             <div className="relative mx-4 my-6 sm:mx-6">
-              <TornPaperBlueTop className="w-full -mb-3 relative z-10 block" />
-              <div className="rounded-[28px] bg-[#DDE5EB] px-6 py-7 text-center text-[#4D6273] shadow-xs">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-[#4D6273]/20 bg-white/80 shadow-xs">
-                  <Camera className="h-5 w-5 text-[#4D6273]" />
+              <div className="rounded-[28px] border border-[#C9A227]/60 bg-gradient-to-br from-[#5C0A1E] via-[#6E0C26] to-[#420615] px-6 py-8 text-center text-[#F6E7C1] shadow-[0_18px_40px_-18px_rgba(66,6,21,0.8)]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#C9A227]/70 bg-white/10">
+                  <Camera className="h-5 w-5 text-[#C9A227]" />
                 </div>
-                <h3 className="font-editorial mt-3 text-lg uppercase tracking-[0.2em] text-[#4D6273]">
+                <h3 className="font-editorial mt-3 text-2xl font-semibold uppercase tracking-[0.18em] text-[#FFF9EE]">
                   Share The Love
                 </h3>
-                <p className="mx-auto mt-1.5 max-w-xs text-xs leading-relaxed text-[#4D6273]/85">
+                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-[#F6E7C1]/85">
                   Help us capture our special day by sharing your photos and stories.
                 </p>
 
@@ -683,7 +685,7 @@ export function GuestWeddingClient({
                       href={wedding.driveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-olive inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold tracking-wider"
+                      className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#C9A227]/80 bg-[#FFF9EE] px-7 text-sm font-semibold tracking-wider text-[#5C0A1E] transition hover:bg-[#F6E7C1]"
                     >
                       <Upload className="h-3.5 w-3.5 text-white/85" />
                       Upload your photos
@@ -694,8 +696,8 @@ export function GuestWeddingClient({
                     onClick={handleCopyHashtag}
                     className={
                       wedding.driveUrl
-                        ? "inline-flex items-center gap-2 rounded-full border border-[#4D6273]/30 bg-white/60 px-5 py-2 text-[11px] font-semibold tracking-wider text-[#4D6273] transition hover:bg-white/85"
-                        : "btn-olive inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold tracking-wider"
+                        ? "inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#C9A227]/70 bg-white/10 px-6 text-sm font-semibold tracking-wider text-[#F6E7C1] transition hover:bg-white/20"
+                        : "inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#C9A227]/80 bg-[#FFF9EE] px-7 text-sm font-semibold tracking-wider text-[#5C0A1E] transition hover:bg-[#F6E7C1]"
                     }
                   >
                     {copiedHashtag ? (
@@ -712,19 +714,18 @@ export function GuestWeddingClient({
                   </button>
                 </div>
               </div>
-              <TornPaperBlueBottom className="w-full -mt-3 relative z-10 block rotate-180" />
             </div>
 
             {/* 5. Wedding Playlist Section */}
             {wedding.showPlaylist !== false && (
             <div className="px-6 py-6 text-center sm:px-8">
               <div className="flex justify-center">
-                <MusicNoteIllustration className="h-10 w-10 text-[#85866B]" />
+                <MusicNoteIllustration className="h-11 w-11 text-[#C9A227]" />
               </div>
-              <h3 className="font-editorial mt-2 text-xl uppercase tracking-[0.2em] text-[#49463E]">
+              <h3 className="font-editorial mt-2 text-2xl font-semibold uppercase tracking-[0.18em] text-[#5C0A1E]">
                 Our Wedding Playlist
               </h3>
-              <p className="mx-auto mt-1 max-w-xs text-xs text-[#777166]">
+              <p className="mx-auto mt-1.5 max-w-xs text-sm text-[#6B5A4E]">
                 Add a song to get us dancing all night long!
               </p>
 
@@ -732,7 +733,7 @@ export function GuestWeddingClient({
                 <button
                   type="button"
                   onClick={() => setShowAddSongModal(true)}
-                  className="btn-olive inline-flex items-center gap-1.5 rounded-full px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                  className="btn-invite inline-flex min-h-[48px] items-center gap-2 rounded-full px-8 text-sm font-semibold uppercase tracking-[0.16em]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add A Song
@@ -741,7 +742,7 @@ export function GuestWeddingClient({
 
               {/* Guest song requests list if present */}
               {songs.length > 0 && (
-                <div className="mt-6 border-t border-[#B7A991]/30 pt-4 text-left">
+                <div className="mt-6 border-t border-[#C9A227]/35 pt-4 text-left">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#777166]">
                     Guest Song Requests ({songs.length})
                   </p>
@@ -765,10 +766,10 @@ export function GuestWeddingClient({
 
             {/* 6. Closing Signature */}
             <div className="px-6 pb-8 pt-4 text-center sm:px-8">
-              <div className="border-t border-[#B7A991]/35 pt-6">
+              <div className="border-t border-[#C9A227]/40 pt-6">
                 <div className="flex items-center justify-center gap-3">
-                  <span className="font-script text-3xl text-[#49463E]">AreOne</span>
-                  <span className="text-[#85866B]">««»»</span>
+                  <span className="font-script text-4xl text-[#5C0A1E]">AreOne</span>
+                  <span className="tracking-[0.4em] text-[#C9A227]">◆◆◆</span>
                 </div>
               </div>
             </div>

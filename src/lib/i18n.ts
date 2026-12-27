@@ -96,7 +96,7 @@ export const GUEST_COPY: Record<SupportedLang, GuestCopy> = {
     emptyReceivedList: "Nothing yet, so anything you choose will be wonderful",
     givenByPrefix: "From",
     footerTrust: "Your gift goes directly to the couple. We never handle any money.",
-    footerSub: "Wedding Goals · Shagun with meaning",
+    footerSub: "AreOne · Shagun with meaning",
     claimSheetTitle: "Send your shagun",
     yourNameLabel: "Your name",
     yourNamePlaceholder: "e.g., Meera Aunty or Aarav",
@@ -168,7 +168,7 @@ export const GUEST_COPY: Record<SupportedLang, GuestCopy> = {
     givenByPrefix: "प्रेषक",
     footerTrust:
       "आपका उपहार सीधे युगल के खाते में जाता है। हम कभी भी कोई धनराशि नहीं रखते।",
-    footerSub: "Wedding Goals · अर्थपूर्ण शगुन",
+    footerSub: "AreOne · अर्थपूर्ण शगुन",
     claimSheetTitle: "अपना शगुन भेजें",
     yourNameLabel: "आपका नाम",
     yourNamePlaceholder: "जैसे: मीरा मौसी या आरव",

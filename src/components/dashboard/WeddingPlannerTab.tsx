@@ -22,6 +22,7 @@ import {
   Trash2,
   Utensils,
 } from "lucide-react";
+import { formatIndianDate } from "@/lib/format";
 import type {
   DashboardChecklistItem,
   DashboardEvent,
@@ -484,9 +485,10 @@ export function WeddingPlannerTab({
                   className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
                 />
                 <label className="text-xs text-[#EEE7DA]/70">
-                  Function ki date
+                  Function ki date (DD/MM/YYYY)
                   <input
                     type="date"
+                    lang="en-IN"
                     value={newEventDate}
                     onChange={(e) => setNewEventDate(e.target.value)}
                     className="mt-1 w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] [color-scheme:dark]"
@@ -567,7 +569,7 @@ export function WeddingPlannerTab({
                     <div className="flex-1 rounded-2xl border border-[#FAF7F0]/10 bg-[#FAF7F0]/[0.05] p-4 transition hover:border-[#85866B]/40">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-editorial text-lg font-bold text-[#B7A991]">
-                          {evt.eventDate ? `${evt.eventDate} · ` : ""}
+                          {evt.eventDate ? `${formatIndianDate(evt.eventDate)} · ` : ""}
                           {evt.time}
                         </span>
                         <span className="flex items-center gap-3">

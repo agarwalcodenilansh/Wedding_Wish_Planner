@@ -20,6 +20,18 @@ export function formatWeddingDate(dateStr: string, lang: "en" | "hi" = "en"): st
   }).format(date);
 }
 
+/** "2027-02-11" -> "11/02/2027" (Indian DD/MM/YYYY). Passes through anything else. */
+export function formatIndianDate(dateStr: string | null | undefined): string {
+  if (!dateStr) return "";
+  const parts = dateStr.split("-");
+  if (parts.length !== 3) return dateStr;
+  const [y, m, d] = parts;
+  if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m) || !/^\d{1,2}$/.test(d)) {
+    return dateStr;
+  }
+  return `${d.padStart(2, "0")}/${m.padStart(2, "0")}/${y}`;
+}
+
 export function formatRelativeTime(isoOrDate: string | Date): string {
   const date = typeof isoOrDate === "string" ? new Date(isoOrDate) : isoOrDate;
   const diffMs = Date.now() - date.getTime();

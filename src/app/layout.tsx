@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Wedding Goals — Shagun with meaning",
+  title: "AreOne — Shagun with meaning",
   description:
     "Share your real life goals with wedding guests through a warm link or QR code. Direct UPI shagun, zero duplicates, no app or login for guests.",
 };

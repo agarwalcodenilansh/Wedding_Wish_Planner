@@ -25,7 +25,7 @@ export default function WeddingNotFound() {
             href="/"
             className="inline-flex min-h-[48px] items-center justify-center rounded-2xl border border-[#EAE2D6] bg-white px-5 text-sm font-medium text-[#231B16] transition hover:bg-[#F7F1E8]"
           >
-            Go to Wedding Goals home
+            Go to AreOne home
           </Link>
         </div>
       </div>
