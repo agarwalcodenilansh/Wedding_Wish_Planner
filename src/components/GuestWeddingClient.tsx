@@ -21,8 +21,10 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { GUEST_COPY, type SupportedLang } from "@/lib/i18n";
-import { formatINR, formatTime12h, formatWeddingDate } from "@/lib/format";
+import { GUEST_COPY, LOCALE_STORAGE_KEY, resolveLocale, type SupportedLang } from "@/lib/i18n";
+import { formatTime12h, formatWeddingDate } from "@/lib/format";
+import { formatMoney, type PaymentMethod } from "@/lib/money";
+import { timezoneAbbreviation, timezoneLabel, zonedMidnightUtc } from "@/lib/cultural";
 import { resolveCardTemplate } from "@/lib/card-templates";
 import { InvitationCardPreview } from "@/components/InvitationCardPreview";
 import { GuestClaimSheet, type PublicGoal } from "@/components/GuestClaimSheet";
@@ -56,6 +58,9 @@ export interface PublicWeddingPayload {
     driveUrl?: string | null;
     showPlaylist: boolean;
     cardTemplateId?: string | null;
+    currency?: string;
+    timezone?: string;
+    paymentMethods?: PaymentMethod[];
     isDemo?: boolean;
   };
   goals: PublicGoal[];
@@ -94,9 +99,28 @@ export function GuestWeddingClient({
   isPreview?: boolean;
 }) {
   const [data, setData] = useState<PublicWeddingPayload>(initialData);
-  const [lang, setLang] = useState<SupportedLang>(
-    initialData.wedding.language === "hi" ? "hi" : "en"
+  const [lang, setLangState] = useState<SupportedLang>(
+    resolveLocale(initialData.wedding.language)
   );
+  const setLang = (next: SupportedLang) => {
+    setLangState(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    } catch {
+      // storage blocked: toggle still works for this visit
+    }
+  };
+  // A guest's own earlier choice wins over the wedding default.
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect */
+    try {
+      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (saved === "en" || saved === "hi") setLangState(saved);
+    } catch {
+      // ignore
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
   const [selectedGoal, setSelectedGoal] = useState<PublicGoal | null>(null);
 
   // Hashtag copied state
@@ -149,7 +173,11 @@ export function GuestWeddingClient({
 
   useEffect(() => {
     function calculateCountdown() {
-      const target = new Date(wedding.weddingDate).getTime();
+      // Count down to the wedding day in the wedding's own timezone,
+      // not the guest's browser timezone.
+      const target =
+        zonedMidnightUtc(wedding.weddingDate, wedding.timezone ?? "Asia/Kolkata") ??
+        new Date(wedding.weddingDate).getTime();
       const now = new Date().getTime();
       const diff = target - now;
 
@@ -169,7 +197,7 @@ export function GuestWeddingClient({
     calculateCountdown();
     const interval = setInterval(calculateCountdown, 1000);
     return () => clearInterval(interval);
-  }, [wedding.weddingDate]);
+  }, [wedding.weddingDate, wedding.timezone]);
 
   const refreshPageData = useCallback(async () => {
     try {
@@ -450,6 +478,11 @@ export function GuestWeddingClient({
                 ))}
               </div>
 
+              <p className="mt-3 text-xs text-[#5A5348]">
+                {lang === "hi" ? "Samay kshetra" : "Times shown in"}{" "}
+                {timezoneLabel(wedding.timezone ?? "Asia/Kolkata")} (
+                {timezoneAbbreviation(wedding.timezone ?? "Asia/Kolkata", new Date(), lang)})
+              </p>
               <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
                 <a
                   href="#events"
@@ -865,23 +898,23 @@ export function GuestWeddingClient({
                               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
                                 <span className="inline-flex items-center gap-1.5 font-semibold text-[#1A1714]">
                                   <span className="h-2 w-2 rounded-full bg-[#1A1714]" />
-                                  {formatINR(goal.receivedAmount ?? 0)} {t.receivedLabel}
+                                  {formatMoney(goal.receivedAmount ?? 0, wedding.currency ?? "INR", lang)} {t.receivedLabel}
                                 </span>
                                 {(goal.pledgedAmount ?? 0) > 0 && (
                                   <span className="inline-flex items-center gap-1.5 text-[#5A5348]">
                                     <span className="h-2 w-2 rounded-full bg-[#C9BBA3]" />
-                                    {formatINR(goal.pledgedAmount ?? 0)} {t.pledgedLabel}
+                                    {formatMoney(goal.pledgedAmount ?? 0, wedding.currency ?? "INR", lang)} {t.pledgedLabel}
                                   </span>
                                 )}
                               </div>
                               <span className="font-semibold tabular-nums text-[#1A1714]">
-                                {t.ofTarget} {formatINR(target)}
+                                {t.ofTarget} {formatMoney(target, wedding.currency ?? "INR", lang)}
                               </span>
                             </div>
                           </>
                         ) : (
                           <p className="text-xs font-semibold tabular-nums text-[#1A1714]">
-                            {t.ofTarget} {formatINR(target)}
+                            {t.ofTarget} {formatMoney(target, wedding.currency ?? "INR", lang)}
                           </p>
                         )}
                       </div>
@@ -916,7 +949,7 @@ export function GuestWeddingClient({
                               <span>{c.name ?? t.aFriend}</span>
                               {c.amount !== null && (
                                 <span className="font-semibold text-[#1A1714]">
-                                  {formatINR(c.amount)}
+                                  {formatMoney(c.amount, wedding.currency ?? "INR", lang)}
                                 </span>
                               )}
                             </span>
@@ -1012,6 +1045,8 @@ export function GuestWeddingClient({
 
       {/* Claim / UPI Sheet */}
       <GuestClaimSheet
+        currency={wedding.currency ?? "INR"}
+        paymentMethods={wedding.paymentMethods ?? ["upi", "cash"]}
         slug={wedding.slug}
         coupleName={coupleName}
         allowAnonymous={wedding.allowAnonymous}

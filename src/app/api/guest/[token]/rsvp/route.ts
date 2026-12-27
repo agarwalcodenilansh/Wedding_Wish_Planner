@@ -52,6 +52,7 @@ export async function GET(
         weddingDate: weddings.weddingDate,
         slug: weddings.slug,
         language: weddings.language,
+        timezone: weddings.timezone,
       })
       .from(weddings)
       .where(eq(weddings.id, guest.weddingId))
@@ -151,7 +152,7 @@ export async function POST(
               ? Math.min(partyRaw, invitedMax)
               : invitedMax;
         const mealPreference = r.mealPreference
-          ? String(r.mealPreference).trim().slice(0, 40)
+          ? String(r.mealPreference).trim().slice(0, 80)
           : null;
 
         const [row] = await tx
@@ -186,7 +187,7 @@ export async function POST(
       guestUpdates.whatsappOptInAt = body.whatsappOptIn ? now : null;
     }
     if (typeof body.diet === "string" && body.diet.trim()) {
-      guestUpdates.diet = body.diet.trim().slice(0, 40);
+      guestUpdates.diet = body.diet.trim().slice(0, 80);
     }
     await db.update(guests).set(guestUpdates).where(eq(guests.id, guest.id));
 

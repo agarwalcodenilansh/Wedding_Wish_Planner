@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, Copy, Link2, Plus, Users } from "lucide-react";
+import { DIET_OPTIONS, dietLabel, sideLabel } from "@/lib/cultural";
+import { PHONE_COUNTRIES, displayPhone } from "@/lib/phone";
 
 interface GuestRsvp {
   id: string;
@@ -44,7 +46,16 @@ interface GuestsPayload {
 const inputCls =
   "w-full rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2.5 text-sm text-[#1A1714] placeholder:text-[#5A5348]";
 
-export function GuestsTab({ weddingId }: { weddingId: string }) {
+export function GuestsTab({
+  weddingId,
+  partner1Name = "Partner 1",
+  partner2Name = "Partner 2",
+}: {
+  weddingId: string;
+  partner1Name?: string;
+  partner2Name?: string;
+}) {
+  const sideName = (side: string) => sideLabel(side, partner1Name, partner2Name);
   const [data, setData] = useState<GuestsPayload | null>(null);
   const [sideFilter, setSideFilter] = useState<"all" | "bride" | "groom" | "both">("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -53,6 +64,8 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [country, setCountry] = useState("IN");
+  const [dietNote, setDietNote] = useState("");
   const [side, setSide] = useState("both");
   const [partySize, setPartySize] = useState(1);
   const [diet, setDiet] = useState("");
@@ -62,7 +75,7 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
   const load = useCallback(async () => {
     const res = await fetch(`/api/weddings/${weddingId}/guests`, { cache: "no-store" });
     if (res.ok) setData((await res.json()) as GuestsPayload);
-    else setError("Guests load nahi hue. Page refresh karke dekho.");
+    else setError("Guests could not load. Please refresh the page.");
   }, [weddingId]);
 
   useEffect(() => {
@@ -71,10 +84,10 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
       .then(async (res) => {
         if (cancelled) return;
         if (res.ok) setData((await res.json()) as GuestsPayload);
-        else setError("Guests load nahi hue. Page refresh karke dekho.");
+        else setError("Guests could not load. Please refresh the page.");
       })
       .catch(() => {
-        if (!cancelled) setError("Guests load nahi hue. Page refresh karke dekho.");
+        if (!cancelled) setError("Guests could not load. Please refresh the page.");
       });
     return () => {
       cancelled = true;
@@ -101,22 +114,27 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
         body: JSON.stringify({
           name: name.trim(),
           phone: phone.trim() || undefined,
+          country,
           side,
           partySize,
-          diet: diet || undefined,
+          diet:
+            diet === "allergy" && dietNote.trim()
+              ? `allergy: ${dietNote.trim()}`
+              : diet || undefined,
           relation: relation.trim() || undefined,
           groupName: groupName.trim() || undefined,
         }),
       });
       const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(payload.error || "Guest add nahi hua.");
+        setError(payload.error || "Guest could not be added.");
         return;
       }
       setName("");
       setPhone("");
       setPartySize(1);
       setDiet("");
+      setDietNote("");
       setRelation("");
       setGroupName("");
       await load();
@@ -132,18 +150,18 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
       setCopiedId(guest.id);
       setTimeout(() => setCopiedId(null), 2000);
     } catch {
-      window.prompt("Invite link copy karo:", url);
+      window.prompt("Copy the invite link:", url);
     }
   }
 
   function rsvpSummary(guest: Guest) {
-    if (!data || data.events.length === 0) return "Functions add karo pehle";
-    if (guest.rsvps.length === 0) return "Jawab ka intezaar";
+    if (!data || data.events.length === 0) return "Add celebrations first";
+    if (guest.rsvps.length === 0) return "Awaiting reply";
     return data.events
       .map((ev) => {
         const r = guest.rsvps.find((x) => x.eventId === ev.id);
         if (!r) return `${ev.title}: —`;
-        const label = r.status === "yes" ? `Haan (${r.partyCount})` : r.status === "no" ? "Nahi" : "Shayad";
+        const label = r.status === "yes" ? `Yes (${r.partyCount})` : r.status === "no" ? "No" : "Maybe";
         return `${ev.title}: ${label}`;
       })
       .join(" · ");
@@ -154,10 +172,10 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
       {/* Per-function headcount */}
       <section>
         <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
-          Har function ka headcount
+          Headcount for every celebration
         </h3>
         <p className="mt-1 text-xs text-[#5A5348]">
-          Caterer ko yahi number chahiye — har function ke liye alag.
+          The number your caterer actually needs — separately for each celebration.
         </p>
         {data && data.headcountByEvent.length > 0 ? (
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -170,20 +188,20 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
                 <p className="mt-2 text-3xl font-light tabular-nums text-[#2F6B3A]">
                   {h.yesHeadcount}
                   <span className="ml-2 text-xs uppercase tracking-[0.14em] text-[#5A5348]">
-                    pakke aa rahe
+                    confirmed coming
                   </span>
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
-                  Shayad: {h.maybeHeadcount} log · Nahi: {h.noGuests} parivaar · Jawab
-                  baaki: {h.awaitingGuests} parivaar
+                  Maybe: {h.maybeHeadcount} people · No: {h.noGuests} parties · Awaiting
+                  reply: {h.awaitingGuests} parties
                 </p>
               </div>
             ))}
           </div>
         ) : (
           <p className="mt-4 rounded-3xl border border-[#1A1714]/12 bg-white p-5 text-sm text-[#5A5348]">
-            Pehle Wedding Planner tab me functions (haldi, mehndi, sangeet…) add karo,
-            phir yaha har function ka headcount dikhega.
+            Add your celebrations (haldi, mehndi, sangeet, ceremony…) in the Wedding
+            Planner tab first, then each celebration&apos;s headcount appears here.
           </p>
         )}
       </section>
@@ -191,30 +209,49 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
       {/* Add guest */}
       <section className="rounded-3xl border border-[#C9BBA3]/60 bg-white p-5">
         <h4 className="flex items-center gap-2 text-sm font-bold text-[#1A1714]">
-          <Plus className="h-4 w-4 text-[#8A6D1F]" /> Guest add karo
+          <Plus className="h-4 w-4 text-[#8A6D1F]" /> Add a guest
         </h4>
         <form onSubmit={handleAddGuest} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <input className={inputCls} placeholder="Naam (e.g. Sharma Parivaar)" value={name} onChange={(e) => setName(e.target.value)} required />
-          <input className={inputCls} placeholder="WhatsApp number (10 digit)" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          <input className={inputCls} placeholder="Name (e.g. Sharma family)" value={name} onChange={(e) => setName(e.target.value)} required />
+          <span className="flex gap-2">
+            <select
+              className={`${inputCls} max-w-[118px]`}
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              aria-label="Guest phone country"
+            >
+              {PHONE_COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code} className="text-black">
+                  {c.code} +{c.dialCode}
+                </option>
+              ))}
+            </select>
+            <input className={inputCls} placeholder="WhatsApp number" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          </span>
           <select className={inputCls} value={side} onChange={(e) => setSide(e.target.value)} aria-label="Side">
-            <option value="bride" className="text-black">Ladki wale (Bride side)</option>
-            <option value="groom" className="text-black">Ladke wale (Groom side)</option>
-            <option value="both" className="text-black">Dono taraf</option>
+            <option value="bride" className="text-black">{sideName("bride")}</option>
+            <option value="groom" className="text-black">{sideName("groom")}</option>
+            <option value="both" className="text-black">{sideName("both")}</option>
           </select>
           <label className="text-xs text-[#5A5348]">
-            Kul kitne log bulaye
+            How many invited
             <input type="number" min={1} max={50} className={`${inputCls} mt-1`} value={partySize} onChange={(e) => setPartySize(Number(e.target.value) || 1)} />
           </label>
-          <select className={inputCls} value={diet} onChange={(e) => setDiet(e.target.value)} aria-label="Khana">
-            <option value="" className="text-black">Khana: pata nahi</option>
-            <option value="veg" className="text-black">Shakahari (Veg)</option>
-            <option value="jain" className="text-black">Jain</option>
-            <option value="non-veg" className="text-black">Non-veg</option>
+          <select className={inputCls} value={diet} onChange={(e) => setDiet(e.target.value)} aria-label="Food preference">
+            <option value="" className="text-black">Food: not known yet</option>
+            {DIET_OPTIONS.map((d) => (
+              <option key={d.value} value={d.value} className="text-black">
+                {d.en}
+              </option>
+            ))}
           </select>
-          <input className={inputCls} placeholder="Rishta (e.g. Mamaji, College dost)" value={relation} onChange={(e) => setRelation(e.target.value)} />
+          {diet === "allergy" && (
+            <input className={inputCls} placeholder="Allergy / need (e.g. peanut allergy)" value={dietNote} onChange={(e) => setDietNote(e.target.value)} />
+          )}
+          <input className={inputCls} placeholder="Relation (e.g. Mamaji, college friends)" value={relation} onChange={(e) => setRelation(e.target.value)} />
           <input className={inputCls} placeholder="Group (e.g. Sharma family)" value={groupName} onChange={(e) => setGroupName(e.target.value)} />
           <button type="submit" disabled={saving} className="rounded-xl bg-[#1A1714] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1A1714] disabled:opacity-50 sm:col-span-2">
-            {saving ? "Add ho raha hai…" : "Guest add karo + invite link banao"}
+            {saving ? "Add ho raha hai…" : "Add a guest + invite link banao"}
           </button>
         </form>
         {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
@@ -230,10 +267,10 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
           <div className="flex gap-1.5">
             {(
               [
-                ["all", "Sab"],
-                ["bride", "Ladki wale"],
-                ["groom", "Ladke wale"],
-                ["both", "Dono"],
+                ["all", "All"],
+                ["bride", sideName("bride")],
+                ["groom", sideName("groom")],
+                ["both", sideName("both")],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -253,10 +290,10 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
         </div>
 
         {!data ? (
-          <p className="mt-4 text-sm text-[#5A5348]">Load ho raha hai…</p>
+          <p className="mt-4 text-sm text-[#5A5348]">Loading…</p>
         ) : visibleGuests.length === 0 ? (
           <p className="mt-4 rounded-3xl border border-[#1A1714]/12 bg-white p-5 text-sm text-[#5A5348]">
-            Is side ke guests abhi nahi hain. Upar se pehla guest add karo.
+            No guests on this side yet. Add the first one above.
           </p>
         ) : (
           <ul className="mt-4 space-y-3">
@@ -270,7 +307,7 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
                     <p className="text-base font-bold text-[#1A1714]">
                       {guest.name}
                       <span className="ml-2 rounded-full border border-[#C9BBA3]/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#8A6D1F]">
-                        {guest.side === "bride" ? "Ladki wale" : guest.side === "groom" ? "Ladke wale" : "Dono"}
+                        {sideName(guest.side)}
                       </span>
                       {guest.whatsappOptIn && (
                         <span className="ml-2 rounded-full border border-[#2F6B3A]/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#2F6B3A]">
@@ -280,11 +317,11 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
                     </p>
                     <p className="mt-1 text-xs text-[#5A5348]">
                       {[
-                        guest.phone,
-                        `${guest.partySize} log bulaye`,
+                        guest.phone ? displayPhone(guest.phone) : null,
+                        `${guest.partySize} invited`,
                         guest.relation,
                         guest.groupName,
-                        guest.diet ? `Khana: ${guest.diet}` : null,
+                        guest.diet ? `Food: ${dietLabel(guest.diet)}` : null,
                       ]
                         .filter(Boolean)
                         .join(" · ")}
@@ -299,7 +336,7 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#1A1714] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1A1714]"
                   >
                     {copiedId === guest.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                    {copiedId === guest.id ? "Copy ho gaya" : "Invite link copy"}
+                    {copiedId === guest.id ? "Copied" : "Copy invite link"}
                   </button>
                 </div>
                 <p className="mt-3 flex items-center gap-1.5 break-all text-xs text-[#5A5348]">

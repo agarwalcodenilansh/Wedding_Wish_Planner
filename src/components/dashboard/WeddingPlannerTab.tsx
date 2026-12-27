@@ -23,6 +23,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { formatIndianDate, formatTime12h } from "@/lib/format";
+import { timezoneAbbreviation, timezoneLabel, zonedMidnightUtc } from "@/lib/cultural";
 import type {
   DashboardChecklistItem,
   DashboardEvent,
@@ -59,7 +60,9 @@ export function WeddingPlannerTab({
 
   useEffect(() => {
     function calculateCountdown() {
-      const target = new Date(wedding.weddingDate).getTime();
+      const target =
+        zonedMidnightUtc(wedding.weddingDate, wedding.timezone ?? "Asia/Kolkata") ??
+        new Date(wedding.weddingDate).getTime();
       const now = new Date().getTime();
       const difference = target - now;
 
@@ -79,7 +82,7 @@ export function WeddingPlannerTab({
     calculateCountdown();
     const interval = setInterval(calculateCountdown, 1000);
     return () => clearInterval(interval);
-  }, [wedding.weddingDate]);
+  }, [wedding.weddingDate, wedding.timezone]);
 
   // Checklist toggle
   async function toggleChecklist(item: DashboardChecklistItem) {
@@ -346,7 +349,9 @@ export function WeddingPlannerTab({
               Countdown to Forever
             </h2>
             <p className="mt-1 text-sm text-[#5A5348]">
-              {wedding.partner1Name} & {wedding.partner2Name} · {wedding.weddingDate}
+              {wedding.partner1Name} & {wedding.partner2Name} · {wedding.weddingDate} ·{" "}
+              {timezoneLabel(wedding.timezone ?? "Asia/Kolkata")} (
+              {timezoneAbbreviation(wedding.timezone ?? "Asia/Kolkata")})
             </p>
           </div>
 

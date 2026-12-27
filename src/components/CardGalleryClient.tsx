@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import {
   CARD_FILTERS,
+  CARD_TEMPLATE_STORAGE_KEY,
   CARD_STYLE_FILTERS,
   filterCardTemplates,
   filterCardTemplatesByStyle,
@@ -30,6 +31,17 @@ export function CardGalleryClient({ demoSlug }: { demoSlug: string }) {
     [filter, style]
   );
   const selected = resolveCardTemplate(selectedId);
+
+  // Carry the chosen design into signup/setup: localStorage survives
+  // the login detour, the query param covers same-tab navigation.
+  const chooseTemplate = (id: string) => {
+    setSelectedId(id);
+    try {
+      window.localStorage.setItem(CARD_TEMPLATE_STORAGE_KEY, id);
+    } catch {
+      // storage blocked: query param still carries it
+    }
+  };
 
   return (
     <div>
@@ -103,7 +115,8 @@ export function CardGalleryClient({ demoSlug }: { demoSlug: string }) {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/couple/login"
+              href={`/couple/login?template=${selected.id}`}
+              onClick={() => chooseTemplate(selected.id)}
               className="btn-ivory-ghost min-h-[52px] px-7 text-xs font-semibold uppercase tracking-[0.14em]"
             >
               Make your card
@@ -136,7 +149,7 @@ export function CardGalleryClient({ demoSlug }: { demoSlug: string }) {
               >
                 <button
                   type="button"
-                  onClick={() => setSelectedId(t.id)}
+                  onClick={() => chooseTemplate(t.id)}
                   aria-pressed={active}
                   className="block w-full text-left"
                 >
@@ -150,13 +163,23 @@ export function CardGalleryClient({ demoSlug }: { demoSlug: string }) {
                 <div className="px-4 py-3.5">
                   <p className="text-sm font-semibold text-[#1A1714]">{t.name}</p>
                   <p className="text-xs text-[#5A5348]">{t.tagline}</p>
-                  <Link
-                    href={`/w/${demoSlug}`}
-                    className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#5C0A1E] underline decoration-[#C9A227]/60 underline-offset-4 hover:text-[#1A1714]"
-                  >
-                    See live demo
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <span className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
+                    <Link
+                      href={`/w/${demoSlug}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#5C0A1E] underline decoration-[#C9A227]/60 underline-offset-4 hover:text-[#1A1714]"
+                    >
+                      See live demo
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      href={`/couple/login?template=${t.id}`}
+                      onClick={() => chooseTemplate(t.id)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#1A1714] underline decoration-[#C9A227]/60 underline-offset-4 hover:text-[#5C0A1E]"
+                    >
+                      Use this card
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </span>
                 </div>
               </div>
             );

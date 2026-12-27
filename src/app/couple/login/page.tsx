@@ -59,7 +59,14 @@ export default function CoupleLoginPage() {
           setError(data.error || "Could not verify the code.");
           return;
         }
-        router.push(data.hasWedding ? "/couple/dashboard" : "/couple/setup");
+        const template = new URLSearchParams(window.location.search).get("template");
+        router.push(
+          data.hasWedding
+            ? "/couple/dashboard"
+            : template
+              ? `/couple/setup?template=${encodeURIComponent(template)}`
+              : "/couple/setup"
+        );
         router.refresh();
       } catch {
         setError("Network error while verifying the code.");
