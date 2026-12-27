@@ -144,7 +144,7 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
         upiId,
         coupleName,
         amount: 1,
-        note: "Test ₹1 verification for Wedding Goals",
+        note: "Test ₹1 verification for AreOne",
       })
     : "";
 

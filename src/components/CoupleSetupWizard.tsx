@@ -54,7 +54,11 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
   // Step 1: Story
   const [partner1Name, setPartner1Name] = useState("");
   const [partner2Name, setPartner2Name] = useState("");
-  const [weddingDate, setWeddingDate] = useState("2026-12-20");
+  const [weddingDate, setWeddingDate] = useState(() => {
+    const d = new Date();
+    d.setMonth(d.getMonth() + 6);
+    return d.toISOString().slice(0, 10);
+  });
   const [story, setStory] = useState(
     "Your blessings and presence at our wedding mean the world to us. If you’d like to send shagun, here are a few real dreams we’re building together."
   );
@@ -266,7 +270,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
         upiId,
         coupleName: coupleDisplayName,
         amount: 1,
-        note: "Test ₹1 verification for Wedding Goals",
+        note: "Test ₹1 verification for AreOne",
       })
     : "";
 
@@ -278,7 +282,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
           <div className="flex items-center gap-2">
             <Heart className="h-4 w-4 fill-[#85866B] text-[#85866B]" />
             <span className="text-sm font-semibold text-[#49463E]">
-              Wedding Goals Setup
+              AreOne Setup
             </span>
           </div>
           <span className="text-xs font-medium text-[#8A8275]">
@@ -763,7 +767,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 How guests can gift directly to you
               </h1>
               <p className="mt-1 text-sm text-[#777166]">
-                Wedding Goals never touches or holds money. Guests pay straight to your UPI ID — and only see it after tapping “I’d love to gift this.”
+                AreOne never touches or holds money. Guests pay straight to your UPI ID — and only see it after tapping “I’d love to gift this.”
               </p>
             </div>
 

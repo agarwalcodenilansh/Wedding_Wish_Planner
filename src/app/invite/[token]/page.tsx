@@ -1,7 +1,9 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
+import Link from "next/link";
 import { Calendar, CheckCircle2, Clock, MapPin, Shirt } from "lucide-react";
+import { formatTime12h } from "@/lib/format";
 
 /**
  * Guest RSVP page — personal invite link, no OTP, no login.
@@ -164,6 +166,22 @@ export default function InvitePage({
 
   return (
     <main className="mx-auto min-h-screen max-w-xl px-4 py-8 sm:px-5">
+      <div className="mb-6 flex items-center justify-between rounded-full border border-[#C9A227]/60 bg-[#5C0A1E] py-2 pl-5 pr-2 shadow-md">
+        <span className="flex items-baseline gap-2.5">
+          <span className="font-script text-3xl leading-none text-[#F6E7C1]">AreOne</span>
+          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#EEE7DA]/80 sm:inline">
+            Shagun with meaning
+          </span>
+        </span>
+        {data.wedding?.slug && (
+          <Link
+            href={`/w/${data.wedding.slug}`}
+            className="inline-flex min-h-[40px] items-center rounded-full bg-[#FFF9EE] px-4 text-sm font-bold text-[#5C0A1E] transition hover:bg-[#F6E7C1]"
+          >
+            Wedding page dekhein →
+          </Link>
+        )}
+      </div>
       <header className="text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#85866B]">
           ॥ शुभ विवाह ॥
@@ -221,7 +239,7 @@ export default function InvitePage({
                 {ev.time && (
                   <p className="flex items-center gap-2">
                     <Clock className="h-5 w-5 shrink-0 text-[#85866B]" />
-                    Samay: {ev.time}
+                    Samay: {formatTime12h(ev.time)}
                   </p>
                 )}
                 {(ev.location || ev.venueAddress) && (
@@ -380,13 +398,19 @@ export default function InvitePage({
         type="button"
         onClick={handleSubmit}
         disabled={saving}
-        className="mt-6 min-h-[60px] w-full rounded-full bg-[#5C6B4C] px-6 text-xl font-bold text-white shadow-sm transition hover:bg-[#4A573D] disabled:opacity-50"
+        className="btn-invite mt-6 min-h-[60px] w-full rounded-full px-6 text-xl font-bold shadow-sm disabled:opacity-50"
       >
         {saving ? "Bheja ja raha hai…" : saved ? "Jawab badalkar dobara bhejein" : "जवाब भेजें"}
       </button>
 
-      <p className="mt-5 pb-4 text-center text-sm text-[#6B5D4F]">
+      <p className="mt-5 text-center text-sm text-[#6B5D4F]">
         Ye link sirf aapke liye hai. Jawab badalna ho to yahi link dobara kholein.
+      </p>
+      <p className="pb-4 pt-3 text-center">
+        <span className="font-script text-3xl text-[#5C0A1E]">AreOne</span>
+        <span className="ml-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7B1E]">
+          Shagun with meaning
+        </span>
       </p>
     </main>
   );

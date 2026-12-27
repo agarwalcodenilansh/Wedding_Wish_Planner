@@ -59,6 +59,7 @@ async function runSeed(): Promise<void> {
       venueName: wedding.venueName || "The Tamarind Tree, Bengaluru",
       venueAddress: wedding.venueAddress || "Avalahalli, Kanakapura Road, Bengaluru",
       spotifyUrl: wedding.spotifyUrl || "https://open.spotify.com",
+      cardTemplateId: wedding.cardTemplateId || "shaadi-pheras",
     })
     .where(eq(weddings.id, wedding.id));
 
@@ -124,7 +125,7 @@ export async function seedPlannerItems(weddingId: string): Promise<void> {
   await db.insert(weddingChecklist).values([
     {
       weddingId,
-      title: "Send Save the Date & Wedding Goals QR",
+      title: "Send Save the Date & AreOne QR",
       category: "invites",
       dueDate: "Done",
       completed: true,
@@ -197,8 +198,8 @@ export async function seedPlannerItems(weddingId: string): Promise<void> {
     },
     {
       weddingId,
-      title: "Can’t Take My Eyes Off You",
-      artist: "Frankie Valli",
+      title: "Kesariya",
+      artist: "Arijit Singh",
       requestedBy: "Rohan",
       votes: 9,
     },
@@ -260,7 +261,7 @@ export async function seedDemoWedding(): Promise<{
       slug: DEMO_SLUG,
       partner1Name: "Priya",
       partner2Name: "Rohan",
-      weddingDate: "2026-12-18",
+      weddingDate: "2027-02-14",
       story:
         "We’re starting our next chapter together in Bengaluru! Your blessings and presence at our wedding mean the world to us. If you’d like to share shagun, here are a few real dreams we’re saving toward.",
       coverImage: "/images/collage/couple-close.jpg",
@@ -280,6 +281,7 @@ export async function seedDemoWedding(): Promise<{
       venueName: "The Tamarind Tree, Bengaluru",
       venueAddress: "Avalahalli, Kanakapura Road, Bengaluru",
       spotifyUrl: "https://open.spotify.com",
+      cardTemplateId: "shaadi-pheras",
     })
     .returning();
 

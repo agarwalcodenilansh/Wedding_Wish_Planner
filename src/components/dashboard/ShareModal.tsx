@@ -62,7 +62,7 @@ export function ShareToolkit({
         url: fullUrl,
         coupleName,
         weddingDate: formatWeddingDate(wedding.weddingDate, "en"),
-        filename: `${wedding.slug}-qr.png`,
+        filename: "areone-qr.png",
       });
     } finally {
       setDownloading(false);
@@ -125,7 +125,7 @@ export function ShareToolkit({
       {/* QR Code + Actions */}
       <div className="flex flex-col items-center gap-5 rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 sm:flex-row">
         <QrCodeImage
-          value={fullUrl || `https://weddinggoals.app${sharePath}`}
+          value={fullUrl}
           size={176}
           alt={`QR code for ${coupleName}`}
         />

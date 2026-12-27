@@ -26,8 +26,8 @@ export function QrCodeImage({
       width: size * 2,
       margin: 2,
       color: {
-        dark: "#231B16",
-        light: "#FFFFFF",
+        dark: "#5C0A1E",
+        light: "#FFF9EE",
       },
       errorCorrectionLevel: "M",
     })
@@ -84,26 +84,26 @@ export async function downloadWeddingQrPng(options: {
   if (!ctx) return;
 
   // Background ivory card
-  ctx.fillStyle = "#FDFBF7";
+  ctx.fillStyle = "#FFF9EE";
   ctx.fillRect(0, 0, width, height);
 
   // Subtle decorative border
-  ctx.strokeStyle = "#D48B28";
+  ctx.strokeStyle = "#C9A227";
   ctx.lineWidth = 4;
   ctx.strokeRect(36, 36, width - 72, height - 72);
 
-  ctx.strokeStyle = "#EAE2D6";
+  ctx.strokeStyle = "rgba(201,162,39,.45)";
   ctx.lineWidth = 2;
   ctx.strokeRect(52, 52, width - 104, height - 104);
 
   // Header label
-  ctx.fillStyle = "#B84A39";
+  ctx.fillStyle = "#5C0A1E";
   ctx.font = "600 22px system-ui, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("WEDDING GOALS · SHAGUN WITH MEANING", width / 2, 125);
+  ctx.fillText("AREONE · SHAGUN WITH MEANING", width / 2, 125);
 
   // Couple name
-  ctx.fillStyle = "#231B16";
+  ctx.fillStyle = "#5C0A1E";
   ctx.font = "600 62px Georgia, serif";
   ctx.fillText(options.coupleName, width / 2, 205);
 
@@ -118,8 +118,8 @@ export async function downloadWeddingQrPng(options: {
     width: 520,
     margin: 2,
     color: {
-      dark: "#231B16",
-      light: "#FFFFFF",
+      dark: "#5C0A1E",
+      light: "#FFF9EE",
     },
     errorCorrectionLevel: "H",
   });
@@ -134,7 +134,7 @@ export async function downloadWeddingQrPng(options: {
   // White card behind QR
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(175, 305, 550, 550);
-  ctx.strokeStyle = "#EAE2D6";
+  ctx.strokeStyle = "rgba(201,162,39,.6)";
   ctx.lineWidth = 2;
   ctx.strokeRect(175, 305, 550, 550);
 
@@ -156,7 +156,7 @@ export async function downloadWeddingQrPng(options: {
   ctx.fillText(displayUrl.slice(0, 56), width / 2, 1030);
 
   const link = document.createElement("a");
-  link.download = options.filename || "wedding-goals-qr.png";
+  link.download = options.filename || "areone-qr.png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 }

@@ -22,7 +22,7 @@ import {
   Trash2,
   Utensils,
 } from "lucide-react";
-import { formatIndianDate } from "@/lib/format";
+import { formatIndianDate, formatTime12h } from "@/lib/format";
 import type {
   DashboardChecklistItem,
   DashboardEvent,
@@ -471,7 +471,7 @@ export function WeddingPlannerTab({
                 />
                 <input
                   type="text"
-                  placeholder="Event Title (e.g. Ceremony)"
+                  placeholder="Event Title (e.g. Shaadi / Haldi)"
                   value={newEventTitle}
                   onChange={(e) => setNewEventTitle(e.target.value)}
                   className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
@@ -479,7 +479,7 @@ export function WeddingPlannerTab({
                 />
                 <input
                   type="text"
-                  placeholder="Location (e.g. Garden Chapel)"
+                  placeholder="Location (e.g. Shree Vatika Lawns)"
                   value={newEventLocation}
                   onChange={(e) => setNewEventLocation(e.target.value)}
                   className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
@@ -570,7 +570,7 @@ export function WeddingPlannerTab({
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-editorial text-lg font-bold text-[#B7A991]">
                           {evt.eventDate ? `${formatIndianDate(evt.eventDate)} · ` : ""}
-                          {evt.time}
+                          {formatTime12h(evt.time)}
                         </span>
                         <span className="flex items-center gap-3">
                         <button
@@ -852,7 +852,7 @@ export function WeddingPlannerTab({
                 </span>
                 <input
                   type="text"
-                  placeholder="LuciaAndJuan or PriyaAndRohan"
+                  placeholder="PriyaAndRohan"
                   value={hashtag}
                   onChange={(e) => setHashtag(e.target.value)}
                   className="w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] py-2 pl-8 pr-3 text-sm text-[#FAF7F0] focus:bg-[#FAF7F0]/[0.05] focus:outline-none"
@@ -864,7 +864,7 @@ export function WeddingPlannerTab({
               <label className="block text-xs font-semibold text-[#EEE7DA]/65">Venue Name</label>
               <input
                 type="text"
-                placeholder="e.g. Santa María Chapel / The Tamarind Tree"
+                placeholder="e.g. Shree Vatika Lawns, Jaipur"
                 value={venueName}
                 onChange={(e) => setVenueName(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] focus:bg-[#FAF7F0]/[0.05] focus:outline-none"
