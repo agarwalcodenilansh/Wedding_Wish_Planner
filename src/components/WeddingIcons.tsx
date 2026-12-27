@@ -1,9 +1,9 @@
 import React from "react";
 
-// Delicate fine-line icons styled in muted taupe/olive (#85866B / #B7A991)
+// Delicate fine-line icons styled in muted taupe/olive (#1A1714 / #C9BBA3)
 // matching the reference image's chapel, toast, dinner cloche, disco ball, and botanicals.
 
-export function VenueChapelIcon({ className = "h-8 w-8 text-[#85866B]" }: { className?: string }) {
+export function VenueChapelIcon({ className = "h-8 w-8 text-[#1A1714]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className={className}>
       {/* Steeple / Cross */}
@@ -25,7 +25,7 @@ export function VenueChapelIcon({ className = "h-8 w-8 text-[#85866B]" }: { clas
   );
 }
 
-export function ToastGlassesIcon({ className = "h-8 w-8 text-[#85866B]" }: { className?: string }) {
+export function ToastGlassesIcon({ className = "h-8 w-8 text-[#1A1714]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className={className}>
       {/* Left flute */}
@@ -46,7 +46,7 @@ export function ToastGlassesIcon({ className = "h-8 w-8 text-[#85866B]" }: { cla
   );
 }
 
-export function LocationArrivalIcon({ className = "h-8 w-8 text-[#85866B]" }: { className?: string }) {
+export function LocationArrivalIcon({ className = "h-8 w-8 text-[#1A1714]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M24 10l-12 8v20h24V18l-12-8z" />
@@ -59,7 +59,7 @@ export function LocationArrivalIcon({ className = "h-8 w-8 text-[#85866B]" }: { 
   );
 }
 
-export function DinnerSettingIcon({ className = "h-8 w-8 text-[#85866B]" }: { className?: string }) {
+export function DinnerSettingIcon({ className = "h-8 w-8 text-[#1A1714]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className={className}>
       {/* Plate */}
@@ -76,7 +76,7 @@ export function DinnerSettingIcon({ className = "h-8 w-8 text-[#85866B]" }: { cl
   );
 }
 
-export function DiscoBallPartyIcon({ className = "h-8 w-8 text-[#85866B]" }: { className?: string }) {
+export function DiscoBallPartyIcon({ className = "h-8 w-8 text-[#1A1714]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M24 4v5" />
@@ -95,7 +95,7 @@ export function DiscoBallPartyIcon({ className = "h-8 w-8 text-[#85866B]" }: { c
   );
 }
 
-export function MusicNoteIllustration({ className = "h-8 w-8 text-[#85866B]" }: { className?: string }) {
+export function MusicNoteIllustration({ className = "h-8 w-8 text-[#1A1714]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M18 32a4 4 0 100-8 4 4 0 000 8z" />
@@ -106,7 +106,7 @@ export function MusicNoteIllustration({ className = "h-8 w-8 text-[#85866B]" }: 
   );
 }
 
-export function BotanicalSprig({ className = "w-28 text-[#B7A991]" }: { className?: string }) {
+export function BotanicalSprig({ className = "w-28 text-[#8A6D1F]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className={className}>
       {/* Central stem */}
@@ -127,7 +127,7 @@ export function BotanicalSprig({ className = "w-28 text-[#B7A991]" }: { classNam
   );
 }
 
-export function BotanicalCornerSprig({ className = "w-10 h-10 text-[#B7A991]" }: { className?: string }) {
+export function BotanicalCornerSprig({ className = "w-10 h-10 text-[#8A6D1F]" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <path d="M4 36c4-16 16-28 32-32" />

@@ -160,13 +160,13 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
   return (
     <div className="space-y-5">
       {/* Header + Template Quick Add */}
-      <div className="rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 sm:p-6">
+      <div className="rounded-3xl border border-[#1A1714]/12 bg-white p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#1A1714]">
               Your wedding goals ({goals.length}/8)
             </h2>
-            <p className="mt-0.5 text-sm text-[#EEE7DA]/70">
+            <p className="mt-0.5 text-sm text-[#5A5348]">
               Edit goals, mark a goal as fully funded, hide it temporarily, or add a new one.
             </p>
           </div>
@@ -179,16 +179,16 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
               type="button"
               disabled={goals.length >= 8}
               onClick={() => openNewFromTemplate(tpl)}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3.5 text-xs font-semibold text-[#FAF7F0] transition hover:border-[#85866B] hover:bg-[#85866B]/5 disabled:opacity-40"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#1A1714]/15 bg-white px-3.5 text-xs font-semibold text-[#1A1714] transition hover:border-[#1A1714] hover:bg-[#1A1714]/5 disabled:opacity-40"
             >
-              <Plus className="h-3.5 w-3.5 text-[#B7A991]" />
+              <Plus className="h-3.5 w-3.5 text-[#8A6D1F]" />
               {tpl.chipLabel}
             </button>
           ))}
         </div>
 
         {error && !formState && (
-          <p className="mt-3 rounded-xl bg-[#85866B]/10 px-3 py-2 text-xs font-medium text-[#CFD0B8]">
+          <p className="mt-3 rounded-xl bg-[#1A1714]/10 px-3 py-2 text-xs font-medium text-[#5A5348]">
             {error}
           </p>
         )}
@@ -204,8 +204,8 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
           return (
             <div
               key={goal.id}
-              className={`rounded-3xl border bg-[#FAF7F0]/[0.05] p-5 transition ${
-                isHidden ? "border-dashed border-[#FAF7F0]/20 opacity-75" : "border-[#FAF7F0]/12"
+              className={`rounded-3xl border bg-white p-5 transition ${
+                isHidden ? "border-dashed border-[#1A1714]/20 opacity-75" : "border-[#1A1714]/12"
               }`}
             >
               <div className="flex flex-col gap-4 sm:flex-row">
@@ -216,64 +216,64 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                     className="h-28 w-full shrink-0 rounded-2xl object-cover sm:h-24 sm:w-32"
                   />
                 ) : (
-                  <div className="flex h-24 w-full shrink-0 items-center justify-center rounded-2xl bg-[#FAF7F0]/[0.06] text-[#EEE7DA]/55 sm:w-32">
+                  <div className="flex h-24 w-full shrink-0 items-center justify-center rounded-2xl bg-white text-[#5A5348] sm:w-32">
                     <Sparkles className="h-6 w-6" />
                   </div>
                 )}
 
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg font-bold text-[#FAF7F0]">{goal.title}</h3>
-                    <span className="rounded-full bg-[#FAF7F0]/[0.06] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#EEE7DA]/70">
+                    <h3 className="text-lg font-bold text-[#1A1714]">{goal.title}</h3>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[#5A5348]">
                       {goal.type}
                     </span>
                     {isHidden && (
-                      <span className="rounded-full bg-[#FAF7F0]/[0.07] px-2.5 py-0.5 text-xs font-semibold text-[#EEE7DA]/70">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#5A5348]">
                         Hidden from guests
                       </span>
                     )}
                     {!isHidden && isFunded && (
-                      <span className="rounded-full bg-[#A9BC96]/18 px-2.5 py-0.5 text-xs font-semibold text-[#A9BC96]">
+                      <span className="rounded-full bg-[#2F6B3A]/18 px-2.5 py-0.5 text-xs font-semibold text-[#2F6B3A]">
                         Funded
                       </span>
                     )}
                     {!isHidden &&
                       goal.type === "item" &&
                       goal.displayStatus === "claimed" && (
-                        <span className="rounded-full bg-[#D9B98A]/18 px-2.5 py-0.5 text-xs font-semibold text-[#D9B98A]">
+                        <span className="rounded-full bg-[#D9B98A]/18 px-2.5 py-0.5 text-xs font-semibold text-[#8A6D1F]">
                           Claimed
                         </span>
                       )}
                   </div>
 
                   {goal.description && (
-                    <p className="text-sm text-[#EEE7DA]/70">{goal.description}</p>
+                    <p className="text-sm text-[#5A5348]">{goal.description}</p>
                   )}
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium tabular-nums text-[#EEE7DA]/70">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium tabular-nums text-[#5A5348]">
                     {goal.type === "contribution" && goal.targetAmount && (
                       <span>
                         Target:{" "}
-                        <strong className="text-[#FAF7F0]">
+                        <strong className="text-[#1A1714]">
                           {formatINR(goal.targetAmount)}
                         </strong>
                       </span>
                     )}
                     <span>
                       Received:{" "}
-                      <strong className="text-[#A9BC96]">
+                      <strong className="text-[#2F6B3A]">
                         {formatINR(goal.receivedAmount)}
                       </strong>
                     </span>
                     <span>
                       Pledged:{" "}
-                      <strong className="text-[#D9B98A]">
+                      <strong className="text-[#8A6D1F]">
                         {formatINR(goal.pledgedAmount)}
                       </strong>
                     </span>
                     <span>
                       Claims:{" "}
-                      <strong className="text-[#FAF7F0]">
+                      <strong className="text-[#1A1714]">
                         {goal.activeClaimCount}
                       </strong>
                     </span>
@@ -285,7 +285,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                       type="button"
                       disabled={isBusy}
                       onClick={() => openEdit(goal)}
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3 text-xs font-semibold text-[#FAF7F0] hover:bg-[#FAF7F0]/[0.12]"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#1A1714]/15 bg-white px-3 text-xs font-semibold text-[#1A1714] hover:bg-white"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       Edit
@@ -296,7 +296,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                         type="button"
                         disabled={isBusy}
                         onClick={() => patchGoal(goal.id, { status: "open" })}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3 text-xs font-semibold text-[#FAF7F0] hover:bg-[#FAF7F0]/[0.12]"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#1A1714]/15 bg-white px-3 text-xs font-semibold text-[#1A1714] hover:bg-white"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         Reopen goal
@@ -306,7 +306,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                         type="button"
                         disabled={isBusy}
                         onClick={() => patchGoal(goal.id, { status: "funded" })}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#5E6B4F]/35 bg-[#A9BC96]/18/70 px-3 text-xs font-semibold text-[#A9BC96] hover:bg-[#A9BC96]/15"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#2F6B3A]/35 bg-[#2F6B3A]/18/70 px-3 text-xs font-semibold text-[#2F6B3A] hover:bg-[#2F6B3A]/15"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Mark fully funded
@@ -321,7 +321,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                           status: isHidden ? "open" : "hidden",
                         })
                       }
-                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3 text-xs font-semibold text-[#EEE7DA]/70 hover:bg-[#FAF7F0]/[0.12]"
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[#1A1714]/15 bg-white px-3 text-xs font-semibold text-[#5A5348] hover:bg-white"
                     >
                       {isHidden ? (
                         <>
@@ -340,7 +340,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                       type="button"
                       disabled={isBusy}
                       onClick={() => setConfirmDeleteGoal(goal)}
-                      className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-transparent px-2.5 text-xs font-semibold text-[#EEE7DA]/55 hover:bg-[#85866B]/10 hover:text-[#B7A991]"
+                      className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-transparent px-2.5 text-xs font-semibold text-[#5A5348] hover:bg-[#1A1714]/10 hover:text-[#8A6D1F]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete
@@ -356,22 +356,22 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
       {/* Add / Edit Goal Modal */}
       {formState && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#FAF7F0]/12 bg-[#1B1815] p-6 shadow-2xl">
+          <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#1A1714]/12 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+              <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
                 {formState.id ? "Edit goal" : "Add a new goal"}
               </h3>
               <button
                 type="button"
                 onClick={() => setFormState(null)}
-                className="rounded-full p-1.5 text-[#EEE7DA]/55 hover:bg-[#FAF7F0]/[0.1]"
+                className="rounded-full p-1.5 text-[#5A5348] hover:bg-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {error && (
-              <p className="mt-3 rounded-xl bg-[#85866B]/10 px-3 py-2 text-xs font-medium text-[#CFD0B8]">
+              <p className="mt-3 rounded-xl bg-[#1A1714]/10 px-3 py-2 text-xs font-medium text-[#5A5348]">
                 {error}
               </p>
             )}
@@ -394,8 +394,8 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                     }
                     className={`min-h-[42px] rounded-xl border text-xs font-semibold capitalize transition ${
                       formState.type === t
-                        ? "border-[#85866B] bg-[#85866B] text-white"
-                        : "border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] text-[#FAF7F0]"
+                        ? "border-[#1A1714] bg-[#1A1714] text-white"
+                        : "border-[#1A1714]/15 bg-white text-[#1A1714]"
                     }`}
                   >
                     {t}
@@ -404,7 +404,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-[#FAF7F0]">
+                <label className="block text-xs font-semibold text-[#1A1714]">
                   Title
                 </label>
                 <input
@@ -415,12 +415,12 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                   }
                   maxLength={100}
                   required
-                  className="min-h-[44px] w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 text-sm"
+                  className="min-h-[44px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 text-sm"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-[#FAF7F0]">
+                <label className="block text-xs font-semibold text-[#1A1714]">
                   Short description
                 </label>
                 <textarea
@@ -430,13 +430,13 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                     setFormState({ ...formState, description: e.target.value })
                   }
                   maxLength={260}
-                  className="w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 py-2.5 text-sm"
+                  className="w-full rounded-xl border border-[#1A1714]/15 px-3.5 py-2.5 text-sm"
                 />
               </div>
 
               {formState.type === "contribution" && (
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-[#FAF7F0]">
+                  <label className="block text-xs font-semibold text-[#1A1714]">
                     Target amount (₹)
                   </label>
                   <input
@@ -447,9 +447,9 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                     onChange={(e) =>
                       setFormState({ ...formState, targetAmount: e.target.value })
                     }
-                    className="min-h-[44px] w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 text-sm font-semibold tabular-nums"
+                    className="min-h-[44px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 text-sm font-semibold tabular-nums"
                   />
-                  <label className="flex items-center gap-2 text-xs text-[#EEE7DA]/70">
+                  <label className="flex items-center gap-2 text-xs text-[#5A5348]">
                     <input
                       type="checkbox"
                       checked={formState.allowOverfund}
@@ -459,7 +459,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                           allowOverfund: e.target.checked,
                         })
                       }
-                      className="h-4 w-4 accent-[#85866B]"
+                      className="h-4 w-4 accent-[#1A1714]"
                     />
                     Keep accepting contributions even after target is reached
                   </label>
@@ -479,14 +479,14 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                 <button
                   type="button"
                   onClick={() => setFormState(null)}
-                  className="min-h-[44px] rounded-xl border border-[#FAF7F0]/15 px-4 text-sm font-medium text-[#EEE7DA]/70"
+                  className="min-h-[44px] rounded-xl border border-[#1A1714]/15 px-4 text-sm font-medium text-[#5A5348]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="min-h-[44px] rounded-xl bg-[#85866B] px-5 text-sm font-semibold text-white hover:bg-[#696B55] disabled:opacity-50"
+                  className="min-h-[44px] rounded-xl bg-[#1A1714] px-5 text-sm font-semibold text-white hover:bg-[#1A1714] disabled:opacity-50"
                 >
                   {saving ? "Saving..." : "Save goal"}
                 </button>
@@ -499,11 +499,11 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
       {/* Delete Goal Confirmation Modal (PRD Rule 10) */}
       {confirmDeleteGoal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-[#FAF7F0]/12 bg-[#1B1815] p-6 shadow-2xl">
-            <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+          <div className="w-full max-w-md rounded-3xl border border-[#1A1714]/12 bg-white p-6 shadow-2xl">
+            <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
               Remove “{confirmDeleteGoal.title}”?
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#EEE7DA]/70">
+            <p className="mt-2 text-sm leading-relaxed text-[#5A5348]">
               {confirmDeleteGoal.totalClaimsCount > 0
                 ? `This goal already has ${confirmDeleteGoal.totalClaimsCount} guest claim(s). Removing it will take it off your guest page, while safely keeping all existing claims in your dashboard history.`
                 : "This will permanently remove the goal from your wedding page."}
@@ -512,7 +512,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
               <button
                 type="button"
                 onClick={() => setConfirmDeleteGoal(null)}
-                className="min-h-[42px] rounded-xl border border-[#FAF7F0]/15 px-4 text-sm font-medium text-[#EEE7DA]/70"
+                className="min-h-[42px] rounded-xl border border-[#1A1714]/15 px-4 text-sm font-medium text-[#5A5348]"
               >
                 Keep goal
               </button>
@@ -520,7 +520,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                 type="button"
                 disabled={busyId === confirmDeleteGoal.id}
                 onClick={() => deleteGoal(confirmDeleteGoal.id)}
-                className="min-h-[42px] rounded-xl bg-[#85866B] px-4 text-sm font-semibold text-white hover:bg-[#696B55]"
+                className="min-h-[42px] rounded-xl bg-[#1A1714] px-4 text-sm font-semibold text-white hover:bg-[#1A1714]"
               >
                 Remove goal
               </button>

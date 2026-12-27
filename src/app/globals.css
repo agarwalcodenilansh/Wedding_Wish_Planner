@@ -1,33 +1,54 @@
 @import "tailwindcss";
 
+/* ============================================================
+   AreOne — Ivory & Ink design tokens (Sprint 2)
+   One brand across homepage / dashboard / guest / invite /
+   cards / login / setup. Colour lives in photos and in the
+   couple's chosen template; chrome stays ivory + ink.
+   - ivory  #FAF7F2  background everywhere (dashboard too)
+   - ink    #1A1714  text + primary buttons
+   - muted  #5A5348  secondary text (AA on ivory)
+   - gold   #C9A227  hairlines & icons ONLY (never text on ivory)
+   - goldtext #8A6D1F eyebrow/label text (AA on ivory)
+   - maroon #5C0A1E  accent + template family; at most one
+                     dark maroon section per page
+   Olive and the charcoal photo-stage are retired.
+   ============================================================ */
 :root {
-  /* Specification Color Palette Tokens */
-  --paper-ivory: #F5F0E7;       /* Main invitation paper */
-  --paper-cream: #EEE7DA;       /* Alternate paper sections */
-  --paper-light: #FAF7F0;       /* Highlighted paper areas */
-  --olive: #85866B;             /* Buttons, small accents, timeline markers */
-  --olive-dark: #696B55;        /* Hover and active states */
-  --ink: #49463E;               /* Main text */
-  --ink-soft: #777166;          /* Secondary text */
-  --taupe: #B7A991;             /* Fine lines and decorative details */
-  --areone-maroon: #5C0A1E;
-  --areone-maroon-deep: #420615;
-  --areone-gold: #C9A227;
-  --areone-ivory: #FFF9EE;
-
-  /* Soft dusty blue accent for social sharing */
-  --dusty-blue: #DDE5EB;
-  --dusty-blue-text: #4D6273;
-
-  /* Fonts */
+  --ivory: #faf7f2;
+  --ivory-deep: #efe8dc;
+  --surface: #ffffff;
+  --ink: #1a1714;
+  --muted: #5a5348;
+  --gold: #c9a227;
+  --gold-text: #8a6d1f;
+  --maroon: #5c0a1e;
+  --maroon-deep: #420615;
+  --line: #e3d9c8;
+  --line-strong: #c9bba3;
+  --paper-ivory: var(--ivory);
+  --paper-cream: var(--ivory-deep);
+  --paper-light: var(--ivory);
+  --areone-maroon: var(--maroon);
+  --areone-maroon-deep: var(--maroon-deep);
+  --areone-gold: var(--gold);
+  --areone-ivory: var(--ivory);
+  /* Type: display serif + UI sans + Devanagari. Script fonts
+     retired; .font-script = display serif italic (logo/names). */
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-editorial-body: "Lora", "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-script: "Great Vibes", "Alex Brush", cursive;
   --font-devanagari: "Noto Sans Devanagari", system-ui, sans-serif;
 }
 
 @theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-goldtext: var(--gold-text);
+  --color-maroon: var(--maroon);
+  --color-line: var(--line);
   --font-serif: var(--font-serif);
   --font-sans: var(--font-sans), var(--font-devanagari);
 }
@@ -35,305 +56,139 @@
 @layer base {
   html {
     font-family: var(--font-sans), var(--font-devanagari), system-ui, sans-serif;
-    background-color: #2D2A26;
+    background-color: var(--ivory);
     color: var(--ink);
     overflow-x: hidden;
   }
-
   body {
     overflow-x: hidden;
-    background-color: #2D2A26;
+    background-color: var(--ivory);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
   }
-
-  .font-editorial {
-    font-family: var(--font-serif), Georgia, serif;
-  }
-
-  .font-body-serif {
-    font-family: var(--font-editorial-body), Georgia, serif;
-  }
-
+  .font-editorial { font-family: var(--font-serif), Georgia, serif; }
+  .font-body-serif { font-family: var(--font-serif), Georgia, serif; }
   .font-script {
-    font-family: var(--font-script), cursive;
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.01em;
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
-/* Authentic Handmade Cotton-Fibre Paper Texture Treatment */
 .paper-panel {
-  background-color: var(--paper-ivory);
-  background-image: 
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 80%),
-    radial-gradient(circle at 20% 80%, rgba(183, 169, 145, 0.08) 0%, transparent 60%),
-    radial-gradient(circle at 80% 20%, rgba(183, 169, 145, 0.06) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
-  box-shadow: 
-    0 4px 6px -1px rgba(40, 35, 30, 0.05),
-    0 10px 25px -3px rgba(40, 35, 30, 0.08),
-    0 25px 60px -12px rgba(25, 20, 15, 0.22);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 6px -1px rgba(26,23,20,.05), 0 18px 44px -18px rgba(26,23,20,.22);
+}
+.paper-card { background-color: var(--surface); border: 1px solid var(--line); }
+.paper-cream { background-color: var(--ivory-deep); }
+.paper-sheet {
+  background-color: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px -24px rgba(26,23,20,.28);
 }
 
-.paper-card {
-  background-color: var(--paper-light);
-  border: 1px solid rgba(183, 169, 145, 0.35);
+/* Primary action: warm ink (.btn-olive = retired name, alias). */
+.btn-olive, .btn-invite, .btn-ink {
+  background-color: var(--ink);
+  color: var(--ivory);
+  border: 1px solid var(--ink);
+  transition: all .25s cubic-bezier(.16,1,.3,1);
+  box-shadow: 0 10px 24px -12px rgba(26,23,20,.55);
 }
-
-.paper-cream {
-  background-color: var(--paper-cream);
-}
-
-/* Specification Olive Pill Button */
-.btn-olive {
-  background-color: var(--olive);
-  color: #FAF7F0;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 6px rgba(105, 107, 85, 0.2);
-}
-
-.btn-olive:hover {
-  background-color: var(--olive-dark);
+.btn-olive:hover, .btn-invite:hover, .btn-ink:hover {
+  background-color: var(--maroon);
+  border-color: var(--maroon);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(105, 107, 85, 0.28);
 }
+.btn-olive:active, .btn-invite:active, .btn-ink:active { transform: translateY(0); }
 
-.btn-olive:active {
-  transform: translateY(0);
-}
-
-/* AreOne invitation card — maroon / antique gold / ivory, mandap frame */
+/* Guest invitation paper (new editorial card) */
 .invite-card {
   position: relative;
-  background:
-    radial-gradient(circle at 50% -10%, rgba(201,162,39,.18), transparent 55%),
-    linear-gradient(170deg, #fffdf7 0%, var(--areone-ivory) 55%, #f6ead2 100%);
-  border: 1px solid rgba(201,162,39,.55);
-  box-shadow:
-    0 2px 6px rgba(66,6,21,.12),
-    0 24px 60px -18px rgba(66,6,21,.55);
-}
-.invite-card::after {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(201,162,39,.35);
-  border-radius: 28px;
-  pointer-events: none;
-  z-index: 20;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px -30px rgba(26,23,20,.35);
 }
 .invite-arch {
-  border-radius: 999px 999px 28px 28px;
-  box-shadow: 0 0 0 1px rgba(201,162,39,.65), 0 0 0 7px rgba(255,249,238,.9), 0 0 0 8px rgba(201,162,39,.45);
+  border-radius: 999px 999px 24px 24px;
+  box-shadow: 0 0 0 1px rgba(201,162,39,.75), 0 0 0 7px var(--ivory), 0 0 0 8px rgba(201,162,39,.45);
 }
-.btn-invite {
-  background: linear-gradient(135deg, #7a0e2a, var(--areone-maroon) 55%, var(--areone-maroon-deep));
-  color: #f6e7c1;
-  border: 1px solid rgba(201,162,39,.7);
-  box-shadow: 0 8px 20px -8px rgba(92,10,30,.65);
-  transition: all .25s cubic-bezier(.16,1,.3,1);
-}
-.btn-invite:hover { transform: translateY(-1px); color: #fff3d6; }
-.btn-invite:active { transform: translateY(0); }
 
-/* ==========================================================
-   INVITATION THEME SHELL — shared by home & couple dashboard
-   ========================================================== */
-
-/* Charcoal photographic stage that invitation paper floats on */
+/* App stage: ivory everywhere; charcoal photo-stage retired. */
 .invite-stage {
   position: relative;
   min-height: 100vh;
-  background-color: #262320;
-  background-image:
-    radial-gradient(ellipse at 50% -10%, rgba(183, 169, 145, 0.14), transparent 60%),
-    radial-gradient(ellipse at 105% 105%, rgba(133, 134, 107, 0.1), transparent 55%),
-    linear-gradient(to bottom, #2b2825, #221f1c);
+  background-color: var(--ivory);
   color: var(--ink);
 }
-
 .invite-stage-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
-  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
-.invite-stage-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 20%, transparent 30%, rgba(12, 10, 8, 0.55));
-}
-
-/* Soft-focus monochrome wedding photograph behind the home stage */
-.photo-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.photo-stage-image {
-  position: absolute;
-  inset: -12%;
-  background-image: url("/images/wedding-backdrop.jpg");
-  background-position: center 32%;
-  background-size: cover;
-  filter: grayscale(1) blur(20px) brightness(1.12) contrast(1.08);
-  transform: scale(1.06);
-  opacity: 1;
-}
-
-.photo-stage-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      95% 75% at 50% 28%,
-      rgba(26, 23, 20, 0) 0%,
-      rgba(26, 23, 20, 0.28) 55%,
-      rgba(20, 18, 16, 0.78) 100%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(30, 27, 24, 0.34) 0%,
-      rgba(30, 27, 24, 0.12) 40%,
-      rgba(24, 22, 20, 0.58) 100%
-    );
-}
-
-/* Large paper stationery sheet */
-.paper-sheet {
-  background-color: var(--paper-ivory);
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 70%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-  border-radius: 36px;
-  box-shadow:
-    0 4px 6px -1px rgba(25, 20, 15, 0.18),
-    0 24px 60px -12px rgba(15, 12, 9, 0.55);
-}
-
-/* Small tracked stationery label */
 .invite-eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: .22em;
   text-transform: uppercase;
 }
+.invite-rule { height: 1px; background-color: var(--line); }
 
-/* Thin taupe hairline */
-.invite-rule {
-  height: 1px;
-  background-color: rgba(183, 169, 145, 0.4);
-}
-
-/* Cream outline action on the dark stage */
 .btn-ivory-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid rgba(250, 247, 240, 0.35);
-  border-radius: 999px;
-  color: var(--paper-light);
-  background-color: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(8px);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 1px solid rgba(26,23,20,.35); border-radius: 999px;
+  color: var(--ink); background-color: transparent;
+  transition: all .25s cubic-bezier(.16,1,.3,1);
 }
+.btn-ivory-ghost:hover { border-color: var(--ink); background-color: rgba(26,23,20,.05); }
 
-.btn-ivory-ghost:hover {
-  border-color: rgba(250, 247, 240, 0.65);
-  background-color: rgba(0, 0, 0, 0.35);
+.btn-ghost-light {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 1px solid rgba(250,247,242,.55); border-radius: 999px;
+  color: var(--ivory); background-color: transparent;
+  transition: all .25s cubic-bezier(.16,1,.3,1);
 }
+.btn-ghost-light:hover { border-color: var(--ivory); background-color: rgba(250,247,242,.12); }
 
-/* Serif headings everywhere inside the invitation-styled app surfaces */
-.invite-scope :is(h1, h2, h3):not(.font-script) {
+.invite-scope :is(h1,h2,h3):not(.font-script) {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 500;
 }
 
-/* Dark editorial ledger surface (couple dashboard) */
-.dashboard-dark {
-  color: var(--paper-light);
-}
+/* Dashboard is light ivory now; class name kept for compat. */
+.dashboard-dark { color: var(--ink); }
+.dashboard-dark :is(input,select,textarea) { color: var(--ink); color-scheme: light; }
+.dashboard-dark :is(input,select,textarea)::placeholder { color: var(--muted); }
+.dashboard-dark :is(input[type="checkbox"],input[type="radio"]) { accent-color: var(--ink); }
+.dashboard-dark select option { background-color: var(--surface); color: var(--ink); }
 
-.dashboard-dark :is(input, select, textarea) {
-  color: var(--paper-light);
-  color-scheme: dark;
-}
-
-.dashboard-dark :is(input, select, textarea)::placeholder {
-  color: rgba(238, 231, 218, 0.35);
-}
-
-.dashboard-dark :is(input[type="checkbox"], input[type="radio"]) {
-  accent-color: #85866B;
-}
-
-.dashboard-dark select option {
-  background-color: #1e1b18;
-  color: var(--paper-light);
-}
-
-/* Restrained motion and gentle reveals */
 @keyframes panelReveal {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-.animate-panel-left {
-  animation: panelReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-panel-right {
-  animation: panelReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-}
-
+.animate-panel-left { animation: panelReveal .8s cubic-bezier(.16,1,.3,1) forwards; }
+.animate-panel-right { animation: panelReveal .8s cubic-bezier(.16,1,.3,1) .15s forwards; }
 @keyframes subtleSlowScale {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.025);
-  }
-  100% {
-    transform: scale(1);
-  }
+  0% { transform: scale(1); } 50% { transform: scale(1.025); } 100% { transform: scale(1); }
 }
-
-.animate-subtle-scale {
-  animation: subtleSlowScale 24s ease-in-out infinite;
-}
-
-/* Accessibility: Respect Reduced Motion */
+.animate-subtle-scale { animation: subtleSlowScale 24s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .animate-panel-left,
-  .animate-panel-right,
-  .animate-subtle-scale {
-    animation: none !important;
-    transform: none !important;
-  }
-  .btn-olive:hover {
-    transform: none !important;
-  }
+  .animate-panel-left,.animate-panel-right,.animate-subtle-scale { animation: none !important; transform: none !important; }
+  .btn-olive:hover,.btn-invite:hover { transform: none !important; }
 }
 
-/* ===== Homepage animated story ===== */
+/* ===== Homepage animated story + collage (owner favourite) ===== */
 .reveal{opacity:0;transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .reveal-up{transform:translateY(36px)}
 .reveal-left{transform:translateX(-44px)}
@@ -349,27 +204,25 @@
 .marquee-photo{height:150px;width:210px;object-fit:cover;border-radius:20px;border:1px solid rgba(201,162,39,.45)}
 @media(min-width:640px){.marquee-photo{height:190px;width:270px}}
 @keyframes marqueeScroll{to{transform:translateX(-50%)}}
-.story-rail::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,rgba(201,162,39,.65) 8%,rgba(201,162,39,.65) 92%,transparent)}
+.story-rail::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(201,162,39,.8) 8%,rgba(201,162,39,.8) 92%,transparent)}
 @media(min-width:768px){.story-rail::before{left:50%}}
-.story-dot{position:absolute;left:0;top:-6px;z-index:2;display:flex;height:40px;width:40px;align-items:center;justify-content:center;border-radius:999px;border:2px solid #C9A227;background:#420615;font-family:var(--font-serif),Georgia,serif;font-size:15px;font-weight:600;color:#F6E7C1;box-shadow:0 0 0 6px rgba(201,162,39,.14)}
+.story-dot{position:absolute;left:0;top:-6px;z-index:2;display:flex;height:40px;width:40px;align-items:center;justify-content:center;border-radius:999px;border:1px solid #C9A227;background:#1A1714;font-family:var(--font-serif),Georgia,serif;font-size:15px;font-weight:600;color:#FAF7F2;box-shadow:0 0 0 6px #FAF7F2}
 @media(min-width:768px){.story-dot{left:50%;transform:translateX(-50%)}}
-.story-photo{position:relative;overflow:hidden;border-radius:30px;border:1px solid rgba(201,162,39,.55);box-shadow:0 34px 70px -28px rgba(0,0,0,.8);margin-left:52px}
+.story-photo{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(201,162,39,.55);box-shadow:0 34px 70px -34px rgba(26,23,20,.55);margin-left:52px}
 @media(min-width:768px){.story-photo{margin-left:0}}
 .story-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
 [data-inview="true"] .story-photo img{transform:scale(1)}
 .story-photo:hover img{transform:scale(1.05)}
-.story-photo-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(246,231,193,.28) 48%,transparent 62%);transform:translateX(-120%);transition:transform 1.2s ease;pointer-events:none}
+.story-photo-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(250,247,242,.28) 48%,transparent 62%);transform:translateX(-120%);transition:transform 1.2s ease;pointer-events:none}
 .story-photo:hover .story-photo-shine{transform:translateX(120%)}
-.hero-petals span{position:absolute;top:-4%;border-radius:60% 0 60% 0;background:radial-gradient(circle at 30% 30%,#F6E7C1,#C9A227);opacity:.55;animation:petalFall linear infinite}
-@keyframes petalFall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(4vw,105vh,0) rotate(340deg)}}
-.typing-dots span{display:inline-block;height:6px;width:6px;border-radius:999px;background:#F6E7C1;animation:typingBounce 1.2s ease-in-out infinite}
+.typing-dots span{display:inline-block;height:6px;width:6px;border-radius:999px;background:#FAF7F2;animation:typingBounce 1.2s ease-in-out infinite}
 .typing-dots span:nth-child(2){animation-delay:.15s}.typing-dots span:nth-child(3){animation-delay:.3s}
 @keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 .float-slow{animation:floatSlow 6s ease-in-out infinite}
 @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1!important;transform:none!important;transition:none}
-  .marquee-track,.hero-petals span,.typing-dots span,.float-slow{animation:none!important}
+  .marquee-track,.typing-dots span,.float-slow{animation:none!important}
   .fill-bar{transition:none}
   .story-photo img{transform:none;transition:none}
 }

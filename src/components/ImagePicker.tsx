@@ -91,7 +91,7 @@ export function ImagePicker({
       <div className="flex items-center justify-between">
         <label
           className={`block text-sm font-medium ${
-            dark ? "text-[#FAF7F0]" : "text-[#231B16]"
+            dark ? "text-[#1A1714]" : "text-[#1A1714]"
           }`}
         >
           {label}
@@ -102,8 +102,8 @@ export function ImagePicker({
             onClick={() => onChange(null)}
             className={`inline-flex items-center gap-1 text-xs font-medium ${
               dark
-                ? "text-[#EEE7DA]/60 hover:text-[#E3A08F]"
-                : "text-[#8C7D72] hover:text-[#B84A39]"
+                ? "text-[#5A5348] hover:text-[#B3402A]"
+                : "text-[#5A5348] hover:text-[#B84A39]"
             }`}
           >
             <X className="h-3.5 w-3.5" />
@@ -115,7 +115,7 @@ export function ImagePicker({
       {value && (
         <div
           className={`relative w-full overflow-hidden rounded-2xl border ${
-            dark ? "border-[#FAF7F0]/12 bg-[#1E1B18]" : "border-[#EAE2D6] bg-[#F7F1E8]"
+            dark ? "border-[#1A1714]/12 bg-white" : "border-[#E3D9C8] bg-[#FAF7F2]"
           } ${aspectClass}`}
         >
           <img
@@ -140,15 +140,15 @@ export function ImagePicker({
           disabled={busy}
           className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition disabled:opacity-50 ${
             dark
-              ? "border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] text-[#FAF7F0] hover:border-[#B7A991]/50 hover:bg-[#FAF7F0]/[0.1]"
-              : "border-[#EAE2D6] bg-white text-[#231B16] hover:border-[#B84A39]/40 hover:bg-[#FDFBF7]"
+              ? "border-[#1A1714]/15 bg-white text-[#1A1714] hover:border-[#C9BBA3]/50 hover:bg-white"
+              : "border-[#E3D9C8] bg-white text-[#1A1714] hover:border-[#B84A39]/40 hover:bg-[#FAF7F2]"
           }`}
         >
-          <Upload className={`h-4 w-4 ${dark ? "text-[#B7A991]" : "text-[#B84A39]"}`} />
+          <Upload className={`h-4 w-4 ${dark ? "text-[#8A6D1F]" : "text-[#B84A39]"}`} />
           {busy ? "Uploading..." : value ? "Upload different photo" : "Upload photo"}
         </button>
         {helperText && (
-          <span className={`text-xs ${dark ? "text-[#EEE7DA]/55" : "text-[#8C7D72]"}`}>
+          <span className={`text-xs ${dark ? "text-[#5A5348]" : "text-[#5A5348]"}`}>
             {helperText}
           </span>
         )}
@@ -156,7 +156,7 @@ export function ImagePicker({
 
       {presets && presets.length > 0 && (
         <div className="space-y-1.5 pt-1">
-          <p className={`text-xs ${dark ? "text-[#EEE7DA]/55" : "text-[#8C7D72]"}`}>
+          <p className={`text-xs ${dark ? "text-[#5A5348]" : "text-[#5A5348]"}`}>
             Or choose a curated photo:
           </p>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -171,10 +171,10 @@ export function ImagePicker({
                   className={`group relative aspect-[4/3] overflow-hidden rounded-xl border-2 transition ${
                     selected
                       ? dark
-                        ? "border-[#B7A991] ring-2 ring-[#B7A991]/25"
+                        ? "border-[#C9BBA3] ring-2 ring-[#C9BBA3]/25"
                         : "border-[#B84A39] ring-2 ring-[#B84A39]/25"
                       : dark
-                        ? "border-transparent hover:border-[#B7A991]/60"
+                        ? "border-transparent hover:border-[#C9BBA3]/60"
                         : "border-transparent hover:border-[#D48B28]/60"
                   }`}
                 >
@@ -186,7 +186,7 @@ export function ImagePicker({
                   {selected && (
                     <span
                       className={`absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full shadow ${
-                        dark ? "bg-[#B7A991] text-[#26231F]" : "bg-[#B84A39] text-white"
+                        dark ? "bg-[#C9BBA3] text-[#1A1714]" : "bg-[#B84A39] text-white"
                       }`}
                     >
                       <Check className="h-3 w-3" />
@@ -200,7 +200,7 @@ export function ImagePicker({
       )}
 
       {error && (
-        <p className={`text-xs font-medium ${dark ? "text-[#E3A08F]" : "text-[#B84A39]"}`}>
+        <p className={`text-xs font-medium ${dark ? "text-[#B3402A]" : "text-[#B84A39]"}`}>
           {error}
         </p>
       )}

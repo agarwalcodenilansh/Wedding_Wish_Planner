@@ -42,7 +42,7 @@ interface GuestsPayload {
 }
 
 const inputCls =
-  "w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2.5 text-sm text-[#FAF7F0] placeholder:text-[#EEE7DA]/40";
+  "w-full rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2.5 text-sm text-[#1A1714] placeholder:text-[#5A5348]";
 
 export function GuestsTab({ weddingId }: { weddingId: string }) {
   const [data, setData] = useState<GuestsPayload | null>(null);
@@ -153,10 +153,10 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
     <div className="space-y-6">
       {/* Per-function headcount */}
       <section>
-        <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+        <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
           Har function ka headcount
         </h3>
-        <p className="mt-1 text-xs text-[#EEE7DA]/70">
+        <p className="mt-1 text-xs text-[#5A5348]">
           Caterer ko yahi number chahiye — har function ke liye alag.
         </p>
         {data && data.headcountByEvent.length > 0 ? (
@@ -164,16 +164,16 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
             {data.headcountByEvent.map((h) => (
               <div
                 key={h.eventId}
-                className="rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5"
+                className="rounded-3xl border border-[#1A1714]/12 bg-white p-5"
               >
-                <p className="font-editorial text-lg font-bold text-[#FAF7F0]">{h.title}</p>
-                <p className="mt-2 text-3xl font-light tabular-nums text-[#A9BC96]">
+                <p className="font-editorial text-lg font-bold text-[#1A1714]">{h.title}</p>
+                <p className="mt-2 text-3xl font-light tabular-nums text-[#2F6B3A]">
                   {h.yesHeadcount}
-                  <span className="ml-2 text-xs uppercase tracking-[0.14em] text-[#EEE7DA]/60">
+                  <span className="ml-2 text-xs uppercase tracking-[0.14em] text-[#5A5348]">
                     pakke aa rahe
                   </span>
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#EEE7DA]/70">
+                <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
                   Shayad: {h.maybeHeadcount} log · Nahi: {h.noGuests} parivaar · Jawab
                   baaki: {h.awaitingGuests} parivaar
                 </p>
@@ -181,7 +181,7 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
             ))}
           </div>
         ) : (
-          <p className="mt-4 rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 text-sm text-[#EEE7DA]/70">
+          <p className="mt-4 rounded-3xl border border-[#1A1714]/12 bg-white p-5 text-sm text-[#5A5348]">
             Pehle Wedding Planner tab me functions (haldi, mehndi, sangeet…) add karo,
             phir yaha har function ka headcount dikhega.
           </p>
@@ -189,9 +189,9 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
       </section>
 
       {/* Add guest */}
-      <section className="rounded-3xl border border-[#B7A991]/60 bg-[#FAF7F0]/[0.06] p-5">
-        <h4 className="flex items-center gap-2 text-sm font-bold text-[#FAF7F0]">
-          <Plus className="h-4 w-4 text-[#B7A991]" /> Guest add karo
+      <section className="rounded-3xl border border-[#C9BBA3]/60 bg-white p-5">
+        <h4 className="flex items-center gap-2 text-sm font-bold text-[#1A1714]">
+          <Plus className="h-4 w-4 text-[#8A6D1F]" /> Guest add karo
         </h4>
         <form onSubmit={handleAddGuest} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <input className={inputCls} placeholder="Naam (e.g. Sharma Parivaar)" value={name} onChange={(e) => setName(e.target.value)} required />
@@ -201,7 +201,7 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
             <option value="groom" className="text-black">Ladke wale (Groom side)</option>
             <option value="both" className="text-black">Dono taraf</option>
           </select>
-          <label className="text-xs text-[#EEE7DA]/70">
+          <label className="text-xs text-[#5A5348]">
             Kul kitne log bulaye
             <input type="number" min={1} max={50} className={`${inputCls} mt-1`} value={partySize} onChange={(e) => setPartySize(Number(e.target.value) || 1)} />
           </label>
@@ -213,7 +213,7 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
           </select>
           <input className={inputCls} placeholder="Rishta (e.g. Mamaji, College dost)" value={relation} onChange={(e) => setRelation(e.target.value)} />
           <input className={inputCls} placeholder="Group (e.g. Sharma family)" value={groupName} onChange={(e) => setGroupName(e.target.value)} />
-          <button type="submit" disabled={saving} className="rounded-xl bg-[#85866B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#696B55] disabled:opacity-50 sm:col-span-2">
+          <button type="submit" disabled={saving} className="rounded-xl bg-[#1A1714] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1A1714] disabled:opacity-50 sm:col-span-2">
             {saving ? "Add ho raha hai…" : "Guest add karo + invite link banao"}
           </button>
         </form>
@@ -223,8 +223,8 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
       {/* Guest list */}
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h4 className="flex items-center gap-2 font-editorial text-xl font-semibold text-[#FAF7F0]">
-            <Users className="h-5 w-5 text-[#B7A991]" />
+          <h4 className="flex items-center gap-2 font-editorial text-xl font-semibold text-[#1A1714]">
+            <Users className="h-5 w-5 text-[#8A6D1F]" />
             Guest list {data ? `(${data.guests.length})` : ""}
           </h4>
           <div className="flex gap-1.5">
@@ -242,8 +242,8 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
                 onClick={() => setSideFilter(id)}
                 className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                   sideFilter === id
-                    ? "bg-[#85866B] text-white"
-                    : "border border-[#FAF7F0]/15 text-[#EEE7DA]/70 hover:text-[#FAF7F0]"
+                    ? "bg-[#1A1714] text-white"
+                    : "border border-[#1A1714]/15 text-[#5A5348] hover:text-[#1A1714]"
                 }`}
               >
                 {label}
@@ -253,9 +253,9 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
         </div>
 
         {!data ? (
-          <p className="mt-4 text-sm text-[#EEE7DA]/70">Load ho raha hai…</p>
+          <p className="mt-4 text-sm text-[#5A5348]">Load ho raha hai…</p>
         ) : visibleGuests.length === 0 ? (
-          <p className="mt-4 rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 text-sm text-[#EEE7DA]/70">
+          <p className="mt-4 rounded-3xl border border-[#1A1714]/12 bg-white p-5 text-sm text-[#5A5348]">
             Is side ke guests abhi nahi hain. Upar se pehla guest add karo.
           </p>
         ) : (
@@ -263,22 +263,22 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
             {visibleGuests.map((guest) => (
               <li
                 key={guest.id}
-                className="rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5"
+                className="rounded-3xl border border-[#1A1714]/12 bg-white p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-base font-bold text-[#FAF7F0]">
+                    <p className="text-base font-bold text-[#1A1714]">
                       {guest.name}
-                      <span className="ml-2 rounded-full border border-[#B7A991]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#B7A991]">
+                      <span className="ml-2 rounded-full border border-[#C9BBA3]/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#8A6D1F]">
                         {guest.side === "bride" ? "Ladki wale" : guest.side === "groom" ? "Ladke wale" : "Dono"}
                       </span>
                       {guest.whatsappOptIn && (
-                        <span className="ml-2 rounded-full border border-[#A9BC96]/40 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#A9BC96]">
+                        <span className="ml-2 rounded-full border border-[#2F6B3A]/40 px-2 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#2F6B3A]">
                           WhatsApp updates ON
                         </span>
                       )}
                     </p>
-                    <p className="mt-1 text-xs text-[#EEE7DA]/70">
+                    <p className="mt-1 text-xs text-[#5A5348]">
                       {[
                         guest.phone,
                         `${guest.partySize} log bulaye`,
@@ -289,20 +289,20 @@ export function GuestsTab({ weddingId }: { weddingId: string }) {
                         .filter(Boolean)
                         .join(" · ")}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#EEE7DA]/80">
+                    <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
                       {rsvpSummary(guest)}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyInvite(guest)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#85866B] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#696B55]"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#1A1714] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#1A1714]"
                   >
                     {copiedId === guest.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                     {copiedId === guest.id ? "Copy ho gaya" : "Invite link copy"}
                   </button>
                 </div>
-                <p className="mt-3 flex items-center gap-1.5 break-all text-[11px] text-[#EEE7DA]/45">
+                <p className="mt-3 flex items-center gap-1.5 break-all text-xs text-[#5A5348]">
                   <Link2 className="h-3 w-3 shrink-0" />
                   /invite/{guest.inviteToken}
                 </p>

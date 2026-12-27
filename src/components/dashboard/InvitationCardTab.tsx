@@ -208,16 +208,16 @@ export function InvitationCardTab({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="invite-eyebrow text-[#C9A227]">Invitation Card</p>
-          <h2 className="font-editorial mt-2 text-3xl text-[#FAF7F0]">
+          <p className="invite-eyebrow text-[#8A6D1F]">Invitation Card</p>
+          <h2 className="font-editorial mt-2 text-3xl text-[#1A1714]">
             Aapka card, aapki pehchaan
           </h2>
-          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#EEE7DA]/70">
+          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#5A5348]">
             Design chunein — yehi card guests ko aapke wedding page par dikhega,
             RSVP aur shagun ke saath juda hua. Preview bilkul free hai.
           </p>
         </div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#EEE7DA]/60">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5A5348]">
           Live design: <span className="text-[#F6E7C1]">{savedTemplate.name}</span>
         </p>
       </div>
@@ -233,7 +233,7 @@ export function InvitationCardTab({
             className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold uppercase tracking-[0.12em] transition ${
               filter === f.id
                 ? "border-[#C9A227] bg-[#5C0A1E] text-[#F6E7C1]"
-                : "border-[#FAF7F0]/20 text-[#EEE7DA]/70 hover:border-[#C9A227]/60 hover:text-[#FAF7F0]"
+                : "border-[#1A1714]/20 text-[#5A5348] hover:border-[#C9A227]/60 hover:text-[#1A1714]"
             }`}
           >
             {f.label}
@@ -242,13 +242,13 @@ export function InvitationCardTab({
       </div>
 
       {error && (
-        <p className="rounded-2xl border border-[#E3A08F]/40 bg-[#E3A08F]/10 px-4 py-3 text-sm text-[#E3A08F]">
+        <p className="rounded-2xl border border-[#E3A08F]/40 bg-[#E3A08F]/10 px-4 py-3 text-sm text-[#B3402A]">
           {error}
         </p>
       )}
       {savedFlash && (
         <p className="flex items-center gap-2 rounded-2xl border border-[#C9A227]/50 bg-[#5C0A1E]/60 px-4 py-3 text-sm font-medium text-[#F6E7C1]">
-          <Check className="h-4 w-4 text-[#C9A227]" />
+          <Check className="h-4 w-4 text-[#8A6D1F]" />
           Card design save ho gaya — guests ko ab yehi dikhega.
         </p>
       )}
@@ -268,7 +268,7 @@ export function InvitationCardTab({
                 className={`group overflow-hidden rounded-[20px] border text-left transition ${
                   active
                     ? "border-[#C9A227] ring-2 ring-[#C9A227]/70"
-                    : "border-[#FAF7F0]/15 hover:border-[#C9A227]/50"
+                    : "border-[#1A1714]/15 hover:border-[#C9A227]/50"
                 }`}
               >
                 <InvitationCardPreview
@@ -277,15 +277,15 @@ export function InvitationCardTab({
                   partner2Name={wedding.partner2Name}
                   dateLabel={formatIndianDate(wedding.weddingDate)}
                 />
-                <span className="flex items-center justify-between gap-2 bg-[#1E1B18] px-3.5 py-2.5">
+                <span className="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5">
                   <span>
-                    <span className="block text-sm font-semibold text-[#FAF7F0]">
+                    <span className="block text-sm font-semibold text-[#1A1714]">
                       {t.name}
                     </span>
-                    <span className="block text-[11px] text-[#EEE7DA]/55">{t.tagline}</span>
+                    <span className="block text-xs text-[#5A5348]">{t.tagline}</span>
                   </span>
                   {live && (
-                    <span className="shrink-0 rounded-full bg-[#C9A227] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#420615]">
+                    <span className="shrink-0 rounded-full bg-[#C9A227] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[#420615]">
                       Live
                     </span>
                   )}
@@ -308,8 +308,8 @@ export function InvitationCardTab({
                 .join(", ") || null}
             />
           </div>
-          <h3 className="font-editorial mt-4 text-2xl text-[#FAF7F0]">{selected.name}</h3>
-          <p className="mt-1 text-sm leading-relaxed text-[#EEE7DA]/70">
+          <h3 className="font-editorial mt-4 text-2xl text-[#1A1714]">{selected.name}</h3>
+          <p className="mt-1 text-sm leading-relaxed text-[#5A5348]">
             {selected.description}
           </p>
 
@@ -355,7 +355,7 @@ export function InvitationCardTab({
             href={`/w/${wedding.slug}?preview=1`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#F6E7C1] underline decoration-[#C9A227]/60 underline-offset-4 hover:text-[#FFF9EE]"
+            className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#F6E7C1] underline decoration-[#C9A227]/60 underline-offset-4 hover:text-[#1A1714]"
           >
             <ExternalLink className="h-4 w-4" />
             Guest page par live dekhein

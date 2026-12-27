@@ -290,19 +290,19 @@ export function WeddingPlannerTab({
   function getEventIcon(icon: string) {
     switch (icon) {
       case "arrival":
-        return <Compass className="h-5 w-5 text-[#B7A991]" />;
+        return <Compass className="h-5 w-5 text-[#8A6D1F]" />;
       case "ceremony":
-        return <Sparkles className="h-5 w-5 text-[#B7A991]" />;
+        return <Sparkles className="h-5 w-5 text-[#8A6D1F]" />;
       case "toast":
-        return <GlassWater className="h-5 w-5 text-[#B7A991]" />;
+        return <GlassWater className="h-5 w-5 text-[#8A6D1F]" />;
       case "dinner":
-        return <Utensils className="h-5 w-5 text-[#B7A991]" />;
+        return <Utensils className="h-5 w-5 text-[#8A6D1F]" />;
       case "party":
-        return <PartyPopper className="h-5 w-5 text-[#B7A991]" />;
+        return <PartyPopper className="h-5 w-5 text-[#8A6D1F]" />;
       case "music":
-        return <Music className="h-5 w-5 text-[#B7A991]" />;
+        return <Music className="h-5 w-5 text-[#8A6D1F]" />;
       default:
-        return <Sparkles className="h-5 w-5 text-[#B7A991]" />;
+        return <Sparkles className="h-5 w-5 text-[#8A6D1F]" />;
     }
   }
 
@@ -311,76 +311,76 @@ export function WeddingPlannerTab({
       {/* Planner Studio entry */}
       <Link
         href="/couple/planner"
-        className="group flex flex-col gap-4 rounded-[28px] border border-[#B7A991]/40 bg-[#FAF7F0]/[0.08] p-5 transition hover:border-[#85866B]/60 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        className="group flex flex-col gap-4 rounded-[28px] border border-[#C9BBA3]/40 bg-white p-5 transition hover:border-[#1A1714]/60 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       >
         <div className="flex items-start gap-4">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/45 bg-[#FAF7F0]/[0.05] text-[#B7A991]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9BBA3]/45 bg-white text-[#8A6D1F]">
             <Palette className="h-5 w-5" strokeWidth={1.7} />
           </span>
           <div>
-            <p className="invite-eyebrow text-[#B7A991]">Planner studio</p>
-            <p className="font-editorial mt-1 text-xl leading-snug text-[#FAF7F0]">
+            <p className="invite-eyebrow text-[#8A6D1F]">Planner studio</p>
+            <p className="font-editorial mt-1 text-xl leading-snug text-[#1A1714]">
               Design your invitation, see it live.
             </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#EEE7DA]/70">
+            <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
               Photo, names, ceremonies, the day-of timeline, Drive photo uploads and
               playlist — one split-screen editor with a live guest preview.
             </p>
           </div>
         </div>
-        <span className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#85866B] px-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition group-hover:bg-[#696B55]">
+        <span className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#1A1714] px-5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition group-hover:bg-[#1A1714]">
           Open studio
           <ArrowRight className="h-4 w-4" />
         </span>
       </Link>
 
       {/* Editorial Countdown Banner Card */}
-      <section className="relative overflow-hidden rounded-[32px] border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-6 shadow-xs sm:p-8">
+      <section className="relative overflow-hidden rounded-[32px] border border-[#1A1714]/12 bg-white p-6 shadow-xs sm:p-8">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF7F0]/[0.06] px-3.5 py-1 text-xs font-semibold text-[#CFD0B8]">
-              <Sparkles className="h-3.5 w-3.5 text-[#B7A991]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-[#5A5348]">
+              <Sparkles className="h-3.5 w-3.5 text-[#8A6D1F]" />
               Wedding Day Planner & Itinerary
             </div>
-            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#FAF7F0] sm:text-4xl">
+            <h2 className="font-editorial mt-3 text-3xl font-semibold text-[#1A1714] sm:text-4xl">
               Countdown to Forever
             </h2>
-            <p className="mt-1 text-sm text-[#EEE7DA]/70">
+            <p className="mt-1 text-sm text-[#5A5348]">
               {wedding.partner1Name} & {wedding.partner2Name} · {wedding.weddingDate}
             </p>
           </div>
 
           {/* Elegant 4-Box Ticker */}
-          <div className="grid grid-cols-4 gap-2 rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-3 text-center sm:gap-4 sm:p-4">
+          <div className="grid grid-cols-4 gap-2 rounded-2xl border border-[#1A1714]/12 bg-white p-3 text-center sm:gap-4 sm:p-4">
             <div className="px-2">
-              <span className="font-editorial text-2xl font-bold tabular-nums text-[#FAF7F0] sm:text-3xl">
+              <span className="font-editorial text-2xl font-bold tabular-nums text-[#1A1714] sm:text-3xl">
                 {timeLeft.days}
               </span>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EEE7DA]/70">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5348]">
                 Days
               </p>
             </div>
-            <div className="border-l border-[#FAF7F0]/12 px-2">
-              <span className="font-editorial text-2xl font-bold tabular-nums text-[#FAF7F0] sm:text-3xl">
+            <div className="border-l border-[#1A1714]/12 px-2">
+              <span className="font-editorial text-2xl font-bold tabular-nums text-[#1A1714] sm:text-3xl">
                 {timeLeft.hours}
               </span>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EEE7DA]/70">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5348]">
                 Hours
               </p>
             </div>
-            <div className="border-l border-[#FAF7F0]/12 px-2">
-              <span className="font-editorial text-2xl font-bold tabular-nums text-[#FAF7F0] sm:text-3xl">
+            <div className="border-l border-[#1A1714]/12 px-2">
+              <span className="font-editorial text-2xl font-bold tabular-nums text-[#1A1714] sm:text-3xl">
                 {timeLeft.minutes}
               </span>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EEE7DA]/70">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5348]">
                 Mins
               </p>
             </div>
-            <div className="border-l border-[#FAF7F0]/12 px-2">
-              <span className="font-editorial text-2xl font-bold tabular-nums text-[#B7A991] sm:text-3xl">
+            <div className="border-l border-[#1A1714]/12 px-2">
+              <span className="font-editorial text-2xl font-bold tabular-nums text-[#8A6D1F] sm:text-3xl">
                 {timeLeft.seconds}
               </span>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#EEE7DA]/70">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5348]">
                 Secs
               </p>
             </div>
@@ -388,16 +388,16 @@ export function WeddingPlannerTab({
         </div>
 
         {/* Milestone Progress Bar */}
-        <div className="mt-6 border-t border-[#FAF7F0]/12 pt-5">
+        <div className="mt-6 border-t border-[#1A1714]/12 pt-5">
           <div className="flex items-center justify-between text-xs font-medium">
-            <span className="text-[#EEE7DA]/65">
+            <span className="text-[#5A5348]">
               Planning Checklist: {completedTasks} of {totalTasks} milestones completed
             </span>
-            <span className="font-semibold text-[#B7A991]">{progressPercent}% ready</span>
+            <span className="font-semibold text-[#8A6D1F]">{progressPercent}% ready</span>
           </div>
-          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#FAF7F0]/[0.07]">
+          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white">
             <div
-              className="h-full rounded-full bg-[#85866B] transition-all duration-500"
+              className="h-full rounded-full bg-[#1A1714] transition-all duration-500"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -405,7 +405,7 @@ export function WeddingPlannerTab({
       </section>
 
       {/* Sub-navigation tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-[#FAF7F0]/12 pb-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#1A1714]/12 pb-2">
         {[
           { id: "timeline", label: "Day-of Timeline", count: events.length },
           { id: "checklist", label: "Checklist", count: `${completedTasks}/${totalTasks}` },
@@ -418,15 +418,15 @@ export function WeddingPlannerTab({
             onClick={() => setActiveSection(tab.id as typeof activeSection)}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
               activeSection === tab.id
-                ? "bg-[#85866B] text-white shadow-xs"
-                : "bg-[#FAF7F0]/[0.05] text-[#EEE7DA]/70 hover:bg-[#FAF7F0]/[0.12] hover:text-[#FAF7F0]"
+                ? "bg-[#1A1714] text-white shadow-xs"
+                : "bg-white text-[#5A5348] hover:bg-white hover:text-[#1A1714]"
             }`}
           >
             <span>{tab.label}</span>
             {tab.count !== null && (
               <span
                 className={`rounded-full px-2 py-0.5 text-xs ${
-                  activeSection === tab.id ? "bg-white/20 text-white" : "bg-[#FAF7F0]/[0.06] text-[#CFD0B8]"
+                  activeSection === tab.id ? "bg-white/20 text-white" : "bg-white text-[#5A5348]"
                 }`}
               >
                 {tab.count}
@@ -441,17 +441,17 @@ export function WeddingPlannerTab({
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+              <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
                 The Wedding Day Schedule
               </h3>
-              <p className="text-xs text-[#EEE7DA]/70">
+              <p className="text-xs text-[#5A5348]">
                 These events appear directly on your guest wedding page with elegant olive badges.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsAddingEvent(!isAddingEvent)}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#85866B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#696B55]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#1A1714] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1A1714]"
             >
               <Plus className="h-4 w-4" />
               Add Event
@@ -462,16 +462,16 @@ export function WeddingPlannerTab({
           {isAddingEvent && (
             <form
               onSubmit={handleAddEvent}
-              className="rounded-3xl border border-[#B7A991] bg-[#FAF7F0]/[0.08] p-5 space-y-3"
+              className="rounded-3xl border border-[#C9BBA3] bg-white p-5 space-y-3"
             >
-              <h4 className="text-sm font-bold text-[#FAF7F0]">{editingEventId ? "Function edit karo" : "Naya function add karo (haldi, mehndi, sangeet…)"}</h4>
+              <h4 className="text-sm font-bold text-[#1A1714]">{editingEventId ? "Function edit karo" : "Naya function add karo (haldi, mehndi, sangeet…)"}</h4>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input
                   type="text"
                   placeholder="Time (e.g. 16:30)"
                   value={newEventTime}
                   onChange={(e) => setNewEventTime(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714]"
                   required
                 />
                 <input
@@ -479,7 +479,7 @@ export function WeddingPlannerTab({
                   placeholder="Event Title (e.g. Shaadi / Haldi)"
                   value={newEventTitle}
                   onChange={(e) => setNewEventTitle(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714]"
                   required
                 />
                 <input
@@ -487,16 +487,16 @@ export function WeddingPlannerTab({
                   placeholder="Location (e.g. Shree Vatika Lawns)"
                   value={newEventLocation}
                   onChange={(e) => setNewEventLocation(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714]"
                 />
-                <label className="text-xs text-[#EEE7DA]/70">
+                <label className="text-xs text-[#5A5348]">
                   Function ki date (DD/MM/YYYY)
                   <input
                     type="date"
                     lang="en-IN"
                     value={newEventDate}
                     onChange={(e) => setNewEventDate(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] [color-scheme:dark]"
+                    className="mt-1 w-full rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714] [color-scheme:dark]"
                   />
                 </label>
                 <input
@@ -504,26 +504,26 @@ export function WeddingPlannerTab({
                   placeholder="Poora pata (venue address)"
                   value={newEventVenueAddress}
                   onChange={(e) => setNewEventVenueAddress(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] sm:self-end"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714] sm:self-end"
                 />
                 <input
                   type="url"
                   placeholder="Google Maps link"
                   value={newEventMapUrl}
                   onChange={(e) => setNewEventMapUrl(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] sm:self-end"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714] sm:self-end"
                 />
                 <input
                   type="text"
                   placeholder="Dress code (e.g. Peela / ethnic)"
                   value={newEventDressCode}
                   onChange={(e) => setNewEventDressCode(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714]"
                 />
               </div>
               <div className="flex items-center justify-between pt-1">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-[#EEE7DA]/70">Icon:</span>
+                  <span className="text-[#5A5348]">Icon:</span>
                   {["arrival", "ceremony", "toast", "dinner", "party", "music"].map((iconKey) => (
                     <button
                       key={iconKey}
@@ -531,8 +531,8 @@ export function WeddingPlannerTab({
                       onClick={() => setNewEventIcon(iconKey)}
                       className={`rounded-lg px-2 py-1 capitalize ${
                         newEventIcon === iconKey
-                          ? "bg-[#85866B] text-white"
-                          : "bg-[#FAF7F0]/[0.05] text-[#EEE7DA]/70 border border-[#FAF7F0]/12"
+                          ? "bg-[#1A1714] text-white"
+                          : "bg-white text-[#5A5348] border border-[#1A1714]/12"
                       }`}
                     >
                       {iconKey}
@@ -543,13 +543,13 @@ export function WeddingPlannerTab({
                   <button
                     type="button"
                     onClick={resetEventForm}
-                    className="rounded-xl px-3 py-1.5 text-xs text-[#EEE7DA]/70 hover:bg-[#FAF7F0]/[0.12]"
+                    className="rounded-xl px-3 py-1.5 text-xs text-[#5A5348] hover:bg-white"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="rounded-xl bg-[#85866B] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#696B55]"
+                    className="rounded-xl bg-[#1A1714] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#1A1714]"
                   >
                     {editingEventId ? "Changes save karo" : "Save Event"}
                   </button>
@@ -559,21 +559,21 @@ export function WeddingPlannerTab({
           )}
 
           {/* Timeline List */}
-          <div className="relative rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-6 shadow-xs">
+          <div className="relative rounded-3xl border border-[#1A1714]/12 bg-white p-6 shadow-xs">
             {events.length === 0 ? (
-              <p className="py-6 text-center text-sm text-[#EEE7DA]/70">
+              <p className="py-6 text-center text-sm text-[#5A5348]">
                 No events added yet. Tap &ldquo;Add Event&rdquo; to build your wedding day itinerary.
               </p>
             ) : (
-              <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[19px] before:top-3 before:w-0.5 before:bg-[#FAF7F0]/20">
+              <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[19px] before:top-3 before:w-0.5 before:bg-[#E7DECF]">
                 {events.map((evt) => (
                   <div key={evt.id} className="relative flex items-start gap-4 pl-1">
-                    <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-white bg-[#FAF7F0]/[0.06] shadow-xs">
+                    <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-white bg-white shadow-xs">
                       {getEventIcon(evt.icon)}
                     </div>
-                    <div className="flex-1 rounded-2xl border border-[#FAF7F0]/10 bg-[#FAF7F0]/[0.05] p-4 transition hover:border-[#85866B]/40">
+                    <div className="flex-1 rounded-2xl border border-[#1A1714]/10 bg-white p-4 transition hover:border-[#1A1714]/40">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-editorial text-lg font-bold text-[#B7A991]">
+                        <span className="font-editorial text-lg font-bold text-[#8A6D1F]">
                           {evt.eventDate ? `${formatIndianDate(evt.eventDate)} · ` : ""}
                           {formatTime12h(evt.time)}
                         </span>
@@ -581,7 +581,7 @@ export function WeddingPlannerTab({
                         <button
                           type="button"
                           onClick={() => startEditEvent(evt)}
-                          className="text-xs font-semibold text-[#B7A991] hover:text-[#FAF7F0]"
+                          className="text-xs font-semibold text-[#8A6D1F] hover:text-[#1A1714]"
                         >
                           Edit
                         </button>
@@ -589,35 +589,35 @@ export function WeddingPlannerTab({
                           type="button"
                           onClick={() => handleDeleteEvent(evt.id, evt.title)}
                           title="Remove event"
-                          className="text-[#EEE7DA]/70 hover:text-red-600"
+                          className="text-[#5A5348] hover:text-red-600"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                         </span>
                       </div>
-                      <h4 className="mt-1 text-base font-bold text-[#FAF7F0]">{evt.title}</h4>
+                      <h4 className="mt-1 text-base font-bold text-[#1A1714]">{evt.title}</h4>
                       {evt.location && (
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#EEE7DA]/70">
-                          <MapPin className="h-3.5 w-3.5 text-[#B7A991]" />
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#5A5348]">
+                          <MapPin className="h-3.5 w-3.5 text-[#8A6D1F]" />
                           {evt.location}
                         </p>
                       )}
                       {evt.venueAddress && (
-                        <p className="mt-1 text-xs text-[#EEE7DA]/70">{evt.venueAddress}</p>
+                        <p className="mt-1 text-xs text-[#5A5348]">{evt.venueAddress}</p>
                       )}
                       {(evt.dressCode || evt.mapUrl) && (
-                        <p className="mt-1 text-xs text-[#EEE7DA]/70">
+                        <p className="mt-1 text-xs text-[#5A5348]">
                           {evt.dressCode ? `Dress code: ${evt.dressCode}` : ""}
                           {evt.dressCode && evt.mapUrl ? " · " : ""}
                           {evt.mapUrl && (
-                            <a href={evt.mapUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#B7A991] underline">
+                            <a href={evt.mapUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#8A6D1F] underline">
                               Map link
                             </a>
                           )}
                         </p>
                       )}
                       {evt.description && (
-                        <p className="mt-1.5 text-xs leading-relaxed text-[#EEE7DA]/65">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#5A5348]">
                           {evt.description}
                         </p>
                       )}
@@ -635,17 +635,17 @@ export function WeddingPlannerTab({
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+              <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
                 Wedding Planning Milestones
               </h3>
-              <p className="text-xs text-[#EEE7DA]/70">
+              <p className="text-xs text-[#5A5348]">
                 Keep stress at bay with your personalized wedding preparation task checklist.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsAddingTask(!isAddingTask)}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#85866B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#696B55]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#1A1714] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1A1714]"
             >
               <Plus className="h-4 w-4" />
               Add Task
@@ -655,22 +655,22 @@ export function WeddingPlannerTab({
           {isAddingTask && (
             <form
               onSubmit={handleAddTask}
-              className="rounded-3xl border border-[#B7A991] bg-[#FAF7F0]/[0.08] p-5 space-y-3"
+              className="rounded-3xl border border-[#C9BBA3] bg-white p-5 space-y-3"
             >
-              <h4 className="text-sm font-bold text-[#FAF7F0]">Add Planning Task</h4>
+              <h4 className="text-sm font-bold text-[#1A1714]">Add Planning Task</h4>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <input
                   type="text"
                   placeholder="Task title (e.g. Finalize bridal henna artist)"
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
-                  className="flex-1 rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                  className="flex-1 rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714]"
                   required
                 />
                 <select
                   value={newTaskCategory}
                   onChange={(e) => setNewTaskCategory(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3 py-2 text-xs text-[#FAF7F0]"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3 py-2 text-xs text-[#1A1714]"
                 >
                   <option value="general">General</option>
                   <option value="venue">Venue & Decor</option>
@@ -681,7 +681,7 @@ export function WeddingPlannerTab({
                 </select>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#85866B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#696B55]"
+                  className="rounded-xl bg-[#1A1714] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1A1714]"
                 >
                   Add Milestone
                 </button>
@@ -689,30 +689,30 @@ export function WeddingPlannerTab({
             </form>
           )}
 
-          <div className="divide-y divide-[#FAF7F0]/10 rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] shadow-xs">
+          <div className="divide-y divide-[#1A1714]/10 rounded-3xl border border-[#1A1714]/12 bg-white shadow-xs">
             {checklist.map((item) => (
               <div
                 key={item.id}
                 onClick={() => toggleChecklist(item)}
-                className="flex cursor-pointer items-center justify-between p-4 transition hover:bg-[#FAF7F0]/[0.12]"
+                className="flex cursor-pointer items-center justify-between p-4 transition hover:bg-white"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="flex h-6 w-6 items-center justify-center text-[#B7A991]">
+                  <span className="flex h-6 w-6 items-center justify-center text-[#8A6D1F]">
                     {item.completed ? (
-                      <CheckCircle2 className="h-5 w-5 fill-[#85866B] text-white" />
+                      <CheckCircle2 className="h-5 w-5 fill-[#1A1714] text-white" />
                     ) : (
-                      <Circle className="h-5 w-5 text-[#B7A991]" />
+                      <Circle className="h-5 w-5 text-[#8A6D1F]" />
                     )}
                   </span>
                   <div>
                     <p
                       className={`text-sm font-medium ${
-                        item.completed ? "text-[#EEE7DA]/70 line-through" : "text-[#FAF7F0]"
+                        item.completed ? "text-[#5A5348] line-through" : "text-[#1A1714]"
                       }`}
                     >
                       {item.title}
                     </p>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#EEE7DA]/70">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#5A5348]">
                       {item.category} {item.dueDate && `· ${item.dueDate}`}
                     </span>
                   </div>
@@ -721,8 +721,8 @@ export function WeddingPlannerTab({
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                     item.completed
-                      ? "bg-[#FAF7F0]/[0.06] text-[#CFD0B8]"
-                      : "bg-[#FAF7F0]/[0.07] text-[#EEE7DA]/70"
+                      ? "bg-white text-[#5A5348]"
+                      : "bg-white text-[#5A5348]"
                   }`}
                 >
                   {item.completed ? "Done" : "Pending"}
@@ -738,17 +738,17 @@ export function WeddingPlannerTab({
         <section className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+              <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
                 Our Wedding Playlist
               </h3>
-              <p className="text-xs text-[#EEE7DA]/70">
+              <p className="text-xs text-[#5A5348]">
                 Guest-requested songs & couple favorites to get everyone dancing all night long.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsAddingSong(!isAddingSong)}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#85866B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#696B55]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#1A1714] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1A1714]"
             >
               <Plus className="h-4 w-4" />
               Add Track
@@ -758,16 +758,16 @@ export function WeddingPlannerTab({
           {isAddingSong && (
             <form
               onSubmit={handleAddSong}
-              className="rounded-3xl border border-[#B7A991] bg-[#FAF7F0]/[0.08] p-5 space-y-3"
+              className="rounded-3xl border border-[#C9BBA3] bg-white p-5 space-y-3"
             >
-              <h4 className="text-sm font-bold text-[#FAF7F0]">Add Track to Playlist</h4>
+              <h4 className="text-sm font-bold text-[#1A1714]">Add Track to Playlist</h4>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
                   type="text"
                   placeholder="Song Title (e.g. Kasoor)"
                   value={newSongTitle}
                   onChange={(e) => setNewSongTitle(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714]"
                   required
                 />
                 <input
@@ -775,7 +775,7 @@ export function WeddingPlannerTab({
                   placeholder="Artist (e.g. Prateek Kuhad)"
                   value={newSongArtist}
                   onChange={(e) => setNewSongArtist(e.target.value)}
-                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                  className="rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714]"
                   required
                 />
               </div>
@@ -783,13 +783,13 @@ export function WeddingPlannerTab({
                 <button
                   type="button"
                   onClick={() => setIsAddingSong(false)}
-                  className="rounded-xl px-3 py-1.5 text-xs text-[#EEE7DA]/70 hover:bg-[#FAF7F0]/[0.12]"
+                  className="rounded-xl px-3 py-1.5 text-xs text-[#5A5348] hover:bg-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#85866B] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#696B55]"
+                  className="rounded-xl bg-[#1A1714] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#1A1714]"
                 >
                   Save Song
                 </button>
@@ -801,17 +801,17 @@ export function WeddingPlannerTab({
             {songs.map((song) => (
               <div
                 key={song.id}
-                className="flex items-center justify-between rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-4 shadow-xs"
+                className="flex items-center justify-between rounded-2xl border border-[#1A1714]/12 bg-white p-4 shadow-xs"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FAF7F0]/[0.06] text-[#B7A991]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#8A6D1F]">
                     <Disc3 className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-[#FAF7F0]">{song.title}</p>
-                    <p className="text-xs text-[#EEE7DA]/70">{song.artist}</p>
+                    <p className="text-sm font-bold text-[#1A1714]">{song.title}</p>
+                    <p className="text-xs text-[#5A5348]">{song.artist}</p>
                     {song.requestedBy && (
-                      <p className="text-[11px] text-[#EEE7DA]/50">
+                      <p className="text-xs text-[#5A5348]">
                         Suggested by {song.requestedBy}
                       </p>
                     )}
@@ -819,13 +819,13 @@ export function WeddingPlannerTab({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-[#FAF7F0]/[0.05] px-2.5 py-1 text-xs font-bold tabular-nums text-[#B7A991]">
+                  <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold tabular-nums text-[#8A6D1F]">
                     ★ {song.votes}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleDeleteSong(song.id)}
-                    className="text-[#EEE7DA]/70 hover:text-red-600"
+                    className="text-[#5A5348] hover:text-red-600"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -838,21 +838,21 @@ export function WeddingPlannerTab({
 
       {/* 4. VENUE & HASHTAG SETUP */}
       {activeSection === "venue" && (
-        <section className="rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-6 shadow-xs sm:p-8">
-          <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+        <section className="rounded-3xl border border-[#1A1714]/12 bg-white p-6 shadow-xs sm:p-8">
+          <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
             Venue Details & Social Sharing
           </h3>
-          <p className="mt-1 text-xs text-[#EEE7DA]/70">
+          <p className="mt-1 text-xs text-[#5A5348]">
             These details help guests navigate to your venue and tag your official wedding photos.
           </p>
 
           <form onSubmit={handleSaveVenue} className="mt-6 space-y-4 max-w-xl">
             <div>
-              <label className="block text-xs font-semibold text-[#EEE7DA]/65">
+              <label className="block text-xs font-semibold text-[#5A5348]">
                 Official Wedding Hashtag
               </label>
               <div className="relative mt-1.5">
-                <span className="absolute left-3.5 top-2.5 text-sm font-bold text-[#EEE7DA]/70">
+                <span className="absolute left-3.5 top-2.5 text-sm font-bold text-[#5A5348]">
                   #
                 </span>
                 <input
@@ -860,24 +860,24 @@ export function WeddingPlannerTab({
                   placeholder="PriyaAndRohan"
                   value={hashtag}
                   onChange={(e) => setHashtag(e.target.value)}
-                  className="w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] py-2 pl-8 pr-3 text-sm text-[#FAF7F0] focus:bg-[#FAF7F0]/[0.05] focus:outline-none"
+                  className="w-full rounded-xl border border-[#1A1714]/12 bg-white py-2 pl-8 pr-3 text-sm text-[#1A1714] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#EEE7DA]/65">Venue Name</label>
+              <label className="block text-xs font-semibold text-[#5A5348]">Venue Name</label>
               <input
                 type="text"
                 placeholder="e.g. Shree Vatika Lawns, Jaipur"
                 value={venueName}
                 onChange={(e) => setVenueName(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] focus:bg-[#FAF7F0]/[0.05] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#EEE7DA]/65">
+              <label className="block text-xs font-semibold text-[#5A5348]">
                 Venue Address & Directions
               </label>
               <textarea
@@ -885,7 +885,7 @@ export function WeddingPlannerTab({
                 placeholder="Full address, landmark, or navigation directions for guests"
                 value={venueAddress}
                 onChange={(e) => setVenueAddress(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] focus:bg-[#FAF7F0]/[0.05] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#1A1714]/12 bg-white px-3.5 py-2 text-sm text-[#1A1714] focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -893,12 +893,12 @@ export function WeddingPlannerTab({
               <button
                 type="submit"
                 disabled={savingVenue}
-                className="rounded-xl bg-[#85866B] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#696B55]"
+                className="rounded-xl bg-[#1A1714] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1A1714]"
               >
                 {savingVenue ? "Saving..." : "Save Details"}
               </button>
               {venueSaved && (
-                <span className="text-xs font-semibold text-[#CFD0B8]">
+                <span className="text-xs font-semibold text-[#5A5348]">
                   ✓ Saved successfully!
                 </span>
               )}

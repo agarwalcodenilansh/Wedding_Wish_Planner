@@ -70,12 +70,12 @@ export interface StudioWedding {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3.5 py-2.5 text-sm text-[#FAF7F0] placeholder:text-[#EEE7DA]/35 transition focus:border-[#B7A991]/60 focus:bg-[#FAF7F0]/[0.08] focus:outline-none [color-scheme:dark]";
+  "w-full rounded-xl border border-[#1A1714]/15 bg-white px-3.5 py-2.5 text-sm text-[#1A1714] placeholder:text-[#5A5348] transition focus:border-[#C9BBA3]/60 focus:bg-white focus:outline-none [color-scheme:dark]";
 const labelClass =
-  "mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#EEE7DA]/60";
+  "mb-1.5 block text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5348]";
 const savedClass =
-  "inline-flex items-center gap-1.5 text-xs font-medium text-[#A9BC96]";
-const errorClass = "text-xs font-medium text-[#E3A08F]";
+  "inline-flex items-center gap-1.5 text-xs font-medium text-[#2F6B3A]";
+const errorClass = "text-xs font-medium text-[#B3402A]";
 
 const EVENT_ICON_OPTIONS = [
   { value: "arrival", label: "Arrival" },
@@ -430,19 +430,15 @@ export function PlannerStudio({
 
   return (
     <div className="invite-stage invite-scope min-h-screen overflow-x-hidden pb-20">
-      <div className="photo-stage" aria-hidden>
-        <div className="photo-stage-image" />
-        <div className="photo-stage-scrim" />
-      </div>
       <div className="invite-stage-backdrop" aria-hidden />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link href="/" className="inline-flex items-center gap-3">
-            <span className="font-script text-2xl leading-none text-[#FAF7F0] sm:text-3xl">
+            <span className="font-script text-2xl leading-none text-[#1A1714] sm:text-3xl">
               AreOne
             </span>
-            <span className="border-l border-[#FAF7F0]/25 pl-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#EEE7DA]/80">
+            <span className="border-l border-[#1A1714]/25 pl-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#5A5348]">
               Planner Studio
             </span>
           </Link>
@@ -450,7 +446,7 @@ export function PlannerStudio({
           <nav className="flex items-center gap-2">
             <Link
               href="/couple/dashboard"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#FAF7F0]/20 bg-black/20 px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#EEE7DA] backdrop-blur-md transition hover:border-[#FAF7F0]/45 hover:text-[#FAF7F0]"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#1A1714]/20 bg-black/20 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A5348] backdrop-blur-md transition hover:border-[#1A1714]/45 hover:text-[#1A1714]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Dashboard
@@ -459,7 +455,7 @@ export function PlannerStudio({
               href={`/w/${wedding.slug}?preview=1`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ivory-ghost min-h-[40px] px-4 text-[10px] font-semibold uppercase tracking-[0.14em]"
+              className="btn-ivory-ghost min-h-[40px] px-4 text-xs font-semibold uppercase tracking-[0.14em]"
             >
               <Eye className="h-3.5 w-3.5" />
               Guest view
@@ -467,22 +463,22 @@ export function PlannerStudio({
           </nav>
         </header>
 
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#FAF7F0]/15 pb-6">
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-4 border-b border-[#1A1714]/15 pb-6">
           <div>
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#B7A991]">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#8A6D1F]">
               Everything, beautifully in one place
             </p>
-            <h1 className="mt-3 text-3xl leading-tight text-[#FAF7F0] sm:text-5xl">
+            <h1 className="mt-3 text-3xl leading-tight text-[#1A1714] sm:text-5xl">
               Design the day,{" "}
-              <span className="italic text-[#B7A991]">watch it come alive.</span>
+              <span className="italic text-[#8A6D1F]">watch it come alive.</span>
             </h1>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#EEE7DA]/85">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5A5348]">
               Edit on the left and every change appears instantly in the guest preview on
               the right. Save a section when it feels exactly right.
             </p>
           </div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#FAF7F0]/15 bg-[#1E1B18]/40 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#EEE7DA]/70 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B7A991]" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#1A1714]/15 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A5348] backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C9BBA3]" />
             {wedding.slug}
           </p>
         </div>
@@ -493,15 +489,15 @@ export function PlannerStudio({
             {/* 01 — The invitation */}
             <form
               onSubmit={handleSaveInvitation}
-              className="border-b border-[#FAF7F0]/15 pb-9"
+              className="border-b border-[#1A1714]/15 pb-9"
             >
               <div className="flex items-baseline gap-4">
-                <span className="font-editorial text-2xl italic leading-none text-[#B7A991]">
+                <span className="font-editorial text-2xl italic leading-none text-[#8A6D1F]">
                   01
                 </span>
                 <div>
-                  <h2 className="text-xl text-[#FAF7F0]">The invitation</h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#EEE7DA]/65">
+                  <h2 className="text-xl text-[#1A1714]">The invitation</h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                     The photographs, names and date your guests meet first.
                   </p>
                 </div>
@@ -511,11 +507,11 @@ export function PlannerStudio({
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
                     <span className={labelClass}>Photographs</span>
-                    <span className="text-[10px] tabular-nums text-[#EEE7DA]/45">
+                    <span className="text-xs tabular-nums text-[#5A5348]">
                       {photos.length}/{MAX_WEDDING_PHOTOS}
                     </span>
                   </div>
-                  <div className="relative overflow-hidden rounded-2xl border border-[#FAF7F0]/15 bg-[#1E1B18]">
+                  <div className="relative overflow-hidden rounded-2xl border border-[#1A1714]/15 bg-white">
                     {coverImage ? (
                       <img
                         src={coverImage}
@@ -523,14 +519,14 @@ export function PlannerStudio({
                         className="aspect-[16/9] w-full object-cover"
                       />
                     ) : (
-                      <div className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 text-[#EEE7DA]/45">
+                      <div className="flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 text-[#5A5348]">
                         <ImagePlus className="h-7 w-7" strokeWidth={1.4} />
                         <span className="text-xs">Add the photographs guests will see first</span>
                       </div>
                     )}
 
                     {coverImage && (
-                      <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#FAF7F0] backdrop-blur-md">
+                      <span className="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#1A1714] backdrop-blur-md">
                         Cover
                       </span>
                     )}
@@ -540,7 +536,7 @@ export function PlannerStudio({
                         type="button"
                         onClick={() => photosInputRef.current?.click()}
                         disabled={readingPhotos}
-                        className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#FAF7F0]/25 bg-black/45 px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FAF7F0] backdrop-blur-md transition hover:border-[#FAF7F0]/50 disabled:opacity-60"
+                        className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#1A1714]/25 bg-black/45 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#1A1714] backdrop-blur-md transition hover:border-[#1A1714]/50 disabled:opacity-60"
                       >
                         <Upload className="h-3.5 w-3.5" />
                         {readingPhotos
@@ -554,7 +550,7 @@ export function PlannerStudio({
                           type="button"
                           onClick={() => removePhoto(0)}
                           title="Remove cover photo"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#FAF7F0]/25 bg-black/45 text-[#FAF7F0] backdrop-blur-md transition hover:border-[#E3A08F]/70 hover:text-[#E3A08F]"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1714]/25 bg-black/45 text-[#1A1714] backdrop-blur-md transition hover:border-[#E3A08F]/70 hover:text-[#B3402A]"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -567,14 +563,14 @@ export function PlannerStudio({
                       {photos.slice(1).map((photo, index) => (
                         <div
                           key={`${index}-${photo.slice(0, 24)}`}
-                          className="relative overflow-hidden rounded-xl border border-[#FAF7F0]/12 bg-[#1E1B18]"
+                          className="relative overflow-hidden rounded-xl border border-[#1A1714]/12 bg-white"
                         >
                           <img src={photo} alt="" className="aspect-square w-full object-cover" />
                           <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-gradient-to-t from-black/75 to-transparent px-1.5 pb-1.5 pt-4">
                             <button
                               type="button"
                               onClick={() => makeCover(index + 1)}
-                              className="rounded-full bg-black/45 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.08em] text-[#FAF7F0] backdrop-blur-md transition hover:bg-black/65"
+                              className="rounded-full bg-black/45 px-2 py-0.5 text-[8px] font-semibold uppercase tracking-[0.08em] text-[#1A1714] backdrop-blur-md transition hover:bg-black/65"
                             >
                               Make cover
                             </button>
@@ -582,7 +578,7 @@ export function PlannerStudio({
                               type="button"
                               onClick={() => removePhoto(index + 1)}
                               aria-label="Remove photo"
-                              className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/45 text-[#FAF7F0] backdrop-blur-md transition hover:text-[#E3A08F]"
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-black/45 text-[#1A1714] backdrop-blur-md transition hover:text-[#B3402A]"
                             >
                               <X className="h-3 w-3" />
                             </button>
@@ -594,10 +590,10 @@ export function PlannerStudio({
                           type="button"
                           onClick={() => photosInputRef.current?.click()}
                           disabled={readingPhotos}
-                          className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#FAF7F0]/25 text-[#EEE7DA]/50 transition hover:border-[#B7A991]/60 hover:text-[#FAF7F0] disabled:opacity-50"
+                          className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#1A1714]/25 text-[#5A5348] transition hover:border-[#C9BBA3]/60 hover:text-[#1A1714] disabled:opacity-50"
                         >
                           <Plus className="h-4 w-4" />
-                          <span className="text-[9px] font-semibold uppercase tracking-[0.1em]">
+                          <span className="text-xs font-semibold uppercase tracking-[0.1em]">
                             Add
                           </span>
                         </button>
@@ -610,14 +606,14 @@ export function PlannerStudio({
                       type="button"
                       onClick={() => photosInputRef.current?.click()}
                       disabled={readingPhotos}
-                      className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#FAF7F0]/25 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#EEE7DA]/55 transition hover:border-[#B7A991]/60 hover:text-[#FAF7F0] disabled:opacity-50"
+                      className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#1A1714]/25 px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A5348] transition hover:border-[#C9BBA3]/60 hover:text-[#1A1714] disabled:opacity-50"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Add another photograph
                     </button>
                   )}
 
-                  <p className="mt-2 text-[11px] leading-relaxed text-[#EEE7DA]/45">
+                  <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
                     Up to {MAX_WEDDING_PHOTOS} photographs appear across your invitation. The
                     first one is the cover — choose “Make cover” on any photo to feature it.
                   </p>
@@ -680,7 +676,7 @@ export function PlannerStudio({
                   <button
                     type="submit"
                     disabled={invitationState === "saving" || readingPhotos}
-                    className="btn-olive inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-[10px] font-semibold uppercase tracking-[0.16em] disabled:opacity-60"
+                    className="btn-olive inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.16em] disabled:opacity-60"
                   >
                     <Check className="h-3.5 w-3.5" />
                     {invitationState === "saving" ? "Saving..." : "Save the invitation"}
@@ -696,15 +692,15 @@ export function PlannerStudio({
             </form>
 
             {/* 02 — Ceremonies & timeline */}
-            <section className="border-b border-[#FAF7F0]/15 py-9">
+            <section className="border-b border-[#1A1714]/15 py-9">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-baseline gap-4">
-                  <span className="font-editorial text-2xl italic leading-none text-[#B7A991]">
+                  <span className="font-editorial text-2xl italic leading-none text-[#8A6D1F]">
                     02
                   </span>
                   <div>
-                    <h2 className="text-xl text-[#FAF7F0]">Ceremonies & timeline</h2>
-                    <p className="mt-1 text-xs leading-relaxed text-[#EEE7DA]/65">
+                    <h2 className="text-xl text-[#1A1714]">Ceremonies & timeline</h2>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                       Every moment of the day, in the order guests will live it.
                     </p>
                   </div>
@@ -712,7 +708,7 @@ export function PlannerStudio({
                 <button
                   type="button"
                   onClick={() => setShowAddEvent((current) => !current)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#FAF7F0]/25 px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#EEE7DA] transition hover:border-[#B7A991]/70 hover:text-[#FAF7F0]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#1A1714]/25 px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A5348] transition hover:border-[#C9BBA3]/70 hover:text-[#1A1714]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add ceremony
@@ -722,7 +718,7 @@ export function PlannerStudio({
               {showAddEvent && (
                 <form
                   onSubmit={handleAddEvent}
-                  className="mt-5 rounded-2xl border border-[#B7A991]/35 bg-[#1E1B18]/55 p-4"
+                  className="mt-5 rounded-2xl border border-[#C9BBA3]/35 bg-white p-4"
                 >
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-[7rem_minmax(0,1fr)]">
                     <label className="block">
@@ -784,14 +780,14 @@ export function PlannerStudio({
                     <button
                       type="button"
                       onClick={() => setShowAddEvent(false)}
-                      className="min-h-[38px] rounded-full px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#EEE7DA]/70 transition hover:text-[#FAF7F0]"
+                      className="min-h-[38px] rounded-full px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A5348] transition hover:text-[#1A1714]"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={addingEvent}
-                      className="btn-olive inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-5 text-[10px] font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
+                      className="btn-olive inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-5 text-xs font-semibold uppercase tracking-[0.14em] disabled:opacity-60"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       {addingEvent ? "Adding..." : "Add to the day"}
@@ -802,7 +798,7 @@ export function PlannerStudio({
 
               <div className="mt-5 space-y-2.5">
                 {events.length === 0 && (
-                  <p className="rounded-2xl border border-dashed border-[#FAF7F0]/20 px-4 py-6 text-center text-xs text-[#EEE7DA]/55">
+                  <p className="rounded-2xl border border-dashed border-[#1A1714]/20 px-4 py-6 text-center text-xs text-[#5A5348]">
                     No ceremonies yet. Add the first moment of your day.
                   </p>
                 )}
@@ -810,7 +806,7 @@ export function PlannerStudio({
                 {events.map((event) => (
                   <div
                     key={event.id}
-                    className="rounded-2xl border border-[#FAF7F0]/12 bg-[#1E1B18]/40 p-3"
+                    className="rounded-2xl border border-[#1A1714]/12 bg-white p-3"
                   >
                     <div className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-2">
                       <input
@@ -832,7 +828,7 @@ export function PlannerStudio({
                         onClick={() => handleDeleteEvent(event.id)}
                         disabled={deletingEventId === event.id}
                         title="Remove ceremony"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#EEE7DA]/45 transition hover:text-[#E3A08F] disabled:opacity-40"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#5A5348] transition hover:text-[#B3402A] disabled:opacity-40"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -868,7 +864,7 @@ export function PlannerStudio({
                   type="button"
                   onClick={handleSaveTimeline}
                   disabled={timelineState === "saving" || dirtyEventIds.length === 0}
-                  className="btn-olive inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-[10px] font-semibold uppercase tracking-[0.16em] disabled:opacity-45"
+                  className="btn-olive inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.16em] disabled:opacity-45"
                 >
                   <Check className="h-3.5 w-3.5" />
                   {timelineState === "saving"
@@ -883,7 +879,7 @@ export function PlannerStudio({
                   </span>
                 )}
                 {timelineState !== "saved" && dirtyEventIds.length === 0 && (
-                  <span className="text-xs text-[#EEE7DA]/45">
+                  <span className="text-xs text-[#5A5348]">
                     Edits preview instantly — save to publish them.
                   </span>
                 )}
@@ -892,14 +888,14 @@ export function PlannerStudio({
             </section>
 
             {/* 03 — Share The Love / Drive */}
-            <form onSubmit={handleSaveDrive} className="border-b border-[#FAF7F0]/15 py-9">
+            <form onSubmit={handleSaveDrive} className="border-b border-[#1A1714]/15 py-9">
               <div className="flex items-baseline gap-4">
-                <span className="font-editorial text-2xl italic leading-none text-[#B7A991]">
+                <span className="font-editorial text-2xl italic leading-none text-[#8A6D1F]">
                   03
                 </span>
                 <div>
-                  <h2 className="text-xl text-[#FAF7F0]">Share The Love</h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#EEE7DA]/65">
+                  <h2 className="text-xl text-[#1A1714]">Share The Love</h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                     Connect a Google Drive folder and let guests drop their photographs and
                     videos straight into it.
                   </p>
@@ -910,7 +906,7 @@ export function PlannerStudio({
                 <label className="block">
                   <span className={labelClass}>Google Drive folder link</span>
                   <div className="relative">
-                    <Link2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B7A991]" />
+                    <Link2 className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A6D1F]" />
                     <input
                       type="url"
                       value={driveUrl}
@@ -921,7 +917,7 @@ export function PlannerStudio({
                   </div>
                 </label>
 
-                <p className="text-[11px] leading-relaxed text-[#EEE7DA]/55">
+                <p className="text-xs leading-relaxed text-[#5A5348]">
                   Set the folder to “Anyone with the link can edit” so uploads arrive without
                   a login. Guests will see an “Upload your photos” button inside Share The
                   Love.
@@ -931,7 +927,7 @@ export function PlannerStudio({
                   <button
                     type="submit"
                     disabled={driveState === "saving"}
-                    className="btn-olive inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-[10px] font-semibold uppercase tracking-[0.16em] disabled:opacity-60"
+                    className="btn-olive inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 text-xs font-semibold uppercase tracking-[0.16em] disabled:opacity-60"
                   >
                     <Check className="h-3.5 w-3.5" />
                     {driveState === "saving" ? "Saving..." : "Save Drive link"}
@@ -946,7 +942,7 @@ export function PlannerStudio({
                       href={driveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-[#EEE7DA]/60 underline decoration-[#B7A991]/50 underline-offset-4 transition hover:text-[#FAF7F0]"
+                      className="text-xs text-[#5A5348] underline decoration-[#C9BBA3]/50 underline-offset-4 transition hover:text-[#1A1714]"
                     >
                       Open folder
                     </a>
@@ -959,25 +955,25 @@ export function PlannerStudio({
             {/* 04 — Playlist */}
             <section className="py-9">
               <div className="flex items-baseline gap-4">
-                <span className="font-editorial text-2xl italic leading-none text-[#B7A991]">
+                <span className="font-editorial text-2xl italic leading-none text-[#8A6D1F]">
                   04
                 </span>
                 <div>
-                  <h2 className="text-xl text-[#FAF7F0]">Wedding playlist</h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#EEE7DA]/65">
+                  <h2 className="text-xl text-[#1A1714]">Wedding playlist</h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                     Guest song requests, gathered into one dance floor.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-start justify-between gap-5 rounded-2xl border border-[#FAF7F0]/12 bg-[#1E1B18]/40 p-4">
+              <div className="mt-5 flex items-start justify-between gap-5 rounded-2xl border border-[#1A1714]/12 bg-white p-4">
                 <div>
-                  <p className="text-sm text-[#FAF7F0]">Show the playlist on your page</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[#EEE7DA]/60">
+                  <p className="text-sm text-[#1A1714]">Show the playlist on your page</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                     Remove it entirely when you would rather keep the music a surprise.
                   </p>
                   {!showPlaylist && (
-                    <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#B7A991]">
+                    <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#8A6D1F]">
                       <X className="h-3 w-3" /> Hidden from your wedding page
                     </p>
                   )}
@@ -991,12 +987,12 @@ export function PlannerStudio({
                   onClick={() => handleTogglePlaylist(!showPlaylist)}
                   className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition ${
                     showPlaylist
-                      ? "border-[#85866B] bg-[#85866B]"
-                      : "border-[#FAF7F0]/25 bg-[#FAF7F0]/10"
+                      ? "border-[#1A1714] bg-[#1A1714]"
+                      : "border-[#1A1714]/25 bg-[#FAF7F2]/10"
                   } disabled:opacity-60`}
                 >
                   <span
-                    className={`inline-block h-5 w-5 rounded-full bg-[#FAF7F0] shadow transition ${
+                    className={`inline-block h-5 w-5 rounded-full bg-[#FAF7F2] shadow transition ${
                       showPlaylist ? "translate-x-6" : "translate-x-1"
                     }`}
                   />
@@ -1005,24 +1001,24 @@ export function PlannerStudio({
 
               {initialSongs.length > 0 ? (
                 <div className="mt-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#EEE7DA]/50">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5348]">
                     {initialSongs.length} guest request{initialSongs.length === 1 ? "" : "s"}
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {initialSongs.slice(0, 5).map((song) => (
                       <span
                         key={song.id}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.04] px-3 py-1 text-[11px] text-[#EEE7DA]/85"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#1A1714]/12 bg-white px-3 py-1 text-xs text-[#5A5348]"
                       >
-                        <Disc3 className="h-3 w-3 text-[#B7A991]" />
+                        <Disc3 className="h-3 w-3 text-[#8A6D1F]" />
                         {song.title}
-                        <span className="text-[#EEE7DA]/40">· {song.artist}</span>
+                        <span className="text-[#5A5348]">· {song.artist}</span>
                       </span>
                     ))}
                   </div>
                 </div>
               ) : (
-                <p className="mt-4 text-[11px] text-[#EEE7DA]/50">
+                <p className="mt-4 text-xs text-[#5A5348]">
                   No songs yet — guests can add requests from your page.
                 </p>
               )}
@@ -1033,22 +1029,22 @@ export function PlannerStudio({
 
           {/* ------------------------------ PREVIEW ------------------------------ */}
           <div className="lg:sticky lg:top-6">
-            <div className="overflow-hidden rounded-[2rem] border border-[#FAF7F0]/15 bg-[#151210]/75 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto [scrollbar-width:thin]">
-              <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#FAF7F0]/10 bg-[#141210]/85 px-4 py-2.5 backdrop-blur-md">
-                <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B7A991]">
+            <div className="overflow-hidden rounded-[2rem] border border-[#1A1714]/15 bg-[#151210]/75 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)] backdrop-blur-xl lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto [scrollbar-width:thin]">
+              <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-[#1A1714]/10 bg-[#141210]/85 px-4 py-2.5 backdrop-blur-md">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6D1F]">
                   <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B7A991] opacity-60 motion-reduce:animate-none" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#B7A991]" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#C9BBA3] opacity-60 motion-reduce:animate-none" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#C9BBA3]" />
                   </span>
                   Live preview
                 </span>
                 {hasUnsavedEdits ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9B98A]/40 bg-[#D9B98A]/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#E4C9A3]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9B98A]/40 bg-[#D9B98A]/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#E4C9A3]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#D9B98A]" />
                     Unsaved edits
                   </span>
                 ) : (
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#EEE7DA]/50">
+                  <span className="text-xs uppercase tracking-[0.14em] text-[#5A5348]">
                     Live to guests
                   </span>
                 )}
@@ -1063,18 +1059,18 @@ export function PlannerStudio({
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center">
-                    <ImagePlus className="h-8 w-8 text-[#EEE7DA]/25" strokeWidth={1.3} />
+                    <ImagePlus className="h-8 w-8 text-[#5A5348]" strokeWidth={1.3} />
                   </div>
                 )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0D0B] via-[#0F0D0B]/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 px-6 pb-6 text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#FAF7F0]/75">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#1A1714]/75">
                     We&apos;re getting married
                   </p>
-                  <p className="font-script mt-1 text-4xl leading-tight text-[#FAF7F0] sm:text-5xl">
+                  <p className="font-script mt-1 text-4xl leading-tight text-[#1A1714] sm:text-5xl">
                     {partner1Name || "Partner one"} &amp; {partner2Name || "Partner two"}
                   </p>
-                  <p className="font-editorial mt-1 text-sm tracking-[0.16em] text-[#EEE7DA]">
+                  <p className="font-editorial mt-1 text-sm tracking-[0.16em] text-[#5A5348]">
                     {formatWeddingDate(weddingDate, "en")}
                   </p>
                 </div>
@@ -1097,32 +1093,32 @@ export function PlannerStudio({
 
               <div className="px-5 py-6 sm:px-6">
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B7A991]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6D1F]">
                     The wedding day
                   </p>
-                  <div className="mx-auto mt-3 h-px w-12 bg-[#FAF7F0]/20" />
+                  <div className="mx-auto mt-3 h-px w-12 bg-[#E7DECF]" />
                 </div>
 
-                <div className="relative mx-auto mt-5 max-w-sm space-y-5 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-px before:bg-[#FAF7F0]/12">
+                <div className="relative mx-auto mt-5 max-w-sm space-y-5 before:absolute before:bottom-2 before:left-[15px] before:top-2 before:w-px before:bg-[#FAF7F2]/12">
                   {events.length === 0 && (
-                    <p className="text-center text-[11px] text-[#EEE7DA]/45">
+                    <p className="text-center text-xs text-[#5A5348]">
                       Your day-of timeline will appear here.
                     </p>
                   )}
                   {events.map((event) => (
                     <div key={event.id} className="relative flex items-start gap-4">
-                      <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#B7A991]/40 bg-[#1E1B18] text-[#B7A991]">
+                      <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#C9BBA3]/40 bg-white text-[#8A6D1F]">
                         <EventGlyph icon={event.icon} className="h-4 w-4" />
                       </span>
                       <div className="pt-0.5">
-                        <p className="font-editorial text-sm tabular-nums text-[#B7A991]">
+                        <p className="font-editorial text-sm tabular-nums text-[#8A6D1F]">
                           {event.time || "—"}
                         </p>
-                        <p className="text-sm text-[#FAF7F0]">
+                        <p className="text-sm text-[#1A1714]">
                           {event.title || "Untitled ceremony"}
                         </p>
                         {event.location && (
-                          <p className="mt-0.5 flex items-center gap-1 text-[11px] text-[#EEE7DA]/60">
+                          <p className="mt-0.5 flex items-center gap-1 text-xs text-[#5A5348]">
                             <MapPin className="h-3 w-3" />
                             {event.location}
                           </p>
@@ -1132,20 +1128,20 @@ export function PlannerStudio({
                   ))}
                 </div>
 
-                <div className="my-7 flex items-center justify-center gap-3 text-[#B7A991]/60">
+                <div className="my-7 flex items-center justify-center gap-3 text-[#8A6D1F]/60">
                   <span className="h-px w-10 bg-current" />
                   <Sparkles className="h-4 w-4" strokeWidth={1.5} />
                   <span className="h-px w-10 bg-current" />
                 </div>
 
                 <div className="rounded-[26px] border border-[#DDE5EB]/20 bg-[#DDE5EB]/10 px-5 py-6 text-center">
-                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#DDE5EB]/25 bg-white/5 text-[#DDE5EB]">
+                  <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#DDE5EB]/25 bg-white/5 text-[#3E5A70]">
                     <Camera className="h-5 w-5" strokeWidth={1.6} />
                   </span>
-                  <p className="font-editorial mt-2 text-lg uppercase tracking-[0.18em] text-[#DDE5EB]">
+                  <p className="font-editorial mt-2 text-lg uppercase tracking-[0.18em] text-[#3E5A70]">
                     Share The Love
                   </p>
-                  <p className="mx-auto mt-1 max-w-xs text-[11px] leading-relaxed text-[#DDE5EB]/70">
+                  <p className="mx-auto mt-1 max-w-xs text-xs leading-relaxed text-[#3E5A70]/70">
                     Help us capture our special day by sharing your photos and stories.
                   </p>
                   {driveUrl && /^https?:\/\//i.test(driveUrl) ? (
@@ -1153,18 +1149,18 @@ export function PlannerStudio({
                       href={driveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-olive mt-4 inline-flex min-h-[38px] items-center gap-2 rounded-full px-5 text-[10px] font-semibold uppercase tracking-[0.14em]"
+                      className="btn-olive mt-4 inline-flex min-h-[38px] items-center gap-2 rounded-full px-5 text-xs font-semibold uppercase tracking-[0.14em]"
                     >
                       <Upload className="h-3.5 w-3.5" />
                       Upload your photos
                     </a>
                   ) : (
-                    <p className="mt-4 text-[10px] italic text-[#DDE5EB]/50">
+                    <p className="mt-4 text-xs italic text-[#3E5A70]/50">
                       Add a Drive folder above to let guests upload photographs.
                     </p>
                   )}
                   <div className="mt-3 flex justify-center">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE5EB]/25 bg-white/5 px-4 py-1.5 text-[11px] font-semibold text-[#DDE5EB]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDE5EB]/25 bg-white/5 px-4 py-1.5 text-xs font-semibold text-[#3E5A70]">
                       <Hash className="h-3 w-3" />
                       {hashtag}
                     </span>
@@ -1173,9 +1169,9 @@ export function PlannerStudio({
 
                 {showPlaylist && (
                   <div className="mt-6 text-center">
-                    <div className="flex items-center justify-center gap-2 text-[#B7A991]">
+                    <div className="flex items-center justify-center gap-2 text-[#8A6D1F]">
                       <Music className="h-4 w-4" strokeWidth={1.6} />
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em]">
                         Our wedding playlist
                       </p>
                     </div>
@@ -1184,33 +1180,33 @@ export function PlannerStudio({
                         {initialSongs.slice(0, 4).map((song) => (
                           <span
                             key={song.id}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.04] px-3 py-1 text-[11px] text-[#EEE7DA]/85"
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#1A1714]/12 bg-white px-3 py-1 text-xs text-[#5A5348]"
                           >
-                            <Disc3 className="h-3 w-3 text-[#B7A991]" />
+                            <Disc3 className="h-3 w-3 text-[#8A6D1F]" />
                             {song.title}
                           </span>
                         ))}
                       </div>
                     ) : (
-                      <p className="mt-2 text-[11px] text-[#EEE7DA]/45">
+                      <p className="mt-2 text-xs text-[#5A5348]">
                         Guests can add their favourite songs here.
                       </p>
                     )}
-                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#FAF7F0]/25 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#EEE7DA]/80">
+                    <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#1A1714]/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A5348]">
                       <Plus className="h-3 w-3" />
                       Add a song
                     </span>
                   </div>
                 )}
 
-                <div className="mt-8 border-t border-[#FAF7F0]/12 pt-6 text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B7A991]">
+                <div className="mt-8 border-t border-[#1A1714]/12 pt-6 text-center">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8A6D1F]">
                     Wedding registry
                   </p>
-                  <h3 className="mt-2 text-2xl text-[#FAF7F0]">
+                  <h3 className="mt-2 text-2xl text-[#1A1714]">
                     Here&apos;s what we&apos;re dreaming of
                   </h3>
-                  <p className="mx-auto mt-2 max-w-sm text-[11px] leading-relaxed text-[#EEE7DA]/65">
+                  <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-[#5A5348]">
                     {wedding.story ||
                       "Your blessings and presence are the greatest gift. Here is what will truly help us build our life together."}
                   </p>
@@ -1220,7 +1216,7 @@ export function PlannerStudio({
                       {goals.slice(0, 4).map((goal) => (
                         <div
                           key={goal.id}
-                          className="overflow-hidden rounded-2xl border border-[#FAF7F0]/12 bg-[#1E1B18]/50"
+                          className="overflow-hidden rounded-2xl border border-[#1A1714]/12 bg-white"
                         >
                           {goal.image && (
                             <img
@@ -1230,14 +1226,14 @@ export function PlannerStudio({
                             />
                           )}
                           <div className="p-3">
-                            <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#B7A991]/80">
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8A6D1F]/80">
                               {goalTypeLabel(goal.type)}
                             </p>
-                            <p className="mt-1 text-xs leading-snug text-[#FAF7F0]">
+                            <p className="mt-1 text-xs leading-snug text-[#1A1714]">
                               {goal.title}
                             </p>
                             {goal.type === "contribution" && goal.targetAmount ? (
-                              <p className="mt-1 text-[10px] tabular-nums text-[#EEE7DA]/50">
+                              <p className="mt-1 text-xs tabular-nums text-[#5A5348]">
                                 {formatINR(goal.targetAmount)} goal
                               </p>
                             ) : null}
@@ -1246,25 +1242,25 @@ export function PlannerStudio({
                       ))}
                     </div>
                   ) : (
-                    <p className="mt-4 text-[11px] text-[#EEE7DA]/45">
+                    <p className="mt-4 text-xs text-[#5A5348]">
                       Add goals from your dashboard to see them in this preview.
                     </p>
                   )}
 
                   {goals.length > 4 && (
-                    <p className="mt-2 text-[10px] text-[#EEE7DA]/45">
+                    <p className="mt-2 text-xs text-[#5A5348]">
                       + {goals.length - 4} more dream{goals.length - 4 === 1 ? "" : "s"}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-7 border-t border-[#FAF7F0]/10 pt-5 text-center">
-                  <p className="font-script text-2xl text-[#FAF7F0]">AreOne</p>
+                <div className="mt-7 border-t border-[#1A1714]/10 pt-5 text-center">
+                  <p className="font-script text-2xl text-[#1A1714]">AreOne</p>
                 </div>
               </div>
             </div>
 
-            <p className="mt-3 text-center text-[10px] tracking-[0.08em] text-[#EEE7DA]/40">
+            <p className="mt-3 text-center text-xs tracking-[0.08em] text-[#5A5348]">
               Preview reflects unsaved edits. Save each section to publish it.
             </p>
           </div>

@@ -2,77 +2,77 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms — AreOne | Shagun with meaning",
-  description: "AreOne istemal karne ki shartein — saaf aur seedhi bhasha me.",
+  title: "Terms — AreOne | Gifts with meaning",
+  description: "The terms for using AreOne — in clear, plain language.",
 };
 
 const SECTIONS = [
   {
-    title: "AreOne kya hai",
-    body: "AreOne couples aur wedding planners ko guest list, per-function RSVP, invitation cards aur shagun goals sambhalne ka tool deta hai. Abhi hum pilot phase me hain — features badal sakte hain aur kabhi-kabhi rukawat aa sakti hai. Hum har pilot wedding ko dhyaan se sambhalte hain, lekin service 'jaisi hai' waisi hi di jaati hai.",
+    title: "What AreOne is",
+    body: "AreOne gives couples and wedding planners a tool for guest lists, per-celebration RSVP, invitation cards and gift goals. We are in a pilot phase — features may change and occasional interruptions are possible. We look after every pilot wedding carefully, but the service is provided as-is.",
   },
   {
-    title: "Shagun aur paisa",
-    body: "Shagun guest se seedha couple ke UPI ID par jaata hai. AreOne paisa nahi rakhta, 0% cut leta hai, aur kisi payment ka party nahi hai. Galat UPI ID daalne par gaya paisa hum wapas nahi la sakte — isliye UPI ID dhyaan se check karein (setup me ₹1 test ka option isiliye hai).",
+    title: "Gifts and money",
+    body: "Gifts go from the guest directly to the couple's UPI ID. AreOne holds no money, takes a 0% cut, and is not a party to any payment. Money sent to a wrongly entered UPI ID cannot be recovered by us — please check the ID carefully (that is why setup offers a ₹1 test).",
   },
   {
-    title: "Aapki zimmedari",
-    body: "Guest list me wahi log daalein jinhe aap sach me bulana chahte hain, aur unki jaankari unki marzi se istemal karein. Kisi ko bina marzi baar-baar message bhejna (spam) mana hai. Apna login aur guest links surakshit rakhein — jiske paas link hai, woh RSVP badal sakta hai.",
+    title: "Your responsibilities",
+    body: "Add only people you genuinely wish to invite, and use their details with their consent. Messaging anyone repeatedly without consent (spam) is not allowed. Keep your login and guest links safe — whoever holds a link can change that RSVP.",
   },
   {
     title: "Pricing",
-    body: "Pilot phase me final pricing ghoshit nahi hui hai. Jab pricing aayegi, woh per-wedding hogi aur pehle se saaf batayi jayegi — bina bataye koi charge nahi lagega. Shagun par 0% cut ka vaada pricing se alag, hamesha ke liye hai.",
+    body: "Final pricing is not announced during the pilot. When pricing arrives it will be per-wedding and stated clearly in advance — no charge without notice. The 0% cut on gifts is separate from pricing, and permanent.",
   },
   {
     title: "Content",
-    body: "Aapki photos, naam aur shaadi ki details aapki hain. AreOne ke card designs aur brand humare hain — unhe apni shaadi ke liye istemal karein, bechne ya dobara baantne ke liye nahi.",
+    body: "Your photos, names and wedding details are yours. AreOne's card designs and brand are ours — use them for your wedding, not for resale or redistribution.",
   },
   {
-    title: "Service band ya badlaav",
-    body: "Agar kabhi service band karni pade ya bada badlaav aaye, hum couples ko pehle se batayenge taaki woh apni jaankari nikaal sakein. Galat istemal par hum kisi wedding page ko hata sakte hain.",
+    title: "Service changes",
+    body: "If the service ever has to close or change substantially, we will tell couples in advance so they can export their information. We may remove a wedding page for misuse.",
   },
   {
-    title: "Sampark",
-    body: "Koi sawaal ya shikayat ho to Instagram par sampark karein — @__are__one__. Hum Bharat se chalne wala chhota pilot product hain; jawab me thoda samay lag sakta hai, lekin jawab milega.",
+    title: "Contact",
+    body: "Questions or complaints: reach us on Instagram — @__are__one__. We are a small pilot product built from India; replies may take a little time, but you will get one. Hindi summary: shagun seedha couple ko jaata hai, 0% cut pakka hai, aur pricing pehle batakar hi aayegi.",
   },
 ];
 
 export default function TermsPage() {
   return (
-    <div className="invite-scope min-h-screen bg-[#FFF9EE] text-[#3A2A22]">
-      <header className="border-b border-[#C9A227]/30 bg-[#420615]">
+    <div className="invite-scope min-h-screen bg-[#FAF7F2] text-[#1A1714]">
+      <header className="border-b border-[#E3D9C8] bg-[#FAF7F2]">
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between px-5 py-4 sm:px-8">
           <Link href="/" className="inline-flex items-center gap-3">
-            <span className="font-script text-3xl leading-none text-[#F6E7C1]">AreOne</span>
-            <span className="hidden border-l border-[#F6E7C1]/30 pl-3 text-[11px] font-semibold tracking-[0.14em] text-[#EEE7DA] sm:inline">
-              Shagun with meaning
+            <span className="font-script text-3xl leading-none text-[#1A1714]">AreOne</span>
+            <span className="hidden border-l border-[#E3D9C8] pl-3 text-xs font-semibold tracking-[0.14em] text-[#5A5348] sm:inline">
+              Gifts with meaning
             </span>
           </Link>
           <Link
             href="/"
-            className="text-xs font-semibold tracking-[0.1em] text-[#EEE7DA] hover:text-[#F6E7C1]"
+            className="text-xs font-semibold tracking-[0.1em] text-[#5A5348] hover:text-[#5C0A1E]"
           >
             ← Home
           </Link>
         </div>
       </header>
       <main className="mx-auto w-full max-w-4xl px-5 py-14 sm:px-8">
-        <h1 className="text-4xl leading-tight text-[#5C0A1E] sm:text-5xl">Terms, seedhi bhasha me</h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#6B5A4E]">
-          AreOne istemal karne ki shartein — bina vakil wali bhasha ke.
+        <h1 className="text-4xl leading-tight text-[#1A1714] sm:text-5xl">Terms, in plain language</h1>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5A5348]">
+          The terms for using AreOne — without lawyer language.
         </p>
         <div className="mt-12 space-y-10">
           {SECTIONS.map((section) => (
             <section key={section.title}>
-              <h2 className="text-2xl text-[#5C0A1E]">{section.title}</h2>
-              <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-[#6B5A4E]">
+              <h2 className="text-2xl text-[#1A1714]">{section.title}</h2>
+              <p className="mt-2.5 max-w-2xl text-[15px] leading-relaxed text-[#5A5348]">
                 {section.body}
               </p>
             </section>
           ))}
         </div>
-        <p className="mt-14 border-t border-[#C9A227]/40 pt-6 text-sm text-[#6B5A4E]">
-          <Link href="/privacy" className="font-semibold text-[#5C0A1E] underline decoration-[#C9A227] underline-offset-4">Privacy page bhi dekhein</Link>.
+        <p className="mt-14 border-t border-[#C9A227]/40 pt-6 text-sm text-[#5A5348]">
+          <Link href="/privacy" className="font-semibold text-[#5C0A1E] underline decoration-[#C9A227] underline-offset-4">See also the Privacy page</Link>.
         </p>
       </main>
     </div>

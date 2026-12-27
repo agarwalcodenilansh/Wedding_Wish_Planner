@@ -151,21 +151,21 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
   return (
     <div className="space-y-6">
       {savedBanner && (
-        <div className="flex items-center gap-2 rounded-2xl border border-[#A9BC96]/30 bg-[#A9BC96]/12 px-4 py-3 text-sm font-medium text-[#A9BC96]">
-          <Check className="h-4 w-4 text-[#A9BC96]" />
+        <div className="flex items-center gap-2 rounded-2xl border border-[#2F6B3A]/30 bg-[#2F6B3A]/12 px-4 py-3 text-sm font-medium text-[#2F6B3A]">
+          <Check className="h-4 w-4 text-[#2F6B3A]" />
           <span>{savedBanner}</span>
         </div>
       )}
 
       {error && (
-        <div className="rounded-2xl border border-[#85866B]/30 bg-[#85866B]/15 px-4 py-3 text-sm font-medium text-[#CFD0B8]">
+        <div className="rounded-2xl border border-[#1A1714]/30 bg-[#1A1714]/15 px-4 py-3 text-sm font-medium text-[#5A5348]">
           {error}
         </div>
       )}
 
       {/* Share Toolkit */}
-      <section className="rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 sm:p-7">
-        <h2 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+      <section className="rounded-3xl border border-[#1A1714]/12 bg-white p-5 sm:p-7">
+        <h2 className="font-editorial text-2xl font-semibold text-[#1A1714]">
           Share your wedding page
         </h2>
         <div className="mt-4">
@@ -174,24 +174,24 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
       </section>
 
       {/* Privacy & Page Controls */}
-      <section className="space-y-4 rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 sm:p-7">
+      <section className="space-y-4 rounded-3xl border border-[#1A1714]/12 bg-white p-5 sm:p-7">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-[#A9BC96]" />
-          <h2 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+          <ShieldCheck className="h-5 w-5 text-[#2F6B3A]" />
+          <h2 className="font-editorial text-2xl font-semibold text-[#1A1714]">
             Guest privacy & page status
           </h2>
         </div>
-        <p className="text-sm text-[#EEE7DA]/70">
+        <p className="text-sm text-[#5A5348]">
           Changes apply instantly to your live guest page. Personal messages from guests are always kept private.
         </p>
 
         <div className="space-y-3 pt-1">
-          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-4">
+          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#1A1714]/12 bg-white p-4">
             <div>
-              <p className="text-sm font-semibold text-[#FAF7F0]">
+              <p className="text-sm font-semibold text-[#1A1714]">
                 Let guests see who else has gifted
               </p>
-              <p className="mt-0.5 text-xs text-[#EEE7DA]/70">
+              <p className="mt-0.5 text-xs text-[#5A5348]">
                 Shows contributor names on goals and giver names on the “Already with us” list. Default: OFF.
               </p>
             </div>
@@ -200,16 +200,16 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
               disabled={savingPrivacy}
               checked={showNames}
               onChange={(e) => toggleSetting("showNames", e.target.checked)}
-              className="mt-1 h-5 w-5 accent-[#85866B]"
+              className="mt-1 h-5 w-5 accent-[#1A1714]"
             />
           </label>
 
-          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-4">
+          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#1A1714]/12 bg-white p-4">
             <div>
-              <p className="text-sm font-semibold text-[#FAF7F0]">
+              <p className="text-sm font-semibold text-[#1A1714]">
                 Show amounts to other guests
               </p>
-              <p className="mt-0.5 text-xs text-[#EEE7DA]/70">
+              <p className="mt-0.5 text-xs text-[#5A5348]">
                 Shows individual gift amounts next to contributions. Progress bars always show total progress. Default: OFF.
               </p>
             </div>
@@ -218,16 +218,16 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
               disabled={savingPrivacy}
               checked={showAmounts}
               onChange={(e) => toggleSetting("showAmounts", e.target.checked)}
-              className="mt-1 h-5 w-5 accent-[#85866B]"
+              className="mt-1 h-5 w-5 accent-[#1A1714]"
             />
           </label>
 
-          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-4">
+          <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#1A1714]/12 bg-white p-4">
             <div>
-              <p className="text-sm font-semibold text-[#FAF7F0]">
+              <p className="text-sm font-semibold text-[#1A1714]">
                 Allow guests to gift without entering a name
               </p>
-              <p className="mt-0.5 text-xs text-[#EEE7DA]/70">
+              <p className="mt-0.5 text-xs text-[#5A5348]">
                 Makes the name field optional on the guest claim form.
               </p>
             </div>
@@ -236,17 +236,17 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
               disabled={savingPrivacy}
               checked={allowAnonymous}
               onChange={(e) => toggleSetting("allowAnonymous", e.target.checked)}
-              className="mt-1 h-5 w-5 accent-[#85866B]"
+              className="mt-1 h-5 w-5 accent-[#1A1714]"
             />
           </label>
 
           <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#D9B98A]/35 bg-[#D9B98A]/10 p-4">
             <div>
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-[#D9B98A]">
-                <PauseCircle className="h-4 w-4 text-[#D9B98A]" />
+              <p className="flex items-center gap-1.5 text-sm font-semibold text-[#8A6D1F]">
+                <PauseCircle className="h-4 w-4 text-[#8A6D1F]" />
                 Pause gifting on your page
               </p>
-              <p className="mt-0.5 text-xs text-[#D9B98A]">
+              <p className="mt-0.5 text-xs text-[#8A6D1F]">
                 Shows guests a friendly “The couple has paused gifting” banner and disables new claims (great after the wedding!).
               </p>
             </div>
@@ -259,16 +259,16 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
             />
           </label>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#1A1714]/12 bg-white p-4">
             <div>
-              <p className="text-sm font-semibold text-[#FAF7F0]">
+              <p className="text-sm font-semibold text-[#1A1714]">
                 Default guest page language
               </p>
-              <p className="text-xs text-[#EEE7DA]/70">
+              <p className="text-xs text-[#5A5348]">
                 Guests can always switch between English and Hindi themselves.
               </p>
             </div>
-            <div className="inline-flex rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] p-1">
+            <div className="inline-flex rounded-xl border border-[#1A1714]/15 bg-white p-1">
               {(["en", "hi"] as const).map((code) => (
                 <button
                   key={code}
@@ -283,8 +283,8 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
                   }}
                   className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                     language === code
-                      ? "bg-[#85866B] text-white"
-                      : "text-[#EEE7DA]/70"
+                      ? "bg-[#1A1714] text-white"
+                      : "text-[#5A5348]"
                   }`}
                 >
                   {code === "en" ? "English" : "हिंदी"}
@@ -298,60 +298,60 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
       {/* Edit Story, Cover & UPI Details */}
       <form
         onSubmit={handleSaveDetails}
-        className="space-y-5 rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 sm:p-7"
+        className="space-y-5 rounded-3xl border border-[#1A1714]/12 bg-white p-5 sm:p-7"
       >
-        <h2 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+        <h2 className="font-editorial text-2xl font-semibold text-[#1A1714]">
           Page details & UPI account
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#FAF7F0]">
+            <label className="block text-xs font-semibold text-[#1A1714]">
               Partner 1 name
             </label>
             <input
               type="text"
               value={partner1Name}
               onChange={(e) => setPartner1Name(e.target.value)}
-              className="min-h-[46px] w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 text-sm"
+              className="min-h-[46px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 text-sm"
             />
           </div>
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-[#FAF7F0]">
+            <label className="block text-xs font-semibold text-[#1A1714]">
               Partner 2 name
             </label>
             <input
               type="text"
               value={partner2Name}
               onChange={(e) => setPartner2Name(e.target.value)}
-              className="min-h-[46px] w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 text-sm"
+              className="min-h-[46px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 text-sm"
             />
           </div>
         </div>
 
         <div className="space-y-1">
-          <label className="block text-xs font-semibold text-[#FAF7F0]">
+          <label className="block text-xs font-semibold text-[#1A1714]">
             Wedding date
           </label>
           <input
             type="date"
             value={weddingDate}
             onChange={(e) => setWeddingDate(e.target.value)}
-            className="min-h-[46px] w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 text-sm sm:w-64"
+            className="min-h-[46px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 text-sm sm:w-64"
           />
         </div>
 
         <div className="space-y-1">
           <div className="flex justify-between text-xs">
-            <label className="font-semibold text-[#FAF7F0]">Short story</label>
-            <span className="text-[#EEE7DA]/55">{story.length}/300</span>
+            <label className="font-semibold text-[#1A1714]">Short story</label>
+            <span className="text-[#5A5348]">{story.length}/300</span>
           </div>
           <textarea
             rows={3}
             maxLength={300}
             value={story}
             onChange={(e) => setStory(e.target.value)}
-            className="w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 py-2.5 text-sm"
+            className="w-full rounded-xl border border-[#1A1714]/15 px-3.5 py-2.5 text-sm"
           />
         </div>
 
@@ -363,9 +363,9 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
           presets={IMAGE_PRESETS}
         />
 
-        <div className="border-t border-[#FAF7F0]/10 pt-5">
+        <div className="border-t border-[#1A1714]/10 pt-5">
           <div className="space-y-2">
-            <label className="block text-xs font-semibold text-[#FAF7F0]">
+            <label className="block text-xs font-semibold text-[#1A1714]">
               Your UPI ID (shown to guests only after claiming a goal)
             </label>
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -374,13 +374,13 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
                 placeholder="name@okhdfcbank"
-                className="min-h-[46px] flex-1 rounded-xl border border-[#FAF7F0]/15 px-3.5 font-mono text-sm"
+                className="min-h-[46px] flex-1 rounded-xl border border-[#1A1714]/15 px-3.5 font-mono text-sm"
               />
               {isValidUpiId(upiId) && (
                 <button
                   type="button"
                   onClick={() => setShowTestUpi(true)}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#85866B] px-4 text-xs font-semibold text-[#B7A991] hover:bg-[#85866B]/5"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-[#1A1714] px-4 text-xs font-semibold text-[#8A6D1F] hover:bg-[#1A1714]/5"
                 >
                   <QrCode className="h-4 w-4" />
                   Test Pay ₹1
@@ -405,20 +405,20 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
         <button
           type="submit"
           disabled={savingDetails}
-          className="min-h-[48px] rounded-2xl bg-[#85866B] px-6 text-sm font-semibold text-white hover:bg-[#696B55] disabled:opacity-50"
+          className="min-h-[48px] rounded-2xl bg-[#1A1714] px-6 text-sm font-semibold text-white hover:bg-[#1A1714] disabled:opacity-50"
         >
           {savingDetails ? "Saving changes..." : "Save page & UPI details"}
         </button>
       </form>
 
       {/* Danger Zone: Permanently Delete Page */}
-      <section className="rounded-3xl border border-[#85866B]/25 bg-[#E3A08F]/10 p-5 sm:p-7">
+      <section className="rounded-3xl border border-[#1A1714]/25 bg-[#E3A08F]/10 p-5 sm:p-7">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-bold text-[#CFD0B8]">
+            <h2 className="text-base font-bold text-[#5A5348]">
               Delete wedding page & all data
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#E3A08F]">
+            <p className="mt-1 text-xs leading-relaxed text-[#B3402A]">
               Permanently deletes your wedding page, goals, guest claims, and received gifts list. This cannot be undone.
             </p>
           </div>
@@ -428,7 +428,7 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
               setDeleteConfirmText("");
               setShowDeleteModal(true);
             }}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-[#85866B] bg-[#FAF7F0]/[0.05] px-4 text-xs font-semibold text-[#B7A991] hover:bg-[#85866B] hover:text-white"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl border border-[#1A1714] bg-white px-4 text-xs font-semibold text-[#8A6D1F] hover:bg-[#1A1714] hover:text-white"
           >
             <Trash2 className="h-4 w-4" />
             Delete page
@@ -439,21 +439,21 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
       {/* Test Pay ₹1 Modal */}
       {showTestUpi && testPayLink && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-3xl bg-[#FAF7F0]/[0.05] p-6 text-center shadow-2xl">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+              <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
                 Pay ₹1 to yourself
               </h3>
               <button
                 type="button"
                 onClick={() => setShowTestUpi(false)}
-                className="rounded-full p-1.5 text-[#EEE7DA]/55 hover:bg-[#FAF7F0]/[0.1]"
+                className="rounded-full p-1.5 text-[#5A5348] hover:bg-white"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mt-1.5 text-xs text-[#EEE7DA]/70">
-              Verify that <strong className="font-mono text-[#FAF7F0]">{upiId}</strong>{" "}
+            <p className="mt-1.5 text-xs text-[#5A5348]">
+              Verify that <strong className="font-mono text-[#1A1714]">{upiId}</strong>{" "}
               reaches your bank account cleanly.
             </p>
             <div className="mt-4 flex justify-center">
@@ -462,7 +462,7 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
             <div className="mt-5 flex flex-col gap-2">
               <a
                 href={testPayLink}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#85866B] text-sm font-semibold text-white"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1A1714] text-sm font-semibold text-white"
               >
                 Open UPI app (₹1)
                 <ExternalLink className="h-4 w-4" />
@@ -470,7 +470,7 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
               <button
                 type="button"
                 onClick={() => setShowTestUpi(false)}
-                className="min-h-[42px] rounded-xl border border-[#FAF7F0]/12 text-xs font-semibold text-[#EEE7DA]/70"
+                className="min-h-[42px] rounded-xl border border-[#1A1714]/12 text-xs font-semibold text-[#5A5348]"
               >
                 Done
               </button>
@@ -482,26 +482,26 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
       {/* Confirm Permanent Delete Modal */}
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl border border-[#FAF7F0]/12 bg-[#1B1815] p-6 shadow-2xl">
-            <h3 className="font-editorial text-2xl font-semibold text-[#E3A08F]">
+          <div className="w-full max-w-md rounded-3xl border border-[#1A1714]/12 bg-white p-6 shadow-2xl">
+            <h3 className="font-editorial text-2xl font-semibold text-[#B3402A]">
               Permanently delete your wedding page?
             </h3>
-            <p className="mt-2 text-sm text-[#EEE7DA]/70">
+            <p className="mt-2 text-sm text-[#5A5348]">
               All goals, guest claims, personal notes, and received gifts will be permanently removed. Type{" "}
-              <strong className="font-mono text-[#FAF7F0]">DELETE</strong> below to confirm.
+              <strong className="font-mono text-[#1A1714]">DELETE</strong> below to confirm.
             </p>
             <input
               type="text"
               value={deleteConfirmText}
               onChange={(e) => setDeleteConfirmText(e.target.value)}
               placeholder="Type DELETE"
-              className="mt-4 min-h-[46px] w-full rounded-xl border border-[#FAF7F0]/15 px-3.5 font-mono text-sm uppercase"
+              className="mt-4 min-h-[46px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 font-mono text-sm uppercase"
             />
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(false)}
-                className="min-h-[44px] rounded-xl border border-[#FAF7F0]/15 px-4 text-sm font-medium text-[#EEE7DA]/70"
+                className="min-h-[44px] rounded-xl border border-[#1A1714]/15 px-4 text-sm font-medium text-[#5A5348]"
               >
                 Cancel
               </button>
@@ -509,7 +509,7 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
                 type="button"
                 disabled={deleteConfirmText.trim().toUpperCase() !== "DELETE" || deleting}
                 onClick={handleDeletePage}
-                className="min-h-[44px] rounded-xl bg-[#A45A48] px-5 text-sm font-semibold text-[#FAF7F0] hover:bg-[#8F4A3B] disabled:opacity-40"
+                className="min-h-[44px] rounded-xl bg-[#A45A48] px-5 text-sm font-semibold text-[#1A1714] hover:bg-[#8F4A3B] disabled:opacity-40"
               >
                 {deleting ? "Deleting..." : "Delete everything"}
               </button>

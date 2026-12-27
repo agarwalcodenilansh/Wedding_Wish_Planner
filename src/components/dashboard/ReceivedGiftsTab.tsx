@@ -91,22 +91,22 @@ export function ReceivedGiftsTab({
       {/* Add Form */}
       <form
         onSubmit={handleAdd}
-        className="space-y-4 rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 sm:p-6"
+        className="space-y-4 rounded-3xl border border-[#1A1714]/12 bg-white p-5 sm:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-editorial text-2xl font-semibold text-[#FAF7F0]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#1A1714]">
               Gifts already received
             </h2>
-            <p className="mt-0.5 text-sm text-[#EEE7DA]/70">
+            <p className="mt-0.5 text-sm text-[#5A5348]">
               Add items you’ve already received (at roka, sagai, or early visits) so guests avoid buying the fifth mixer!
             </p>
           </div>
-          <Gift className="hidden h-6 w-6 shrink-0 text-[#B7A991] sm:block" />
+          <Gift className="hidden h-6 w-6 shrink-0 text-[#8A6D1F] sm:block" />
         </div>
 
-        <div className="flex items-center gap-2 rounded-2xl bg-[#FAF7F0]/[0.06] px-3.5 py-2.5 text-xs text-[#EEE7DA]/70">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#A9BC96]" />
+        <div className="flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-xs text-[#5A5348]">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[#2F6B3A]" />
           <span>
             {showNames
               ? "Guest names are ON: guests see both item names and who gave them (notes stay private)."
@@ -115,7 +115,7 @@ export function ReceivedGiftsTab({
         </div>
 
         {error && (
-          <p className="rounded-xl bg-[#85866B]/10 px-3 py-2 text-xs font-medium text-[#CFD0B8]">
+          <p className="rounded-xl bg-[#1A1714]/10 px-3 py-2 text-xs font-medium text-[#5A5348]">
             {error}
           </p>
         )}
@@ -127,7 +127,7 @@ export function ReceivedGiftsTab({
             onChange={(e) => setItemName(e.target.value)}
             placeholder="Item (e.g., Silver Dinner Set)"
             maxLength={100}
-            className="min-h-[46px] rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3.5 text-sm text-[#FAF7F0]"
+            className="min-h-[46px] rounded-xl border border-[#1A1714]/15 bg-white px-3.5 text-sm text-[#1A1714]"
           />
           <input
             type="text"
@@ -135,7 +135,7 @@ export function ReceivedGiftsTab({
             onChange={(e) => setGivenBy(e.target.value)}
             placeholder="Given by (e.g., Bua & Fufaji)"
             maxLength={80}
-            className="min-h-[46px] rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3.5 text-sm text-[#FAF7F0]"
+            className="min-h-[46px] rounded-xl border border-[#1A1714]/15 bg-white px-3.5 text-sm text-[#1A1714]"
           />
           <input
             type="text"
@@ -143,14 +143,14 @@ export function ReceivedGiftsTab({
             onChange={(e) => setNote(e.target.value)}
             placeholder="Optional private note"
             maxLength={200}
-            className="min-h-[46px] rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-3.5 text-sm text-[#FAF7F0]"
+            className="min-h-[46px] rounded-xl border border-[#1A1714]/15 bg-white px-3.5 text-sm text-[#1A1714]"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#85866B] px-5 text-sm font-semibold text-white hover:bg-[#696B55] disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#1A1714] px-5 text-sm font-semibold text-white hover:bg-[#1A1714] disabled:opacity-50"
         >
           <Plus className="h-4 w-4" />
           {saving ? "Adding..." : "Add to received list"}
@@ -158,13 +158,13 @@ export function ReceivedGiftsTab({
       </form>
 
       {/* Existing List */}
-      <div className="rounded-3xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05]">
+      <div className="rounded-3xl border border-[#1A1714]/12 bg-white">
         {gifts.length === 0 ? (
-          <div className="px-6 py-10 text-center text-sm text-[#EEE7DA]/70">
+          <div className="px-6 py-10 text-center text-sm text-[#5A5348]">
             No items added yet. Guests currently see “Nothing yet, so anything you choose will be wonderful.”
           </div>
         ) : (
-          <ul className="divide-y divide-[#FAF7F0]/10">
+          <ul className="divide-y divide-[#1A1714]/10">
             {gifts.map((gift) => {
               const isEditing = editingId === gift.id;
               return (
@@ -175,33 +175,33 @@ export function ReceivedGiftsTab({
                         type="text"
                         value={editItem}
                         onChange={(e) => setEditItem(e.target.value)}
-                        className="min-h-[40px] flex-1 rounded-xl border border-[#FAF7F0]/15 px-3 text-sm"
+                        className="min-h-[40px] flex-1 rounded-xl border border-[#1A1714]/15 px-3 text-sm"
                       />
                       <input
                         type="text"
                         value={editBy}
                         onChange={(e) => setEditBy(e.target.value)}
-                        className="min-h-[40px] flex-1 rounded-xl border border-[#FAF7F0]/15 px-3 text-sm"
+                        className="min-h-[40px] flex-1 rounded-xl border border-[#1A1714]/15 px-3 text-sm"
                       />
                       <input
                         type="text"
                         value={editNote}
                         onChange={(e) => setEditNote(e.target.value)}
                         placeholder="Note"
-                        className="min-h-[40px] flex-1 rounded-xl border border-[#FAF7F0]/15 px-3 text-sm"
+                        className="min-h-[40px] flex-1 rounded-xl border border-[#1A1714]/15 px-3 text-sm"
                       />
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => handleSaveEdit(gift.id)}
-                          className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6F7D5C] text-white"
+                          className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2F6B3A] text-white"
                         >
                           <Check className="h-4 w-4" />
                         </button>
                         <button
                           type="button"
                           onClick={() => setEditingId(null)}
-                          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#FAF7F0]/15 text-[#EEE7DA]/70"
+                          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#1A1714]/15 text-[#5A5348]"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -210,11 +210,11 @@ export function ReceivedGiftsTab({
                   ) : (
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-base font-semibold text-[#FAF7F0]">
+                        <p className="text-base font-semibold text-[#1A1714]">
                           {gift.itemName}
                         </p>
-                        <p className="mt-0.5 text-xs text-[#EEE7DA]/70">
-                          Given by <strong className="text-[#FAF7F0]">{gift.givenBy}</strong>
+                        <p className="mt-0.5 text-xs text-[#5A5348]">
+                          Given by <strong className="text-[#1A1714]">{gift.givenBy}</strong>
                           {gift.note ? ` · ${gift.note}` : ""}
                         </p>
                       </div>
@@ -228,7 +228,7 @@ export function ReceivedGiftsTab({
                             setEditNote(gift.note ?? "");
                           }}
                           aria-label="Edit gift"
-                          className="rounded-lg p-2 text-[#EEE7DA]/55 hover:bg-[#FAF7F0]/[0.1] hover:text-[#FAF7F0]"
+                          className="rounded-lg p-2 text-[#5A5348] hover:bg-white hover:text-[#1A1714]"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -236,7 +236,7 @@ export function ReceivedGiftsTab({
                           type="button"
                           onClick={() => handleDelete(gift.id)}
                           aria-label="Remove gift"
-                          className="rounded-lg p-2 text-[#EEE7DA]/55 hover:bg-[#FAF7F0]/[0.1] hover:text-[#B7A991]"
+                          className="rounded-lg p-2 text-[#5A5348] hover:bg-white hover:text-[#8A6D1F]"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>

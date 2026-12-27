@@ -74,10 +74,10 @@ export function ShareToolkit({
       {asModal && (
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#B7A991]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#8A6D1F]">
               Share with your guests
             </p>
-            <h2 className="font-editorial mt-0.5 text-3xl font-semibold text-[#FAF7F0]">
+            <h2 className="font-editorial mt-0.5 text-3xl font-semibold text-[#1A1714]">
               {coupleName}
             </h2>
           </div>
@@ -85,7 +85,7 @@ export function ShareToolkit({
             <button
               type="button"
               onClick={onClose}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FAF7F0]/12 text-[#EEE7DA]/70 hover:bg-[#FAF7F0]/[0.1]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#1A1714]/12 text-[#5A5348] hover:bg-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -95,17 +95,17 @@ export function ShareToolkit({
 
       {/* Shareable URL */}
       <div className="space-y-1.5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#EEE7DA]/55">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5348]">
           Your private-slug wedding link
         </p>
-        <div className="flex items-center gap-2 rounded-2xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] p-2 pl-3.5">
-          <p className="min-w-0 flex-1 truncate font-mono text-sm text-[#FAF7F0]">
+        <div className="flex items-center gap-2 rounded-2xl border border-[#1A1714]/15 bg-white p-2 pl-3.5">
+          <p className="min-w-0 flex-1 truncate font-mono text-sm text-[#1A1714]">
             {fullUrl}
           </p>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl bg-[#B7A991] px-4 text-sm font-semibold text-[#26231F] transition hover:bg-[#C9BCA4]"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl bg-[#C9BBA3] px-4 text-sm font-semibold text-[#1A1714] transition hover:bg-[#C9BCA4]"
           >
             {copied ? (
               <>
@@ -123,17 +123,17 @@ export function ShareToolkit({
       </div>
 
       {/* QR Code + Actions */}
-      <div className="flex flex-col items-center gap-5 rounded-2xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] p-5 sm:flex-row">
+      <div className="flex flex-col items-center gap-5 rounded-2xl border border-[#1A1714]/12 bg-white p-5 sm:flex-row">
         <QrCodeImage
           value={fullUrl}
           size={176}
           alt={`QR code for ${coupleName}`}
         />
         <div className="flex-1 space-y-2.5 text-center sm:text-left">
-          <h3 className="text-base font-semibold text-[#FAF7F0]">
+          <h3 className="text-base font-semibold text-[#1A1714]">
             Invitation QR code
           </h3>
-          <p className="text-xs leading-relaxed text-[#EEE7DA]/70">
+          <p className="text-xs leading-relaxed text-[#5A5348]">
             Print this card on your wedding invite or share it in your family WhatsApp group. Guests open straight in their browser with zero login.
           </p>
 
@@ -142,9 +142,9 @@ export function ShareToolkit({
               type="button"
               onClick={handleDownloadQr}
               disabled={downloading}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#FAF7F0]/15 bg-[#FAF7F0]/[0.05] px-4 text-sm font-semibold text-[#FAF7F0] hover:bg-[#FAF7F0]/[0.1]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#1A1714]/15 bg-white px-4 text-sm font-semibold text-[#1A1714] hover:bg-white"
             >
-              <Download className="h-4 w-4 text-[#B7A991]" />
+              <Download className="h-4 w-4 text-[#8A6D1F]" />
               {downloading ? "Preparing PNG..." : "Download QR PNG"}
             </button>
 
@@ -161,7 +161,7 @@ export function ShareToolkit({
             <Link
               href={`/w/${wedding.slug}?preview=1`}
               target="_blank"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#85866B]/40 bg-[#FAF7F0]/[0.05] px-4 text-sm font-semibold text-[#B7A991] hover:bg-[#85866B]/5"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#1A1714]/40 bg-white px-4 text-sm font-semibold text-[#8A6D1F] hover:bg-[#1A1714]/5"
             >
               <ExternalLink className="h-4 w-4" />
               Preview as guest
@@ -177,7 +177,7 @@ export function ShareToolkit({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#FAF7F0]/12 bg-[#1B1815] p-6 shadow-2xl sm:p-7">
+      <div className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[#1A1714]/12 bg-white p-6 shadow-2xl sm:p-7">
         {content}
       </div>
     </div>

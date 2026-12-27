@@ -251,7 +251,7 @@ export function GuestClaimSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#231B16]/55 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#1A1714]/55 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
     >
@@ -263,20 +263,20 @@ export function GuestClaimSheet({
         }}
       />
 
-      <div className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-[#FDFBF7] px-5 pb-7 pt-5 shadow-2xl sm:rounded-3xl sm:px-7 sm:py-7">
+      <div className="relative z-10 max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-[#FAF7F2] px-5 pb-7 pt-5 shadow-2xl sm:rounded-3xl sm:px-7 sm:py-7">
         {/* Top drag handle on mobile */}
-        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#EAE2D6] sm:hidden" />
+        <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#E3D9C8] sm:hidden" />
 
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#6F7D61]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#1A1714]">
               {step === "form"
                 ? t.claimSheetTitle
                 : step === "payment"
                   ? t.paymentTitle
                   : coupleName}
             </p>
-            <h2 className="font-editorial mt-0.5 text-2xl font-semibold text-[#231B16] sm:text-3xl">
+            <h2 className="font-editorial mt-0.5 text-2xl font-semibold text-[#1A1714] sm:text-3xl">
               {step === "thankyou"
                 ? t.thankYouHeading(submittedName)
                 : goal.title}
@@ -286,7 +286,7 @@ export function GuestClaimSheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#EAE2D6] bg-white text-[#5E5148] transition hover:bg-[#F7F1E8]"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E3D9C8] bg-white text-[#5A5348] transition hover:bg-[#FAF7F2]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -296,7 +296,7 @@ export function GuestClaimSheet({
         {step === "form" && (
           <form onSubmit={handleSubmit} className="mt-5 space-y-5">
             {goal.type === "item" && (
-              <div className="rounded-2xl border border-[#EAE2D6] bg-[#F7F1E8] px-4 py-3 text-sm text-[#5E5148]">
+              <div className="rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] px-4 py-3 text-sm text-[#5A5348]">
                 {t.itemGoalConfirmNote}
               </div>
             )}
@@ -312,11 +312,11 @@ export function GuestClaimSheet({
             <div className="space-y-1.5">
               <label
                 htmlFor="guest-name"
-                className="flex items-center justify-between text-base font-medium text-[#231B16]"
+                className="flex items-center justify-between text-base font-medium text-[#1A1714]"
               >
                 <span>{t.yourNameLabel}</span>
                 {allowAnonymous && (
-                  <span className="text-xs font-normal text-[#8C7D72]">
+                  <span className="text-xs font-normal text-[#5A5348]">
                     {t.optionalTag}
                   </span>
                 )}
@@ -329,7 +329,7 @@ export function GuestClaimSheet({
                 placeholder={t.yourNamePlaceholder}
                 maxLength={80}
                 autoComplete="name"
-                className="min-h-[52px] w-full rounded-2xl border border-[#DDD3C5] bg-white px-4 text-base text-[#231B16] placeholder:text-[#A3968A] focus:border-[#6F7D61] focus:outline-none focus:ring-2 focus:ring-[#6F7D61]/20"
+                className="min-h-[52px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 text-base text-[#1A1714] placeholder:text-[#5A5348] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
               />
             </div>
 
@@ -338,10 +338,10 @@ export function GuestClaimSheet({
               <div className="space-y-2">
                 <label
                   htmlFor="guest-amount"
-                  className="flex items-center justify-between text-base font-medium text-[#231B16]"
+                  className="flex items-center justify-between text-base font-medium text-[#1A1714]"
                 >
                   <span>{t.amountLabel}</span>
-                  <span className="text-xs font-normal text-[#8C7D72]">
+                  <span className="text-xs font-normal text-[#5A5348]">
                     {t.amountHint}
                   </span>
                 </label>
@@ -356,8 +356,8 @@ export function GuestClaimSheet({
                         onClick={() => setAmount(String(preset))}
                         className={`min-h-[44px] rounded-xl border text-sm font-semibold tabular-nums transition ${
                           active
-                            ? "border-[#6F7D61] bg-[#6F7D61] text-white shadow-sm"
-                            : "border-[#DDD3C5] bg-white text-[#231B16] hover:border-[#6F7D61]/50"
+                            ? "border-[#1A1714] bg-[#1A1714] text-white shadow-sm"
+                            : "border-[#E3D9C8] bg-white text-[#1A1714] hover:border-[#1A1714]/50"
                         }`}
                       >
                         {formatINR(preset)}
@@ -367,7 +367,7 @@ export function GuestClaimSheet({
                 </div>
 
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg font-semibold text-[#5E5148]">
+                  <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg font-semibold text-[#5A5348]">
                     ₹
                   </span>
                   <input
@@ -380,7 +380,7 @@ export function GuestClaimSheet({
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="2100"
-                    className="min-h-[52px] w-full rounded-2xl border border-[#DDD3C5] bg-white pl-9 pr-4 text-lg font-semibold tabular-nums text-[#231B16] focus:border-[#6F7D61] focus:outline-none focus:ring-2 focus:ring-[#6F7D61]/20"
+                    className="min-h-[52px] w-full rounded-2xl border border-[#E3D9C8] bg-white pl-9 pr-4 text-lg font-semibold tabular-nums text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
                   />
                 </div>
               </div>
@@ -388,7 +388,7 @@ export function GuestClaimSheet({
 
             {/* Method selection: UPI vs Cash at Wedding */}
             <div className="space-y-2">
-              <p className="text-base font-medium text-[#231B16]">
+              <p className="text-base font-medium text-[#1A1714]">
                 {t.howToGiftLabel}
               </p>
               <div className="grid grid-cols-1 gap-2.5">
@@ -397,24 +397,24 @@ export function GuestClaimSheet({
                   onClick={() => setMethod("upi")}
                   className={`flex min-h-[60px] items-center gap-3.5 rounded-2xl border p-3.5 text-left transition ${
                     method === "upi"
-                      ? "border-[#6F7D61] bg-[#6F7D61]/5 ring-2 ring-[#6F7D61]/20"
-                      : "border-[#DDD3C5] bg-white hover:border-[#6F7D61]/40"
+                      ? "border-[#1A1714] bg-[#1A1714]/5 ring-2 ring-[#1A1714]/20"
+                      : "border-[#E3D9C8] bg-white hover:border-[#1A1714]/40"
                   }`}
                 >
                   <span
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                       method === "upi"
-                        ? "bg-[#6F7D61] text-white"
-                        : "bg-[#F7F1E8] text-[#5E5148]"
+                        ? "bg-[#1A1714] text-white"
+                        : "bg-[#FAF7F2] text-[#5A5348]"
                     }`}
                   >
                     <Smartphone className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-base font-semibold text-[#231B16]">
+                    <span className="block text-base font-semibold text-[#1A1714]">
                       {t.payByUpi}
                     </span>
-                    <span className="block text-xs text-[#5E5148]">
+                    <span className="block text-xs text-[#5A5348]">
                       {t.payByUpiSub}
                     </span>
                   </span>
@@ -425,24 +425,24 @@ export function GuestClaimSheet({
                   onClick={() => setMethod("cash")}
                   className={`flex min-h-[60px] items-center gap-3.5 rounded-2xl border p-3.5 text-left transition ${
                     method === "cash"
-                      ? "border-[#6F7D61] bg-[#6F7D61]/5 ring-2 ring-[#6F7D61]/20"
-                      : "border-[#DDD3C5] bg-white hover:border-[#6F7D61]/40"
+                      ? "border-[#1A1714] bg-[#1A1714]/5 ring-2 ring-[#1A1714]/20"
+                      : "border-[#E3D9C8] bg-white hover:border-[#1A1714]/40"
                   }`}
                 >
                   <span
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                       method === "cash"
-                        ? "bg-[#6F7D61] text-white"
-                        : "bg-[#F7F1E8] text-[#5E5148]"
+                        ? "bg-[#1A1714] text-white"
+                        : "bg-[#FAF7F2] text-[#5A5348]"
                     }`}
                   >
                     <Gift className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-base font-semibold text-[#231B16]">
+                    <span className="block text-base font-semibold text-[#1A1714]">
                       {t.cashOption}
                     </span>
-                    <span className="block text-xs text-[#5E5148]">
+                    <span className="block text-xs text-[#5A5348]">
                       {t.cashOptionSub}
                     </span>
                   </span>
@@ -454,10 +454,10 @@ export function GuestClaimSheet({
             <div className="space-y-1.5">
               <label
                 htmlFor="guest-message"
-                className="flex items-center justify-between text-base font-medium text-[#231B16]"
+                className="flex items-center justify-between text-base font-medium text-[#1A1714]"
               >
                 <span>{t.messageLabel}</span>
-                <span className="text-xs font-normal text-[#8C7D72]">
+                <span className="text-xs font-normal text-[#5A5348]">
                   {t.optionalTag} · {message.length}/300
                 </span>
               </label>
@@ -468,14 +468,14 @@ export function GuestClaimSheet({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t.messagePlaceholder}
-                className="w-full rounded-2xl border border-[#DDD3C5] bg-white px-4 py-3 text-base text-[#231B16] placeholder:text-[#A3968A] focus:border-[#6F7D61] focus:outline-none focus:ring-2 focus:ring-[#6F7D61]/20"
+                className="w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 py-3 text-base text-[#1A1714] placeholder:text-[#5A5348] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-[54px] w-full rounded-2xl bg-[#6F7D61] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#58654B] active:scale-[0.99] disabled:opacity-60"
+              className="min-h-[54px] w-full rounded-2xl bg-[#1A1714] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#5C0A1E] active:scale-[0.99] disabled:opacity-60"
             >
               {submitting ? t.submittingBtn : t.continueBtn}
             </button>
@@ -486,17 +486,17 @@ export function GuestClaimSheet({
         {step === "payment" && paymentData && (
           <div className="mt-5 space-y-5">
             {submittedAmount && (
-              <div className="rounded-2xl border border-[#EAE2D6] bg-white px-4 py-3.5 text-center">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#8C7D72]">
+              <div className="rounded-2xl border border-[#E3D9C8] bg-white px-4 py-3.5 text-center">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#5A5348]">
                   {t.amountLabel}
                 </p>
-                <p className="mt-0.5 text-3xl font-bold tabular-nums text-[#231B16]">
+                <p className="mt-0.5 text-3xl font-bold tabular-nums text-[#1A1714]">
                   {formatINR(submittedAmount)}
                 </p>
               </div>
             )}
 
-            <div className="flex flex-col items-center rounded-3xl border border-[#EAE2D6] bg-white p-5 text-center shadow-sm">
+            <div className="flex flex-col items-center rounded-3xl border border-[#E3D9C8] bg-white p-5 text-center shadow-sm">
               <div className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#E9F5EE] px-3 py-1 text-xs font-medium text-[#2D6A4F]">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 {t.paymentNote(paymentData.coupleName)}
@@ -506,7 +506,7 @@ export function GuestClaimSheet({
                 <img
                   src={paymentData.upiQrImage}
                   alt="Couple UPI QR Code"
-                  className="h-56 w-56 rounded-2xl border border-[#EAE2D6] bg-white object-contain p-2"
+                  className="h-56 w-56 rounded-2xl border border-[#E3D9C8] bg-white object-contain p-2"
                 />
               ) : (
                 <QrCodeImage
@@ -516,22 +516,22 @@ export function GuestClaimSheet({
                 />
               )}
 
-              <p className="mt-3 text-sm text-[#5E5148]">{t.scanQrPrompt}</p>
+              <p className="mt-3 text-sm text-[#5A5348]">{t.scanQrPrompt}</p>
 
               {/* UPI ID + Copy button */}
-              <div className="mt-4 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#EAE2D6] bg-[#FDFBF7] px-3.5 py-2.5">
+              <div className="mt-4 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5">
                 <div className="min-w-0 text-left">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-[#8C7D72]">
+                  <p className="text-xs font-medium uppercase tracking-wide text-[#5A5348]">
                     {t.upiIdLabel}
                   </p>
-                  <p className="truncate font-mono text-sm font-semibold text-[#231B16]">
+                  <p className="truncate font-mono text-sm font-semibold text-[#1A1714]">
                     {paymentData.upiId}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyUpi}
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[#DDD3C5] bg-white px-3.5 text-sm font-medium text-[#231B16] transition hover:bg-[#F7F1E8]"
+                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm font-medium text-[#1A1714] transition hover:bg-[#FAF7F2]"
                 >
                   {copied ? (
                     <>
@@ -540,7 +540,7 @@ export function GuestClaimSheet({
                     </>
                   ) : (
                     <>
-                      <Copy className="h-4 w-4 text-[#5E5148]" />
+                      <Copy className="h-4 w-4 text-[#5A5348]" />
                       <span>{t.copyUpi}</span>
                     </>
                   )}
@@ -552,13 +552,13 @@ export function GuestClaimSheet({
             {isMobileDevice ? (
               <a
                 href={paymentData.upiLink}
-                className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-[#6F7D61] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#58654B]"
+                className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1714] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#5C0A1E]"
               >
                 <span>{t.payNowBtn}</span>
                 <ExternalLink className="h-4 w-4" />
               </a>
             ) : (
-              <p className="rounded-2xl bg-[#F7F1E8] px-4 py-3 text-center text-sm text-[#5E5148]">
+              <p className="rounded-2xl bg-[#FAF7F2] px-4 py-3 text-center text-sm text-[#5A5348]">
                 {t.desktopQrNote}
               </p>
             )}
@@ -568,7 +568,7 @@ export function GuestClaimSheet({
                 type="button"
                 disabled={cancelling}
                 onClick={handleCancelPledge}
-                className="min-h-[44px] w-full rounded-2xl px-6 text-sm font-medium text-[#8C7D72] underline-offset-4 hover:underline disabled:opacity-60"
+                className="min-h-[44px] w-full rounded-2xl px-6 text-sm font-medium text-[#5A5348] underline-offset-4 hover:underline disabled:opacity-60"
               >
                 {lang === "hi"
                   ? "Mann badal gaya? Vaada radd karein"
@@ -599,11 +599,11 @@ export function GuestClaimSheet({
 
             <div className="space-y-2">
               {submittedAmount && (
-                <p className="inline-block rounded-full bg-[#F7F1E8] px-4 py-1 text-base font-semibold tabular-nums text-[#231B16]">
+                <p className="inline-block rounded-full bg-[#FAF7F2] px-4 py-1 text-base font-semibold tabular-nums text-[#1A1714]">
                   {formatINR(submittedAmount)} · {goal.title}
                 </p>
               )}
-              <p className="mx-auto max-w-sm text-base leading-relaxed text-[#5E5148]">
+              <p className="mx-auto max-w-sm text-base leading-relaxed text-[#5A5348]">
                 {cancelled
                   ? lang === "hi"
                     ? "Aapka vaada radd ho gaya hai. Koi baat nahi — aapki upasthiti hi sabse bada uphaar hai."
@@ -613,7 +613,7 @@ export function GuestClaimSheet({
                     : t.thankYouBody(coupleName)}
               </p>
               {!cancelled && (
-                <p className="mx-auto max-w-sm text-xs leading-relaxed text-[#8C7D72]">
+                <p className="mx-auto max-w-sm text-xs leading-relaxed text-[#5A5348]">
                   {lang === "hi"
                     ? "Agar 14 din me uphaar nahi pahuncha, to ye vaada apne aap khatm ho jayega aur goal dusron ke liye khul jayega."
                     : "If the gift doesn't arrive within 14 days, this pledge expires on its own and the goal reopens for others."}
@@ -624,7 +624,7 @@ export function GuestClaimSheet({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[54px] w-full rounded-2xl bg-[#6F7D61] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#58654B]"
+              className="min-h-[54px] w-full rounded-2xl bg-[#1A1714] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#5C0A1E]"
             >
               {t.backToPageBtn}
             </button>
@@ -633,7 +633,7 @@ export function GuestClaimSheet({
                 type="button"
                 disabled={cancelling}
                 onClick={handleCancelPledge}
-                className="min-h-[44px] w-full rounded-2xl px-6 text-sm font-medium text-[#8C7D72] underline-offset-4 hover:underline disabled:opacity-60"
+                className="min-h-[44px] w-full rounded-2xl px-6 text-sm font-medium text-[#5A5348] underline-offset-4 hover:underline disabled:opacity-60"
               >
                 {lang === "hi"
                   ? "Mann badal gaya? Vaada radd karein"

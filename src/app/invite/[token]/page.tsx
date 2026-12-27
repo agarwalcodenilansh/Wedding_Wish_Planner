@@ -70,6 +70,10 @@ export default function InvitePage({
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    document.documentElement.lang = "hi";
+  }, []);
+
+  useEffect(() => {
     fetch(`/api/guest/${encodeURIComponent(token)}/rsvp`, { cache: "no-store" })
       .then(async (res) => {
         if (!res.ok) throw new Error("not-found");
@@ -145,8 +149,8 @@ export default function InvitePage({
   if (loadError) {
     return (
       <main className="mx-auto flex min-h-screen max-w-xl items-center px-5 py-10">
-        <div className="w-full rounded-3xl border border-[#E5DCC8] bg-white p-8 text-center shadow-sm">
-          <p className="text-lg leading-relaxed text-[#231B16]">{loadError}</p>
+        <div className="w-full rounded-3xl border border-[#E3D9C8] bg-white p-8 text-center shadow-sm">
+          <p className="text-lg leading-relaxed text-[#1A1714]">{loadError}</p>
         </div>
       </main>
     );
@@ -155,7 +159,7 @@ export default function InvitePage({
   if (!data) {
     return (
       <main className="mx-auto flex min-h-screen max-w-xl items-center justify-center px-5">
-        <p className="text-lg text-[#6B5D4F]">निमंत्रण खुल रहा है…</p>
+        <p className="text-lg text-[#5A5348]">निमंत्रण खुल रहा है…</p>
       </main>
     );
   }
@@ -165,50 +169,50 @@ export default function InvitePage({
     : "शादी का निमंत्रण";
 
   return (
-    <main className="mx-auto min-h-screen max-w-xl px-4 py-8 sm:px-5">
-      <div className="mb-6 flex items-center justify-between rounded-full border border-[#C9A227]/60 bg-[#5C0A1E] py-2 pl-5 pr-2 shadow-md">
+    <main lang="hi" className="mx-auto min-h-screen max-w-xl px-4 py-8 sm:px-5">
+      <div className="mb-6 flex items-center justify-between rounded-full border border-[#1A1714] bg-[#1A1714] py-2 pl-5 pr-2 shadow-md">
         <span className="flex items-baseline gap-2.5">
-          <span className="font-script text-3xl leading-none text-[#F6E7C1]">AreOne</span>
-          <span className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#EEE7DA]/80 sm:inline">
+          <span className="font-script text-3xl leading-none text-[#FAF7F2]">AreOne</span>
+          <span className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-[#EFE8DC]/80 sm:inline">
             Shagun with meaning
           </span>
         </span>
         {data.wedding?.slug && (
           <Link
             href={`/w/${data.wedding.slug}`}
-            className="inline-flex min-h-[40px] items-center rounded-full bg-[#FFF9EE] px-4 text-sm font-bold text-[#5C0A1E] transition hover:bg-[#F6E7C1]"
+            className="inline-flex min-h-[40px] items-center rounded-full bg-[#FAF7F2] px-4 text-sm font-bold text-[#5C0A1E] transition hover:bg-[#F6E7C1]"
           >
             Wedding page dekhein →
           </Link>
         )}
       </div>
       <header className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#85866B]">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#8A6D1F]">
           ॥ शुभ विवाह ॥
         </p>
-        <h1 className="mt-3 text-3xl font-bold leading-snug text-[#231B16] sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold leading-snug text-[#1A1714] sm:text-4xl">
           {couple}
         </h1>
         {data.wedding && (
-          <p className="mt-2 text-lg text-[#6B5D4F]">
+          <p className="mt-2 text-lg text-[#5A5348]">
             {formatDate(data.wedding.weddingDate.slice(0, 10))}
           </p>
         )}
-        <p className="mt-5 text-lg leading-relaxed text-[#231B16]">
+        <p className="mt-5 text-lg leading-relaxed text-[#1A1714]">
           नमस्ते <strong>{data.guest.name}</strong> जी 🙏
         </p>
-        <p className="mt-1 text-base leading-relaxed text-[#6B5D4F]">
+        <p className="mt-1 text-base leading-relaxed text-[#5A5348]">
           Aapko shaadi ke karyakramon me bulaya gaya hai. Neeche har karyakram ke
           liye batayein — aap aa rahe hain ya nahi. Koi login ya OTP nahi chahiye.
         </p>
       </header>
 
       {saved && (
-        <div className="mt-6 flex items-start gap-3 rounded-3xl border border-[#A9BC96] bg-[#F1F5EA] p-5">
-          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#5C6B4C]" />
+        <div className="mt-6 flex items-start gap-3 rounded-3xl border border-[#2F6B3A]/40 bg-[#F1F5EA] p-5">
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#2F6B3A]" />
           <div>
             <p className="text-lg font-bold text-[#3E4A33]">धन्यवाद! Aapka jawab mil gaya hai।</p>
-            <p className="mt-1 text-base text-[#5C6B4C]">
+            <p className="mt-1 text-base text-[#2F6B3A]">
               Plan badle to isi link ko dobara kholkar jawab badal sakte hain.
             </p>
           </div>
@@ -217,7 +221,7 @@ export default function InvitePage({
 
       <section className="mt-7 space-y-5">
         {data.events.length === 0 && (
-          <p className="rounded-3xl border border-[#E5DCC8] bg-white p-6 text-center text-lg text-[#6B5D4F]">
+          <p className="rounded-3xl border border-[#E3D9C8] bg-white p-6 text-center text-lg text-[#5A5348]">
             Karyakramon ki jaankari jald aayegi.
           </p>
         )}
@@ -226,25 +230,25 @@ export default function InvitePage({
           return (
             <article
               key={ev.id}
-              className="rounded-3xl border border-[#E5DCC8] bg-white p-5 shadow-sm sm:p-6"
+              className="rounded-3xl border border-[#E3D9C8] bg-white p-5 shadow-sm sm:p-6"
             >
-              <h2 className="text-2xl font-bold text-[#231B16]">{ev.title}</h2>
-              <div className="mt-3 space-y-1.5 text-base text-[#6B5D4F]">
+              <h2 className="text-2xl font-bold text-[#1A1714]">{ev.title}</h2>
+              <div className="mt-3 space-y-1.5 text-base text-[#5A5348]">
                 {ev.eventDate && (
                   <p className="flex items-center gap-2">
-                    <Calendar className="h-5 w-5 shrink-0 text-[#85866B]" />
+                    <Calendar className="h-5 w-5 shrink-0 text-[#1A1714]" />
                     {formatDate(ev.eventDate)}
                   </p>
                 )}
                 {ev.time && (
                   <p className="flex items-center gap-2">
-                    <Clock className="h-5 w-5 shrink-0 text-[#85866B]" />
+                    <Clock className="h-5 w-5 shrink-0 text-[#1A1714]" />
                     Samay: {formatTime12h(ev.time)}
                   </p>
                 )}
                 {(ev.location || ev.venueAddress) && (
                   <p className="flex items-start gap-2">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#85866B]" />
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1A1714]" />
                     <span>
                       {[ev.location, ev.venueAddress].filter(Boolean).join(", ")}
                       {ev.mapUrl && (
@@ -254,7 +258,7 @@ export default function InvitePage({
                             href={ev.mapUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-semibold text-[#5C6B4C] underline"
+                            className="font-semibold text-[#2F6B3A] underline"
                           >
                             Map par dekhein
                           </a>
@@ -265,14 +269,14 @@ export default function InvitePage({
                 )}
                 {ev.dressCode && (
                   <p className="flex items-center gap-2">
-                    <Shirt className="h-5 w-5 shrink-0 text-[#85866B]" />
+                    <Shirt className="h-5 w-5 shrink-0 text-[#1A1714]" />
                     Pehnaava: {ev.dressCode}
                   </p>
                 )}
                 {ev.description && <p>{ev.description}</p>}
               </div>
 
-              <p className="mt-5 text-lg font-semibold text-[#231B16]">
+              <p className="mt-5 text-lg font-semibold text-[#1A1714]">
                 Kya aap is karyakram me aayenge?
               </p>
               <div className="mt-3 grid grid-cols-3 gap-2.5">
@@ -291,11 +295,11 @@ export default function InvitePage({
                     className={`min-h-[56px] rounded-2xl border-2 px-2 py-3 text-base font-bold leading-tight transition ${
                       ans.status === value
                         ? value === "yes"
-                          ? "border-[#5C6B4C] bg-[#5C6B4C] text-white"
+                          ? "border-[#2F6B3A] bg-[#2F6B3A] text-white"
                           : value === "no"
                             ? "border-[#B84A39] bg-[#B84A39] text-white"
-                            : "border-[#B7A991] bg-[#B7A991] text-white"
-                        : "border-[#E5DCC8] bg-[#FDFBF7] text-[#231B16] hover:border-[#B7A991]"
+                            : "border-[#C9BBA3] bg-[#C9BBA3] text-white"
+                        : "border-[#E3D9C8] bg-[#FAF7F2] text-[#1A1714] hover:border-[#C9BBA3]"
                     }`}
                   >
                     {label}
@@ -305,7 +309,7 @@ export default function InvitePage({
 
               {ans.status !== "" && ans.status !== "no" && (
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <label className="text-base font-semibold text-[#231B16]">
+                  <label className="text-base font-semibold text-[#1A1714]">
                     Kul kitne log aayenge?
                     <span className="mt-2 flex items-center gap-3">
                       <button
@@ -314,7 +318,7 @@ export default function InvitePage({
                         onClick={() =>
                           setAnswer(ev.id, { partyCount: Math.max(1, ans.partyCount - 1) })
                         }
-                        className="h-12 w-12 rounded-full border-2 border-[#E5DCC8] bg-[#FDFBF7] text-2xl font-bold"
+                        className="h-12 w-12 rounded-full border-2 border-[#E3D9C8] bg-[#FAF7F2] text-2xl font-bold"
                       >
                         −
                       </button>
@@ -332,18 +336,18 @@ export default function InvitePage({
                             ),
                           })
                         }
-                        className="h-12 w-12 rounded-full border-2 border-[#E5DCC8] bg-[#FDFBF7] text-2xl font-bold"
+                        className="h-12 w-12 rounded-full border-2 border-[#E3D9C8] bg-[#FAF7F2] text-2xl font-bold"
                       >
                         +
                       </button>
                     </span>
                   </label>
-                  <label className="text-base font-semibold text-[#231B16]">
+                  <label className="text-base font-semibold text-[#1A1714]">
                     Khana kaisa chahiye?
                     <select
                       value={ans.meal}
                       onChange={(e) => setAnswer(ev.id, { meal: e.target.value })}
-                      className="mt-2 min-h-[48px] w-full rounded-2xl border-2 border-[#E5DCC8] bg-[#FDFBF7] px-3 text-base"
+                      className="mt-2 min-h-[48px] w-full rounded-2xl border-2 border-[#E3D9C8] bg-[#FAF7F2] px-3 text-base"
                     >
                       <option value="">Chunein (optional)</option>
                       <option value="veg">शाकाहारी (Veg)</option>
@@ -358,8 +362,8 @@ export default function InvitePage({
         })}
       </section>
 
-      <section className="mt-6 rounded-3xl border border-[#E5DCC8] bg-white p-5 shadow-sm sm:p-6">
-        <label className="block text-lg font-semibold text-[#231B16]">
+      <section className="mt-6 rounded-3xl border border-[#E3D9C8] bg-white p-5 shadow-sm sm:p-6">
+        <label className="block text-lg font-semibold text-[#1A1714]">
           Aapke khane ki pasand (sab karyakramon ke liye)
           <select
             value={diet}
@@ -367,7 +371,7 @@ export default function InvitePage({
               setDiet(e.target.value);
               setSaved(false);
             }}
-            className="mt-2 min-h-[52px] w-full rounded-2xl border-2 border-[#E5DCC8] bg-[#FDFBF7] px-3 text-base"
+            className="mt-2 min-h-[52px] w-full rounded-2xl border-2 border-[#E3D9C8] bg-[#FAF7F2] px-3 text-base"
           >
             <option value="">Chunein (optional)</option>
             <option value="veg">शाकाहारी (Veg)</option>
@@ -384,7 +388,7 @@ export default function InvitePage({
               setWhatsapp(e.target.checked);
               setSaved(false);
             }}
-            className="mt-1 h-6 w-6 shrink-0 accent-[#5C6B4C]"
+            className="mt-1 h-6 w-6 shrink-0 accent-[#2F6B3A]"
           />
           <span className="text-base leading-relaxed text-[#3E4A33]">
             <strong>WhatsApp par jaankari bhejein</strong> — har karyakram se pehle
@@ -408,12 +412,12 @@ export default function InvitePage({
         {saving ? "Bheja ja raha hai…" : saved ? "Jawab badalkar dobara bhejein" : "जवाब भेजें"}
       </button>
 
-      <p className="mt-5 text-center text-sm text-[#6B5D4F]">
+      <p className="mt-5 text-center text-sm text-[#5A5348]">
         Ye link sirf aapke liye hai. Jawab badalna ho to yahi link dobara kholein.
       </p>
       <p className="pb-4 pt-3 text-center">
         <span className="font-script text-3xl text-[#5C0A1E]">AreOne</span>
-        <span className="ml-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7B1E]">
+        <span className="ml-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#8A6D1F]">
           Shagun with meaning
         </span>
       </p>

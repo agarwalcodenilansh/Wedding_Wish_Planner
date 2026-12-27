@@ -372,17 +372,17 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
     : "";
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0] pb-16">
+    <div className="min-h-screen bg-[#FAF7F2] pb-16">
       {/* Header */}
-      <header className="border-b border-[#D9CDBB] bg-white/90 backdrop-blur-sm">
+      <header className="border-b border-[#E3D9C8] bg-white/90 backdrop-blur-sm">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2">
-            <Heart className="h-4 w-4 fill-[#85866B] text-[#85866B]" />
-            <span className="text-sm font-semibold text-[#49463E]">
+            <Heart className="h-4 w-4 fill-[#1A1714] text-[#1A1714]" />
+            <span className="text-sm font-semibold text-[#1A1714]">
               AreOne Setup
             </span>
           </div>
-          <span className="text-xs font-medium text-[#8A8275]">
+          <span className="text-xs font-medium text-[#5A5348]">
             Signed in as {couplePhone}
           </span>
         </div>
@@ -405,19 +405,19 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   <div
                     className={`h-1.5 rounded-full transition-all ${
                       done
-                        ? "bg-[#5E6B4F]"
+                        ? "bg-[#2F6B3A]"
                         : active
-                          ? "bg-[#85866B]"
-                          : "bg-[#D9CDBB]"
+                          ? "bg-[#1A1714]"
+                          : "bg-[#E3D9C8]"
                     }`}
                   />
                   <p
                     className={`mt-1.5 truncate text-xs font-medium ${
                       active
-                        ? "text-[#85866B]"
+                        ? "text-[#1A1714]"
                         : done
-                          ? "text-[#5E6B4F]"
-                          : "text-[#8A8275]"
+                          ? "text-[#2F6B3A]"
+                          : "text-[#5A5348]"
                     }`}
                   >
                     {s.id}. {s.label}
@@ -431,29 +431,29 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
 
       <main className="mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pt-8">
         {error && (
-          <div className="mb-5 rounded-2xl border border-[#85866B]/30 bg-[#85866B]/8 px-4 py-3 text-sm font-medium text-[#696B55]">
+          <div className="mb-5 rounded-2xl border border-[#5C0A1E]/30 bg-[#5C0A1E]/5 px-4 py-3 text-sm font-medium text-[#5C0A1E]">
             {error}
           </div>
         )}
 
         {/* STEP 1: YOUR STORY */}
         {step === 1 && (
-          <section className="space-y-6 rounded-3xl border border-[#D9CDBB] bg-white p-6 shadow-sm sm:p-8">
+          <section className="space-y-6 rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-sm sm:p-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#85866B]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1A1714]">
                 Step 1 of 4
               </p>
-              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#49463E] sm:text-4xl">
+              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#1A1714] sm:text-4xl">
                 Tell guests your story
               </h1>
-              <p className="mt-1 text-sm text-[#777166]">
+              <p className="mt-1 text-sm text-[#5A5348]">
                 Warm, simple, and personal — just like a handwritten note on your invitation.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label className="block text-sm font-medium text-[#49463E]">
+                <label className="block text-sm font-medium text-[#1A1714]">
                   Partner 1 name
                 </label>
                 <input
@@ -462,12 +462,12 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   onChange={(e) => setPartner1Name(e.target.value)}
                   placeholder="e.g., Priya"
                   maxLength={60}
-                  className="min-h-[48px] w-full rounded-2xl border border-[#D2C5B1] bg-white px-4 text-base text-[#49463E] focus:border-[#85866B] focus:outline-none focus:ring-2 focus:ring-[#85866B]/20"
+                  className="min-h-[48px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-sm font-medium text-[#49463E]">
+                <label className="block text-sm font-medium text-[#1A1714]">
                   Partner 2 name
                 </label>
                 <input
@@ -476,13 +476,13 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   onChange={(e) => setPartner2Name(e.target.value)}
                   placeholder="e.g., Rohan"
                   maxLength={60}
-                  className="min-h-[48px] w-full rounded-2xl border border-[#D2C5B1] bg-white px-4 text-base text-[#49463E] focus:border-[#85866B] focus:outline-none focus:ring-2 focus:ring-[#85866B]/20"
+                  className="min-h-[48px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-sm font-medium text-[#49463E]">
+              <label className="block text-sm font-medium text-[#1A1714]">
                 Wedding date
               </label>
               <input
@@ -490,18 +490,18 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 min={todayCalendarDate()}
                 value={weddingDate}
                 onChange={(e) => setWeddingDate(e.target.value)}
-                className="min-h-[48px] w-full rounded-2xl border border-[#D2C5B1] bg-white px-4 text-base text-[#49463E] focus:border-[#85866B] focus:outline-none focus:ring-2 focus:ring-[#85866B]/20 sm:w-64"
+                className="min-h-[48px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20 sm:w-64"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-medium text-[#49463E]">
+                <label className="text-sm font-medium text-[#1A1714]">
                   Short story for your guests
                 </label>
                 <span
                   className={`text-xs font-medium ${
-                    story.length > 300 ? "text-[#85866B]" : "text-[#8A8275]"
+                    story.length > 300 ? "text-[#1A1714]" : "text-[#5A5348]"
                   }`}
                 >
                   {story.length}/300
@@ -513,7 +513,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 value={story}
                 onChange={(e) => setStory(e.target.value)}
                 placeholder="Share a warm note about the life you’re building together..."
-                className="w-full rounded-2xl border border-[#D2C5B1] bg-white px-4 py-3 text-base text-[#49463E] focus:border-[#85866B] focus:outline-none focus:ring-2 focus:ring-[#85866B]/20"
+                className="w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 py-3 text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
               />
             </div>
 
@@ -530,21 +530,21 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
         {/* STEP 2: YOUR GOALS */}
         {step === 2 && (
           <section className="space-y-6">
-            <div className="rounded-3xl border border-[#D9CDBB] bg-white p-6 shadow-sm sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#85866B]">
+            <div className="rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-sm sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1A1714]">
                 Step 2 of 4
               </p>
-              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#49463E] sm:text-4xl">
+              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#1A1714] sm:text-4xl">
                 Add what you’re dreaming of
               </h1>
-              <p className="mt-1 text-sm text-[#777166]">
+              <p className="mt-1 text-sm text-[#5A5348]">
                 Add 1 to 8 goals ({goalsList.length}/8 added). Mix shared contribution goals,
                 single items, or open blessings.
               </p>
 
               {/* Suggested Template Chips */}
               <div className="mt-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#8A8275]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#5A5348]">
                   Tap a template to add quickly
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
@@ -554,9 +554,9 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                       type="button"
                       disabled={goalsList.length >= 8}
                       onClick={() => openTemplateForm(tpl)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#D2C5B1] bg-[#FAF7F0] px-3.5 text-sm font-medium text-[#49463E] transition hover:border-[#85866B] hover:bg-[#85866B]/5 disabled:opacity-40"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 text-sm font-medium text-[#1A1714] transition hover:border-[#1A1714] hover:bg-[#1A1714]/5 disabled:opacity-40"
                     >
-                      <Plus className="h-3.5 w-3.5 text-[#85866B]" />
+                      <Plus className="h-3.5 w-3.5 text-[#1A1714]" />
                       {tpl.chipLabel}
                     </button>
                   ))}
@@ -565,9 +565,9 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
 
               {/* Add/Edit Goal Inline Drawer */}
               {showGoalForm && editingGoal && (
-                <div className="mt-6 space-y-4 rounded-2xl border-2 border-[#85866B]/30 bg-[#FAF7F0] p-5">
+                <div className="mt-6 space-y-4 rounded-2xl border-2 border-[#1A1714]/30 bg-[#FAF7F2] p-5">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-base font-semibold text-[#49463E]">
+                    <h2 className="text-base font-semibold text-[#1A1714]">
                       Goal details
                     </h2>
                     <button
@@ -576,7 +576,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                         setShowGoalForm(false);
                         setEditingGoal(null);
                       }}
-                      className="text-[#8A8275] hover:text-[#49463E]"
+                      className="text-[#5A5348] hover:text-[#1A1714]"
                     >
                       <X className="h-5 w-5" />
                     </button>
@@ -617,20 +617,20 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                         }
                         className={`rounded-2xl border p-3 text-left transition ${
                           editingGoal.type === opt.value
-                            ? "border-[#85866B] bg-white ring-2 ring-[#85866B]/20"
-                            : "border-[#D9CDBB] bg-white/70 hover:border-[#85866B]/40"
+                            ? "border-[#1A1714] bg-white ring-2 ring-[#1A1714]/20"
+                            : "border-[#E3D9C8] bg-white/70 hover:border-[#1A1714]/40"
                         }`}
                       >
-                        <p className="text-sm font-semibold text-[#49463E]">
+                        <p className="text-sm font-semibold text-[#1A1714]">
                           {opt.title}
                         </p>
-                        <p className="mt-0.5 text-xs text-[#8A8275]">{opt.desc}</p>
+                        <p className="mt-0.5 text-xs text-[#5A5348]">{opt.desc}</p>
                       </button>
                     ))}
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-[#49463E]">
+                    <label className="block text-sm font-medium text-[#1A1714]">
                       Goal title
                     </label>
                     <input
@@ -641,12 +641,12 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                       }
                       placeholder="e.g., Honeymoon in Bali"
                       maxLength={100}
-                      className="min-h-[46px] w-full rounded-xl border border-[#D2C5B1] bg-white px-3.5 text-sm text-[#49463E]"
+                      className="min-h-[46px] w-full rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm text-[#1A1714]"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-sm font-medium text-[#49463E]">
+                    <label className="block text-sm font-medium text-[#1A1714]">
                       Short description
                     </label>
                     <textarea
@@ -660,13 +660,13 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                       }
                       placeholder="Share why this goal matters to you..."
                       maxLength={260}
-                      className="w-full rounded-xl border border-[#D2C5B1] bg-white px-3.5 py-2.5 text-sm text-[#49463E]"
+                      className="w-full rounded-xl border border-[#E3D9C8] bg-white px-3.5 py-2.5 text-sm text-[#1A1714]"
                     />
                   </div>
 
                   {editingGoal.type === "contribution" && (
                     <div className="space-y-2">
-                      <label className="block text-sm font-medium text-[#49463E]">
+                      <label className="block text-sm font-medium text-[#1A1714]">
                         Target amount (₹)
                       </label>
                       <input
@@ -684,7 +684,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                           })
                         }
                         placeholder="150000"
-                        className="min-h-[46px] w-full rounded-xl border border-[#D2C5B1] bg-white px-3.5 text-sm font-semibold tabular-nums text-[#49463E] sm:w-56"
+                        className="min-h-[46px] w-full rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm font-semibold tabular-nums text-[#1A1714] sm:w-56"
                       />
                     </div>
                   )}
@@ -706,14 +706,14 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                         setShowGoalForm(false);
                         setEditingGoal(null);
                       }}
-                      className="min-h-[44px] rounded-xl border border-[#D2C5B1] bg-white px-4 text-sm font-medium text-[#777166]"
+                      className="min-h-[44px] rounded-xl border border-[#E3D9C8] bg-white px-4 text-sm font-medium text-[#5A5348]"
                     >
                       Cancel
                     </button>
                     <button
                       type="button"
                       onClick={saveEditingGoal}
-                      className="min-h-[44px] rounded-xl bg-[#85866B] px-5 text-sm font-semibold text-white hover:bg-[#696B55]"
+                      className="min-h-[44px] rounded-xl bg-[#1A1714] px-5 text-sm font-semibold text-white hover:bg-[#1A1714]"
                     >
                       Save goal
                     </button>
@@ -726,7 +726,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 {goalsList.map((goal) => (
                   <div
                     key={goal.localId}
-                    className="flex items-start gap-3.5 rounded-2xl border border-[#D9CDBB] bg-[#FAF7F0] p-3.5"
+                    className="flex items-start gap-3.5 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] p-3.5"
                   >
                     {goal.image ? (
                       <img
@@ -735,24 +735,24 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                         className="h-16 w-20 shrink-0 rounded-xl object-cover"
                       />
                     ) : (
-                      <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-[#F0E8DC] text-[#8A8275]">
+                      <div className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-[#F0E8DC] text-[#5A5348]">
                         <Sparkles className="h-5 w-5" />
                       </div>
                     )}
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-semibold text-[#49463E]">{goal.title}</h3>
-                        <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#8A8275]">
+                        <h3 className="font-semibold text-[#1A1714]">{goal.title}</h3>
+                        <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-[#5A5348]">
                           {goal.type}
                         </span>
                         {goal.type === "contribution" && goal.targetAmount && (
-                          <span className="text-xs font-semibold tabular-nums text-[#85866B]">
+                          <span className="text-xs font-semibold tabular-nums text-[#1A1714]">
                             Target {formatINR(goal.targetAmount)}
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-xs text-[#777166]">
+                      <p className="mt-1 line-clamp-2 text-xs text-[#5A5348]">
                         {goal.description}
                       </p>
                     </div>
@@ -764,7 +764,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                           setEditingGoal(goal);
                           setShowGoalForm(true);
                         }}
-                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#777166] hover:bg-white hover:text-[#49463E]"
+                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#5A5348] hover:bg-white hover:text-[#1A1714]"
                       >
                         Edit
                       </button>
@@ -776,7 +776,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                           )
                         }
                         aria-label="Remove goal"
-                        className="rounded-lg p-1.5 text-[#8A8275] hover:bg-white hover:text-[#85866B]"
+                        className="rounded-lg p-1.5 text-[#5A5348] hover:bg-white hover:text-[#1A1714]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -787,14 +787,14 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
             </div>
 
             {/* Optional: Gifts already received */}
-            <div className="rounded-3xl border border-[#D9CDBB] bg-white p-6 shadow-sm">
+            <div className="rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-sm">
               <div className="flex items-center gap-2">
-                <Gift className="h-5 w-5 text-[#85866B]" />
-                <h2 className="text-base font-semibold text-[#49463E]">
+                <Gift className="h-5 w-5 text-[#1A1714]" />
+                <h2 className="text-base font-semibold text-[#1A1714]">
                   Already received any gifts? (Optional)
                 </h2>
               </div>
-              <p className="mt-1 text-xs text-[#777166]">
+              <p className="mt-1 text-xs text-[#5A5348]">
                 List items like a mixer or silver set so guests avoid buying duplicates. You can always add more later.
               </p>
 
@@ -804,19 +804,19 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   value={newRecItem}
                   onChange={(e) => setNewRecItem(e.target.value)}
                   placeholder="Item (e.g., Mixer grinder)"
-                  className="min-h-[44px] flex-1 rounded-xl border border-[#D2C5B1] bg-white px-3.5 text-sm"
+                  className="min-h-[44px] flex-1 rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm"
                 />
                 <input
                   type="text"
                   value={newRecBy}
                   onChange={(e) => setNewRecBy(e.target.value)}
                   placeholder="Given by (e.g., Mausi)"
-                  className="min-h-[44px] flex-1 rounded-xl border border-[#D2C5B1] bg-white px-3.5 text-sm"
+                  className="min-h-[44px] flex-1 rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm"
                 />
                 <button
                   type="button"
                   onClick={addReceivedItem}
-                  className="min-h-[44px] rounded-xl border border-[#85866B] px-4 text-sm font-semibold text-[#85866B] hover:bg-[#85866B]/5"
+                  className="min-h-[44px] rounded-xl border border-[#1A1714] px-4 text-sm font-semibold text-[#1A1714] hover:bg-[#1A1714]/5"
                 >
                   Add
                 </button>
@@ -827,11 +827,11 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   {receivedList.map((r) => (
                     <li
                       key={r.localId}
-                      className="flex items-center justify-between rounded-xl bg-[#FAF7F0] px-3.5 py-2 text-sm"
+                      className="flex items-center justify-between rounded-xl bg-[#FAF7F2] px-3.5 py-2 text-sm"
                     >
                       <span>
-                        <strong className="text-[#49463E]">{r.itemName}</strong>{" "}
-                        <span className="text-xs text-[#8A8275]">
+                        <strong className="text-[#1A1714]">{r.itemName}</strong>{" "}
+                        <span className="text-xs text-[#5A5348]">
                           · from {r.givenBy}
                         </span>
                       </span>
@@ -842,7 +842,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                             prev.filter((item) => item.localId !== r.localId)
                           )
                         }
-                        className="text-xs text-[#8A8275] hover:text-[#85866B]"
+                        className="text-xs text-[#5A5348] hover:text-[#1A1714]"
                       >
                         Remove
                       </button>
@@ -856,15 +856,15 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
 
         {/* STEP 3: HOW GUESTS CAN GIFT (UPI) */}
         {step === 3 && (
-          <section className="space-y-6 rounded-3xl border border-[#D9CDBB] bg-white p-6 shadow-sm sm:p-8">
+          <section className="space-y-6 rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-sm sm:p-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#85866B]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1A1714]">
                 Step 3 of 4
               </p>
-              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#49463E] sm:text-4xl">
+              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#1A1714] sm:text-4xl">
                 How guests can gift directly to you
               </h1>
-              <p className="mt-1 text-sm text-[#777166]">
+              <p className="mt-1 text-sm text-[#5A5348]">
                 AreOne never touches or holds money. Guests pay straight to your UPI ID — and only see it after tapping “I’d love to gift this.”
               </p>
             </div>
@@ -872,7 +872,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
             <div className="space-y-1.5">
               <label
                 htmlFor="setup-upi"
-                className="block text-sm font-medium text-[#49463E]"
+                className="block text-sm font-medium text-[#1A1714]"
               >
                 Your UPI ID
               </label>
@@ -882,20 +882,20 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
                 placeholder="name@okhdfcbank or 9876543210@ybl"
-                className="min-h-[50px] w-full rounded-2xl border border-[#D2C5B1] bg-white px-4 font-mono text-base text-[#49463E] focus:border-[#85866B] focus:outline-none focus:ring-2 focus:ring-[#85866B]/20"
+                className="min-h-[50px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 font-mono text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
               />
-              <p className="text-xs text-[#8A8275]">
+              <p className="text-xs text-[#5A5348]">
                 Format: <code className="font-mono">yourname@bank</code> (works with GPay, PhonePe, Paytm, BHIM, or any bank UPI).
               </p>
             </div>
 
             {isValidUpiId(upiId) && (
-              <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#D9CDBB] bg-[#FAF7F0] p-5 sm:flex-row">
+              <div className="flex flex-col items-center gap-4 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] p-5 sm:flex-row">
                 {upiQrImage ? (
                   <img
                     src={upiQrImage}
                     alt="Uploaded UPI QR"
-                    className="h-36 w-36 rounded-xl border border-[#D9CDBB] bg-white object-contain p-1.5"
+                    className="h-36 w-36 rounded-xl border border-[#E3D9C8] bg-white object-contain p-1.5"
                   />
                 ) : (
                   <QrCodeImage
@@ -909,17 +909,17 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   />
                 )}
                 <div className="space-y-2 text-center sm:text-left">
-                  <p className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F5EE] px-3 py-1 text-xs font-semibold text-[#5E6B4F]">
+                  <p className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F5EE] px-3 py-1 text-xs font-semibold text-[#2F6B3A]">
                     <Check className="h-3.5 w-3.5" />
                     QR ready automatically
                   </p>
-                  <p className="text-sm text-[#777166]">
+                  <p className="text-sm text-[#5A5348]">
                     We automatically generate a UPI QR code from your UPI ID, or you can upload your bank’s QR below.
                   </p>
                   <button
                     type="button"
                     onClick={() => setShowTestPayModal(true)}
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#85866B] bg-white px-4 text-sm font-semibold text-[#85866B] hover:bg-[#85866B]/5"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-[#1A1714] bg-white px-4 text-sm font-semibold text-[#1A1714] hover:bg-[#1A1714]/5"
                   >
                     <QrCode className="h-4 w-4" />
                     Test: Pay ₹1 to yourself
@@ -941,26 +941,26 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
 
         {/* STEP 4: PRIVACY */}
         {step === 4 && (
-          <section className="space-y-6 rounded-3xl border border-[#D9CDBB] bg-white p-6 shadow-sm sm:p-8">
+          <section className="space-y-6 rounded-3xl border border-[#E3D9C8] bg-white p-6 shadow-sm sm:p-8">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#85866B]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1A1714]">
                 Step 4 of 4
               </p>
-              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#49463E] sm:text-4xl">
+              <h1 className="font-editorial mt-1 text-3xl font-semibold text-[#1A1714] sm:text-4xl">
                 Set your guest privacy
               </h1>
-              <p className="mt-1 text-sm text-[#777166]">
+              <p className="mt-1 text-sm text-[#5A5348]">
                 Everything is private by default. You’ll always see every guest’s name, amount, and personal note on your private dashboard.
               </p>
             </div>
 
             <div className="space-y-4">
-              <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#D9CDBB] bg-[#FAF7F0] p-4">
+              <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] p-4">
                 <div>
-                  <p className="text-base font-semibold text-[#49463E]">
+                  <p className="text-base font-semibold text-[#1A1714]">
                     Let guests see who else has gifted
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#777166]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                     Off by default. When off, no guest names appear on your public page or “Already with us” list.
                   </p>
                 </div>
@@ -968,16 +968,16 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   type="checkbox"
                   checked={showNames}
                   onChange={(e) => setShowNames(e.target.checked)}
-                  className="mt-1 h-5 w-5 accent-[#85866B]"
+                  className="mt-1 h-5 w-5 accent-[#1A1714]"
                 />
               </label>
 
-              <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#D9CDBB] bg-[#FAF7F0] p-4">
+              <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] p-4">
                 <div>
-                  <p className="text-base font-semibold text-[#49463E]">
+                  <p className="text-base font-semibold text-[#1A1714]">
                     Show amounts to other guests
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#777166]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                     Off by default. When off, individual shagun amounts stay private between each guest and you.
                   </p>
                 </div>
@@ -985,16 +985,16 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   type="checkbox"
                   checked={showAmounts}
                   onChange={(e) => setShowAmounts(e.target.checked)}
-                  className="mt-1 h-5 w-5 accent-[#85866B]"
+                  className="mt-1 h-5 w-5 accent-[#1A1714]"
                 />
               </label>
 
-              <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#D9CDBB] bg-[#FAF7F0] p-4">
+              <label className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] p-4">
                 <div>
-                  <p className="text-base font-semibold text-[#49463E]">
+                  <p className="text-base font-semibold text-[#1A1714]">
                     Allow guests to gift without entering a name
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#777166]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                     Optional. Keep off if you always want to know who to thank personally.
                   </p>
                 </div>
@@ -1002,13 +1002,13 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   type="checkbox"
                   checked={allowAnonymous}
                   onChange={(e) => setAllowAnonymous(e.target.checked)}
-                  className="mt-1 h-5 w-5 accent-[#85866B]"
+                  className="mt-1 h-5 w-5 accent-[#1A1714]"
                 />
               </label>
             </div>
 
             <div className="space-y-2 pt-2">
-              <p className="text-sm font-medium text-[#49463E]">
+              <p className="text-sm font-medium text-[#1A1714]">
                 Default language for your guest page
               </p>
               <div className="flex gap-2">
@@ -1017,8 +1017,8 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   onClick={() => setLanguage("en")}
                   className={`min-h-[44px] flex-1 rounded-xl border text-sm font-semibold transition ${
                     language === "en"
-                      ? "border-[#85866B] bg-[#85866B] text-white"
-                      : "border-[#D2C5B1] bg-white text-[#49463E]"
+                      ? "border-[#1A1714] bg-[#1A1714] text-white"
+                      : "border-[#E3D9C8] bg-white text-[#1A1714]"
                   }`}
                 >
                   English
@@ -1028,20 +1028,20 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   onClick={() => setLanguage("hi")}
                   className={`min-h-[44px] flex-1 rounded-xl border text-sm font-semibold transition ${
                     language === "hi"
-                      ? "border-[#85866B] bg-[#85866B] text-white"
-                      : "border-[#D2C5B1] bg-white text-[#49463E]"
+                      ? "border-[#1A1714] bg-[#1A1714] text-white"
+                      : "border-[#E3D9C8] bg-white text-[#1A1714]"
                   }`}
                 >
                   हिंदी (Hindi)
                 </button>
               </div>
-              <p className="text-xs text-[#8A8275]">
+              <p className="text-xs text-[#5A5348]">
                 Guests can always switch between English and Hindi with one tap.
               </p>
             </div>
 
             <div className="flex items-start gap-3 rounded-2xl bg-[#E9F5EE] p-4 text-xs text-[#1E4D38]">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#5E6B4F]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#2F6B3A]" />
               <p>
                 Personal messages from guests are <strong>never</strong> shown publicly — they always stay private on your dashboard.
               </p>
@@ -1055,7 +1055,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
             <button
               type="button"
               onClick={prevStep}
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl border border-[#D2C5B1] bg-white px-5 text-sm font-semibold text-[#49463E] hover:bg-[#EEE7DA]"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl border border-[#E3D9C8] bg-white px-5 text-sm font-semibold text-[#1A1714] hover:bg-[#EFE8DC]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
@@ -1068,7 +1068,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
             <button
               type="button"
               onClick={nextStep}
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl bg-[#85866B] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#696B55]"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-2xl bg-[#1A1714] px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1A1714]"
             >
               Continue
               <ArrowRight className="h-4 w-4" />
@@ -1078,7 +1078,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
               type="button"
               disabled={submitting}
               onClick={handlePublish}
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-[#5E6B4F] px-7 text-base font-semibold text-white shadow-sm transition hover:bg-[#24553F] disabled:opacity-60"
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-[#1A1714] px-7 text-base font-semibold text-white shadow-sm transition hover:bg-[#5C0A1E] disabled:opacity-60"
             >
               <Sparkles className="h-4 w-4" />
               {submitting ? "Creating your page..." : "Create our wedding page"}
@@ -1092,20 +1092,20 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-center shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="font-editorial text-2xl font-semibold text-[#49463E]">
+              <h3 className="font-editorial text-2xl font-semibold text-[#1A1714]">
                 Pay ₹1 to yourself
               </h3>
               <button
                 type="button"
                 onClick={() => setShowTestPayModal(false)}
-                className="rounded-full p-1.5 text-[#8A8275] hover:bg-[#EEE7DA]"
+                className="rounded-full p-1.5 text-[#5A5348] hover:bg-[#EFE8DC]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <p className="mt-1.5 text-sm text-[#777166]">
+            <p className="mt-1.5 text-sm text-[#5A5348]">
               Scan with any UPI app or tap below on your phone to confirm{" "}
-              <strong className="font-mono text-[#49463E]">{upiId}</strong> works before sharing!
+              <strong className="font-mono text-[#1A1714]">{upiId}</strong> works before sharing!
             </p>
             <div className="mt-4 flex justify-center">
               <QrCodeImage value={testPayLink} size={200} alt="Test ₹1 UPI QR" />
@@ -1113,7 +1113,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
             <div className="mt-5 flex flex-col gap-2">
               <a
                 href={testPayLink}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#85866B] px-4 text-sm font-semibold text-white hover:bg-[#696B55]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#1A1714] px-4 text-sm font-semibold text-white hover:bg-[#1A1714]"
               >
                 Open UPI app (₹1)
                 <ExternalLink className="h-4 w-4" />
@@ -1121,7 +1121,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
               <button
                 type="button"
                 onClick={() => setShowTestPayModal(false)}
-                className="min-h-[44px] rounded-xl border border-[#D9CDBB] text-sm font-medium text-[#777166]"
+                className="min-h-[44px] rounded-xl border border-[#E3D9C8] text-sm font-medium text-[#5A5348]"
               >
                 Looks good!
               </button>

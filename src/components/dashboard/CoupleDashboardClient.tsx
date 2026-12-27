@@ -88,21 +88,15 @@ export function CoupleDashboardClient({
 
   return (
     <div className="invite-stage invite-scope dashboard-dark min-h-screen overflow-x-hidden pb-16">
-      {/* Soft photographic stage behind the ledger */}
-      <div className="photo-stage" aria-hidden>
-        <div className="photo-stage-image" />
-        <div className="photo-stage-scrim" />
-      </div>
-      <div className="pointer-events-none fixed inset-0 z-0 bg-[#17140F]/55" aria-hidden />
       <div className="invite-stage-backdrop" aria-hidden />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <Link href="/" className="inline-flex items-center gap-3" title="AreOne home">
-            <span className="font-script text-2xl leading-none text-[#FAF7F0] sm:text-3xl">
+            <span className="font-script text-2xl leading-none text-[#1A1714] sm:text-3xl">
               AreOne
             </span>
-            <span className="border-l border-[#FAF7F0]/25 pl-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#EEE7DA]/80">
+            <span className="border-l border-[#1A1714]/25 pl-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#5A5348]">
               Couple Dashboard
             </span>
           </Link>
@@ -111,7 +105,7 @@ export function CoupleDashboardClient({
             <button
               type="button"
               onClick={() => setShowShareModal(true)}
-              className="btn-olive inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[10px] font-semibold uppercase tracking-[0.14em]"
+              className="btn-olive inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-xs font-semibold uppercase tracking-[0.14em]"
             >
               <Share2 className="h-3.5 w-3.5" />
               Share &amp; QR
@@ -121,7 +115,7 @@ export function CoupleDashboardClient({
               href={`/w/${wedding.slug}?preview=1`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ivory-ghost min-h-[40px] px-4 text-[10px] font-semibold uppercase tracking-[0.14em]"
+              className="btn-ivory-ghost min-h-[40px] px-4 text-xs font-semibold uppercase tracking-[0.14em]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Preview as guest</span>
@@ -130,20 +124,20 @@ export function CoupleDashboardClient({
           </nav>
         </header>
 
-        <div className="mt-9 flex flex-wrap items-end justify-between gap-5 border-b border-[#FAF7F0]/15 pb-7">
+        <div className="mt-9 flex flex-wrap items-end justify-between gap-5 border-b border-[#1A1714]/15 pb-7">
           <div>
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#B7A991]">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#8A6D1F]">
               Your wedding ledger
             </p>
-            <h1 className="mt-3 text-3xl leading-tight text-[#FAF7F0] sm:text-5xl">
+            <h1 className="mt-3 text-3xl leading-tight text-[#1A1714] sm:text-5xl">
               {coupleName}
             </h1>
-            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#EEE7DA]/70">
+            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#5A5348]">
               <span>{formatWeddingDate(wedding.weddingDate, "en")}</span>
-              <span className="h-1 w-1 rounded-full bg-[#B7A991]" />
+              <span className="h-1 w-1 rounded-full bg-[#C9BBA3]" />
               <span>Shagun with meaning</span>
               {wedding.isPaused && (
-                <span className="rounded-full border border-[#D9B98A]/40 bg-[#D9B98A]/10 px-2.5 py-0.5 text-[#D9B98A]">
+                <span className="rounded-full border border-[#D9B98A]/40 bg-[#D9B98A]/10 px-2.5 py-0.5 text-[#8A6D1F]">
                   Paused
                 </span>
               )}
@@ -156,16 +150,16 @@ export function CoupleDashboardClient({
               disabled={togglingPause}
               onClick={handleTogglePause}
               title={wedding.isPaused ? "Resume gifting" : "Pause gifting"}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#FAF7F0]/20 px-3.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#EEE7DA]/70 transition hover:border-[#FAF7F0]/45 hover:text-[#FAF7F0] disabled:opacity-50"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#1A1714]/20 px-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#5A5348] transition hover:border-[#1A1714]/45 hover:text-[#1A1714] disabled:opacity-50"
             >
               {wedding.isPaused ? (
                 <>
-                  <PlayCircle className="h-4 w-4 text-[#A9BC96]" />
+                  <PlayCircle className="h-4 w-4 text-[#2F6B3A]" />
                   <span>Resume</span>
                 </>
               ) : (
                 <>
-                  <PauseCircle className="h-4 w-4 text-[#D9B98A]" />
+                  <PauseCircle className="h-4 w-4 text-[#8A6D1F]" />
                   <span>Pause</span>
                 </>
               )}
@@ -175,7 +169,7 @@ export function CoupleDashboardClient({
               type="button"
               onClick={handleLogout}
               title="Log out"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#EEE7DA]/60 transition hover:text-[#FAF7F0]"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 text-xs font-medium uppercase tracking-[0.14em] text-[#5A5348] transition hover:text-[#1A1714]"
             >
               <LogOut className="h-4 w-4" />
               <span>Log out</span>
@@ -184,41 +178,41 @@ export function CoupleDashboardClient({
         </div>
 
         {/* Ledger summary strip */}
-        <section className="grid grid-cols-1 gap-y-6 border-b border-[#FAF7F0]/15 py-7 sm:grid-cols-3 sm:gap-y-0 sm:divide-x sm:divide-[#FAF7F0]/12">
+        <section className="grid grid-cols-1 gap-y-6 border-b border-[#1A1714]/15 py-7 sm:grid-cols-3 sm:gap-y-0 sm:divide-x sm:divide-[#1A1714]/12">
           <div className="sm:pr-8">
-            <p className="invite-eyebrow text-[#B7A991]">Total received</p>
-            <p className="font-editorial mt-2.5 text-4xl font-light tabular-nums text-[#A9BC96] sm:text-5xl">
+            <p className="invite-eyebrow text-[#8A6D1F]">Total received</p>
+            <p className="font-editorial mt-2.5 text-4xl font-light tabular-nums text-[#2F6B3A] sm:text-5xl">
               {formatINR(summary.totalReceived)}
             </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-[#EEE7DA]/60">
+            <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
               Confirmed in your bank or received in person
             </p>
           </div>
 
           <div className="sm:px-8">
-            <p className="invite-eyebrow text-[#B7A991]">Total pledged</p>
-            <p className="font-editorial mt-2.5 text-4xl font-light tabular-nums text-[#D9B98A] sm:text-5xl">
+            <p className="invite-eyebrow text-[#8A6D1F]">Total pledged</p>
+            <p className="font-editorial mt-2.5 text-4xl font-light tabular-nums text-[#8A6D1F] sm:text-5xl">
               {formatINR(summary.totalPledged)}
             </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-[#EEE7DA]/60">
+            <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
               Awaiting your “Mark as received” confirmation
             </p>
           </div>
 
           <div className="sm:pl-8">
-            <p className="invite-eyebrow text-[#B7A991]">Active gift claims</p>
+            <p className="invite-eyebrow text-[#8A6D1F]">Active gift claims</p>
             <div className="mt-2.5 flex flex-wrap items-baseline gap-2.5">
-              <p className="font-editorial text-4xl font-light tabular-nums text-[#FAF7F0] sm:text-5xl">
+              <p className="font-editorial text-4xl font-light tabular-nums text-[#1A1714] sm:text-5xl">
                 {summary.activeClaimsCount}
               </p>
               {summary.needsReviewCount > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#D9B98A]/35 bg-[#D9B98A]/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#D9B98A]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#D9B98A]/35 bg-[#D9B98A]/10 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#8A6D1F]">
                   <AlertTriangle className="h-3 w-3" />
                   {summary.needsReviewCount} to review
                 </span>
               )}
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-[#EEE7DA]/60">
+            <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
               Across {goals.length} active goals · {receivedGifts.length} already received
             </p>
           </div>
@@ -226,16 +220,16 @@ export function CoupleDashboardClient({
 
         {/* Optional Informational Tip Card (PRD C12 — informational only, no bank referral) */}
         {showJointTip && (
-          <section className="mt-6 flex items-start justify-between gap-4 rounded-[22px] border border-[#FAF7F0]/10 bg-[#FAF7F0]/[0.04] px-5 py-4">
+          <section className="mt-6 flex items-start justify-between gap-4 rounded-[22px] border border-[#1A1714]/10 bg-white px-5 py-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#FAF7F0]/15 bg-[#1E1B18] text-[#B7A991]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#1A1714]/15 bg-white text-[#8A6D1F]">
                 <Landmark className="h-4 w-4" />
               </span>
               <div>
-                <p className="font-editorial text-base text-[#FAF7F0]">
+                <p className="font-editorial text-base text-[#1A1714]">
                   Thinking of a joint account for your goals?
                 </p>
-                <p className="mt-1 text-[11px] leading-relaxed text-[#EEE7DA]/65">
+                <p className="mt-1 text-xs leading-relaxed text-[#5A5348]">
                   Many couples open a simple joint savings account (or dedicate one
                   existing account) just for wedding shagun so honeymoon and home
                   savings stay neatly separated from daily spending. Just a warm tip
@@ -247,7 +241,7 @@ export function CoupleDashboardClient({
               type="button"
               onClick={() => setShowJointTip(false)}
               aria-label="Dismiss tip"
-              className="rounded-full p-1 text-[#EEE7DA]/55 transition hover:text-[#FAF7F0]"
+              className="rounded-full p-1 text-[#5A5348] transition hover:text-[#1A1714]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -256,7 +250,7 @@ export function CoupleDashboardClient({
 
         {/* Ledger tabs */}
         <nav
-          className="mt-7 flex gap-1 overflow-x-auto border-b border-[#FAF7F0]/15"
+          className="no-scrollbar mt-7 flex gap-1 overflow-x-auto border-b border-[#1A1714]/15"
           aria-label="Dashboard sections"
         >
           {(
@@ -312,23 +306,23 @@ export function CoupleDashboardClient({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-2 px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition ${
+                className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-2 px-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition ${
                   active
-                    ? "text-[#FAF7F0]"
-                    : "text-[#EEE7DA]/50 hover:text-[#EEE7DA]/85"
+                    ? "text-[#1A1714]"
+                    : "text-[#5A5348] hover:text-[#5A5348]"
                 }`}
               >
                 <Icon
-                  className={`h-3.5 w-3.5 ${active ? "text-[#B7A991]" : "text-[#EEE7DA]/35"}`}
+                  className={`h-3.5 w-3.5 ${active ? "text-[#8A6D1F]" : "text-[#5A5348]"}`}
                 />
                 <span>{tab.label}</span>
                 {tab.count !== null && (
-                  <span className="font-editorial text-xs italic tabular-nums text-[#B7A991]">
+                  <span className="font-editorial text-xs italic tabular-nums text-[#8A6D1F]">
                     {tab.count}
                   </span>
                 )}
                 {active && (
-                  <span className="absolute inset-x-2.5 -bottom-px h-[2px] bg-[#B7A991]" />
+                  <span className="absolute inset-x-2.5 -bottom-px h-[2px] bg-[#C9BBA3]" />
                 )}
               </button>
             );
@@ -385,9 +379,9 @@ export function CoupleDashboardClient({
         </div>
 
         {/* Sheet signature */}
-        <div className="mt-12 border-t border-[#FAF7F0]/10 pt-6 text-center">
-          <span className="font-script text-2xl text-[#FAF7F0]">AreOne</span>
-          <span className="ml-2 text-sm text-[#B7A991]">««»»</span>
+        <div className="mt-12 border-t border-[#1A1714]/10 pt-6 text-center">
+          <span className="font-script text-2xl text-[#1A1714]">AreOne</span>
+          <span className="ml-2 text-sm text-[#8A6D1F]">««»»</span>
         </div>
       </div>
 

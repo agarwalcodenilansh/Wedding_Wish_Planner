@@ -27,7 +27,7 @@ export function QrCodeImage({
       margin: 2,
       color: {
         dark: "#5C0A1E",
-        light: "#FFF9EE",
+        light: "#FAF7F2",
       },
       errorCorrectionLevel: "M",
     })
@@ -47,7 +47,7 @@ export function QrCodeImage({
     return (
       <div
         style={{ width: size, height: size }}
-        className={`flex items-center justify-center rounded-2xl border border-[#EAE2D6] bg-white text-xs text-[#8C7D72] ${className}`}
+        className={`flex items-center justify-center rounded-2xl border border-[#E3D9C8] bg-white text-xs text-[#5A5348] ${className}`}
       >
         Generating QR…
       </div>
@@ -60,7 +60,7 @@ export function QrCodeImage({
       alt={alt}
       width={size}
       height={size}
-      className={`rounded-2xl border border-[#EAE2D6] bg-white p-2 shadow-sm ${className}`}
+      className={`rounded-2xl border border-[#E3D9C8] bg-white p-2 shadow-sm ${className}`}
     />
   );
 }
@@ -84,7 +84,7 @@ export async function downloadWeddingQrPng(options: {
   if (!ctx) return;
 
   // Background ivory card
-  ctx.fillStyle = "#FFF9EE";
+  ctx.fillStyle = "#FAF7F2";
   ctx.fillRect(0, 0, width, height);
 
   // Subtle decorative border
@@ -108,7 +108,7 @@ export async function downloadWeddingQrPng(options: {
   ctx.fillText(options.coupleName, width / 2, 205);
 
   if (options.weddingDate) {
-    ctx.fillStyle = "#5E5148";
+    ctx.fillStyle = "#5A5348";
     ctx.font = "400 28px system-ui, sans-serif";
     ctx.fillText(options.weddingDate, width / 2, 255);
   }
@@ -119,7 +119,7 @@ export async function downloadWeddingQrPng(options: {
     margin: 2,
     color: {
       dark: "#5C0A1E",
-      light: "#FFF9EE",
+      light: "#FAF7F2",
     },
     errorCorrectionLevel: "H",
   });
@@ -141,16 +141,16 @@ export async function downloadWeddingQrPng(options: {
   ctx.drawImage(qrImg, 190, 320, 520, 520);
 
   // Warm invitation microcopy
-  ctx.fillStyle = "#231B16";
+  ctx.fillStyle = "#1A1714";
   ctx.font = "500 30px Georgia, serif";
   ctx.fillText("Scan to see what we’re dreaming of", width / 2, 925);
 
-  ctx.fillStyle = "#5E5148";
+  ctx.fillStyle = "#5A5348";
   ctx.font = "400 22px system-ui, sans-serif";
   ctx.fillText("No app or login needed · Gifts go directly to the couple", width / 2, 975);
 
   // Clean URL footer
-  ctx.fillStyle = "#8C7D72";
+  ctx.fillStyle = "#5A5348";
   ctx.font = "400 20px system-ui, sans-serif";
   const displayUrl = options.url.replace(/^https?:\/\//, "");
   ctx.fillText(displayUrl.slice(0, 56), width / 2, 1030);

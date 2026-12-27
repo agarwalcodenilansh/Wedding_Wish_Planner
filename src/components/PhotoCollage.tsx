@@ -82,7 +82,7 @@ export function PhotoCollage({
                 }}
                 onFocus={() => setRevealed(photo.src)}
                 onBlur={() => setRevealed((current) => (current === photo.src ? null : current))}
-                className="group block w-full cursor-pointer overflow-hidden rounded-2xl border border-[#FAF7F0]/15 p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B7A991]"
+                className="group block w-full cursor-pointer overflow-hidden rounded-2xl border border-[#FAF7F2]/15 p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C9BBA3]"
               >
                 <img
                   src={photo.src}
