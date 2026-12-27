@@ -292,7 +292,7 @@ export async function POST(
 
     const coupleName = `${wedding.partner1Name} & ${wedding.partner2Name}`;
     const upiLink = buildUpiLink({
-      upiId: wedding.upiId,
+      upiId: wedding.upiId ?? "",
       coupleName,
       amount: createdClaim.claim.amount,
       note: `Wedding gift from ${createdClaim.claim.guestName}`,
@@ -320,7 +320,7 @@ export async function POST(
         payment:
           method === "upi"
             ? {
-                upiId: wedding.upiId,
+                upiId: wedding.upiId ?? "",
                 upiQrImage: wedding.upiQrImage,
                 upiLink,
                 coupleName,

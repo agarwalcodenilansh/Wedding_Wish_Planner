@@ -4,7 +4,8 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { guestEventRsvps, guests, weddingEvents, weddings } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
-import { normalizeIndianPhone, sortWeddingEvents } from "@/lib/format";
+import { sortWeddingEvents } from "@/lib/format";
+import { normalizePhone, phoneErrorMessage } from "@/lib/phone";
 
 const SIDES = new Set(["bride", "groom", "both"]);
 
@@ -119,10 +120,16 @@ export async function POST(
 
     let phone: string | null = null;
     if (body.phone) {
-      phone = normalizeIndianPhone(String(body.phone));
+      // Bare numbers are read only in the explicitly picked country;
+      // +<country code> numbers carry their own. Never silent +91.
+      const country =
+        typeof body.country === "string" && body.country.trim()
+          ? body.country.trim().toUpperCase()
+          : null;
+      phone = normalizePhone(String(body.phone), { defaultCountry: country });
       if (!phone) {
         return NextResponse.json(
-          { error: "Please enter a valid 10-digit Indian phone number." },
+          { error: phoneErrorMessage(country) },
           { status: 400 }
         );
       }
@@ -139,7 +146,7 @@ export async function POST(
       if (existingGuest) {
         return NextResponse.json(
           {
-            error: `Is number par pehle se guest hai: ${existingGuest.name}. Duplicate guest nahi banaya gaya.`,
+            error: `A guest with this number already exists: ${existingGuest.name}. No duplicate was created.`,
             code: "DUPLICATE_GUEST",
             existingGuestId: existingGuest.id,
             existingGuestName: existingGuest.name,
@@ -159,7 +166,7 @@ export async function POST(
         relation: body.relation ? String(body.relation).trim().slice(0, 80) : null,
         groupName: body.groupName ? String(body.groupName).trim().slice(0, 80) : null,
         partySize,
-        diet: body.diet ? String(body.diet).trim().slice(0, 40) : null,
+        diet: body.diet ? String(body.diet).trim().slice(0, 80) : null,
         notes: body.notes ? String(body.notes).trim().slice(0, 400) : null,
         inviteToken: crypto.randomBytes(24).toString("base64url"),
       })

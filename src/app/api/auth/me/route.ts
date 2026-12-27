@@ -17,6 +17,7 @@ export async function GET() {
       couple: {
         id: couple.id,
         phone: couple.phone,
+        email: couple.email,
       },
       wedding: wedding
         ? {

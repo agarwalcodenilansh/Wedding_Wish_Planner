@@ -16,5 +16,6 @@ export default async function CoupleSetupPage() {
     redirect("/couple/dashboard");
   }
 
-  return <CoupleSetupWizard couplePhone={displayPhone(couple.phone)} />;
+  const identity = couple.phone ? displayPhone(couple.phone) : couple.email ?? "";
+  return <CoupleSetupWizard couplePhone={identity} />;
 }

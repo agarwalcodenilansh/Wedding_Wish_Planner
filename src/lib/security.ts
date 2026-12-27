@@ -16,8 +16,8 @@ export function hashSecret(value: string): string {
     .digest("hex");
 }
 
-export function hashOtp(phone: string, code: string): string {
-  return hashSecret(`otp:${phone}:${code}`);
+export function hashOtp(identifier: string, code: string): string {
+  return hashSecret(`otp:${identifier}:${code}`);
 }
 
 export function hashSessionToken(token: string): string {

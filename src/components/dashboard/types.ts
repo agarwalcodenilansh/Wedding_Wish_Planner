@@ -7,7 +7,7 @@ export interface DashboardWedding {
   weddingDate: string;
   story: string;
   coverImage: string | null;
-  upiId: string;
+  upiId: string | null;
   upiQrImage: string | null;
   showNames: boolean;
   showAmounts: boolean;
@@ -106,7 +106,8 @@ export interface DashboardPayload {
   wedding: DashboardWedding;
   couple: {
     id: string;
-    phone: string;
+    phone: string | null;
+    email?: string | null;
   };
   goals: DashboardGoal[];
   claims: DashboardClaim[];
