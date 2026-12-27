@@ -45,7 +45,7 @@ const { rows: [wedding] } = await client.query(
       upi_id, show_names, show_amounts, language, hashtag, venue_name, venue_address, card_template_id)
    VALUES ($1,$2,'Aarav','Diya','2027-02-14',
            'College ki library se shuru hui kahani, ab shaadi tak pahunch gayi hai.',
-           'aaravdiya@okhdfcbank', true, false, 'hi', 'AaravWedsDiya',
+           'areone-demo-do-not-pay@example.invalid', true, false, 'hi', 'AaravWedsDiya',
            'Shree Vatika Lawns', 'MG Road, Jaipur, Rajasthan', 'shaadi-pheras')
    RETURNING id`,
   [couple.id, SLUG]

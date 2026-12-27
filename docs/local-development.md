@@ -48,3 +48,14 @@ Phir browser me: http://localhost:3000
 Seed dobara chalane se demo wedding fresh ho jaati hai (purani demo data
 saaf ho jaata hai). Seed sirf localhost database par chalta hai, galti se
 production par nahi chal sakta.
+
+## Global login + currency (Sprint 3)
+
+- Login: phone with country picker (India +91 default, shown — a bare
+  number is never silently +91) or email code/magic link. In dev the
+  code/link is shown on screen (`OTP_PROVIDER=dev`, `EMAIL_PROVIDER=dev`).
+  Production fails closed (503) until real providers are wired.
+- Setup asks gift currency (INR/USD/GBP/AED/EUR/…) + wedding timezone.
+  UPI is optional; PayPal/payment link and bank details are the global
+  rails. A wedding with none of them still publishes (gift in person).
+- `npm run test:global` — phone/money/cultural unit smoke (37 checks).
