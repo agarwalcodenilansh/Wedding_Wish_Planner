@@ -15,7 +15,7 @@ export function InvitationCardPreview({
   partner2Name,
   dateLabel,
   venueLabel,
-  eyebrow = "॥ शुभ विवाह ॥",
+  eyebrow = "The wedding of",
   className = "",
 }: {
   template: CardTemplate;
@@ -37,7 +37,7 @@ export function InvitationCardPreview({
 
   return (
     <div
-      className={`relative aspect-[3/4] w-full overflow-hidden bg-[#FFF9EE] [container-type:inline-size] ${className}`}
+      className={`relative aspect-[3/4] w-full overflow-hidden bg-[#FAF7F2] [container-type:inline-size] ${className}`}
       role="img"
       aria-label={`${template.name} invitation card for ${partner1Name} and ${partner2Name}`}
     >
