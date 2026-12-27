@@ -1,12 +1,10 @@
 import { NextResponse } from "next/server";
 import { getCouplePrimaryWedding, getSessionCouple } from "@/lib/auth";
-import { ensureDemoSeeded } from "@/lib/seed";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    await ensureDemoSeeded();
     const couple = await getSessionCouple();
     if (!couple) {
       return NextResponse.json({ authenticated: false, couple: null, wedding: null });

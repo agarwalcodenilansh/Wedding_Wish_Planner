@@ -9,7 +9,8 @@ import {
   weddingSongs,
   weddings,
 } from "@/db/schema";
-import { computeGoalProgress, parseWeddingPhotos } from "@/lib/format";
+import { sortWeddingEvents } from "@/lib/format";
+import { publicGoalsView, publicWeddingView } from "@/lib/public-wedding";
 import { ensureDemoSeeded } from "@/lib/seed";
 
 export const dynamic = "force-dynamic";
@@ -65,49 +66,7 @@ export async function GET(
         .orderBy(desc(weddingSongs.votes), desc(weddingSongs.createdAt)),
     ]);
 
-    const visibleGoals = allGoals
-      .filter((g) => g.status !== "hidden" && g.status !== "deleted")
-      .map((goal) => {
-        const goalClaims = allClaims.filter((c) => c.goalId === goal.id);
-        const activeClaims = goalClaims.filter(
-          (c) => c.status === "claimed" || c.status === "received"
-        );
-        const progress = computeGoalProgress(goal, goalClaims);
-
-        // Privacy enforcement (PRD Section 8 & 20.3):
-        // Never expose personal messages. Only expose names/amounts if toggles are enabled.
-        const publicContributors =
-          wedding.showNames || wedding.showAmounts
-            ? activeClaims.map((c) => ({
-                id: c.id,
-                name: wedding.showNames ? c.guestName : null,
-                amount: wedding.showAmounts ? c.amount : null,
-                status: c.status,
-              }))
-            : [];
-
-        return {
-          id: goal.id,
-          title: goal.title,
-          description: goal.description,
-          image: goal.image,
-          type: goal.type,
-          targetAmount: goal.targetAmount,
-          allowOverfund: goal.allowOverfund,
-          sortOrder: goal.sortOrder,
-          receivedAmount: progress.receivedAmount,
-          pledgedAmount: progress.pledgedAmount,
-          totalCommitted: progress.totalCommitted,
-          // Open goal contributor count shown ONLY if couple allows names or amounts (PRD 20.3)
-          publicContributorCount:
-            wedding.showNames || wedding.showAmounts
-              ? progress.activeClaimCount
-              : null,
-          displayStatus: progress.displayStatus,
-          canClaim: !wedding.isPaused && progress.canClaim,
-          contributors: publicContributors,
-        };
-      });
+    const visibleGoals = publicGoalsView(wedding, allGoals, allClaims);
 
     // Already received list: item names only unless couple turns on showNames (PRD Section 8 & 21.8)
     const publicReceivedGifts = allReceived.map((item) => ({
@@ -116,32 +75,13 @@ export async function GET(
       givenBy: wedding.showNames ? item.givenBy : null,
     }));
 
-    // Strict public projection: NO upiId, NO upiQrImage, NO messages, NO couple phone
+    // Strict public projection: NO upiId, NO upiQrImage, NO messages,
+    // NO couple phone, and no amounts at all when showAmounts is off.
     return NextResponse.json({
-      wedding: {
-        slug: wedding.slug,
-        partner1Name: wedding.partner1Name,
-        partner2Name: wedding.partner2Name,
-        weddingDate: wedding.weddingDate,
-        story: wedding.story,
-        coverImage: wedding.coverImage,
-        photos: parseWeddingPhotos(wedding.photos),
-        showNames: wedding.showNames,
-        showAmounts: wedding.showAmounts,
-        allowAnonymous: wedding.allowAnonymous,
-        isPaused: wedding.isPaused,
-        language: wedding.language,
-        hashtag: wedding.hashtag,
-        venueName: wedding.venueName,
-        venueAddress: wedding.venueAddress,
-        spotifyUrl: wedding.spotifyUrl,
-        driveUrl: wedding.driveUrl,
-        showPlaylist: wedding.showPlaylist,
-      cardTemplateId: wedding.cardTemplateId,
-      },
+      wedding: publicWeddingView(wedding),
       goals: visibleGoals,
       receivedGifts: publicReceivedGifts,
-      events: allEvents,
+      events: sortWeddingEvents(allEvents, wedding.weddingDate),
       songs: allSongs,
     });
   } catch (err) {

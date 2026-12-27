@@ -11,12 +11,18 @@ import {
   weddingSongs,
 } from "@/db/schema";
 
+import { DEMO_SLUG, DEMO_UPI_ID } from "@/lib/demo";
+
+export { DEMO_SLUG };
 export const DEMO_PHONE = "+919876543210";
-export const DEMO_SLUG = "priya-and-rohan-x7k2";
 
 let seedPromise: Promise<void> | null = null;
 
 export async function ensureDemoSeeded(): Promise<void> {
+  // Never seed in production: a demo wedding with sample goals must not
+  // appear on a live deployment (and must never collect real money —
+  // claims/payment for the demo slug are blocked in the claims API).
+  if (process.env.NODE_ENV === "production") return;
   if (!seedPromise) {
     seedPromise = runSeed().catch((err) => {
       seedPromise = null;
@@ -45,6 +51,10 @@ async function runSeed(): Promise<void> {
   await db
     .update(weddings)
     .set({
+      // The demo must never show a payable UPI id, even if it was
+      // seeded before this guard existed.
+      upiId: DEMO_UPI_ID,
+      upiQrImage: null,
       hashtag: wedding.hashtag || "PriyaAndRohan",
       venueName: wedding.venueName || "The Tamarind Tree, Bengaluru",
       venueAddress: wedding.venueAddress || "Avalahalli, Kanakapura Road, Bengaluru",
@@ -281,7 +291,7 @@ export async function seedDemoWedding(): Promise<{
         "/images/collage/lakeside-kiss.jpg",
         "/images/collage/first-dance.jpg",
       ]),
-      upiId: "priyarohan.wedding@okhdfcbank",
+      upiId: DEMO_UPI_ID,
       upiQrImage: null,
       showNames: false,
       showAmounts: false,
@@ -398,7 +408,7 @@ export async function seedDemoWedding(): Promise<{
       message: "Bringing this in an envelope at the sangeet — can’t wait to dance!",
       method: "cash",
       status: "claimed",
-      createdAt: daysAgo(2),
+      createdAt: daysAgo(9), // Showcases the "Needs review" badge (7d+).
     },
     {
       weddingId: wedding.id,
@@ -409,7 +419,7 @@ export async function seedDemoWedding(): Promise<{
       message: "Sent via GPay, wishing you endless joy!",
       method: "upi",
       status: "claimed",
-      createdAt: daysAgo(16), // Showcases the 14-day "Needs review" badge!
+      createdAt: daysAgo(16), // Expired 14-day pledge hold: no longer locks the goal.
     },
     {
       weddingId: wedding.id,

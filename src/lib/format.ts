@@ -61,12 +61,49 @@ export function formatRelativeTime(isoOrDate: string | Date): string {
   });
 }
 
+/**
+ * An unpaid pledge ("claimed") only holds its goal for this many days.
+ * After that it is treated as expired everywhere (goal progress, public
+ * page, dashboard totals) so one forgotten/mischievous claim cannot lock
+ * a goal forever. The row is kept: if the money did arrive late, the
+ * couple can still mark it received. Expiry is computed from createdAt,
+ * no background job needed.
+ */
+export const CLAIM_HOLD_DAYS = 14;
+
+export function claimHoldExpiresAt(claim: {
+  createdAt: string | Date;
+}): Date {
+  const created =
+    typeof claim.createdAt === "string" ? new Date(claim.createdAt) : claim.createdAt;
+  return new Date(created.getTime() + CLAIM_HOLD_DAYS * 24 * 60 * 60 * 1000);
+}
+
+export function isClaimExpired(
+  claim: { status: string; createdAt?: string | Date | null },
+  now: number = Date.now()
+): boolean {
+  if (claim.status !== "claimed" || !claim.createdAt) return false;
+  return claimHoldExpiresAt({ createdAt: claim.createdAt }).getTime() <= now;
+}
+
+/** A claim that currently counts toward a goal: received, or a live pledge. */
+export function isActiveClaim(
+  claim: { status: string; createdAt?: string | Date | null },
+  now: number = Date.now()
+): boolean {
+  if (claim.status === "received") return true;
+  if (claim.status === "claimed") return !isClaimExpired(claim, now);
+  return false;
+}
+
 export function isNeedsReview(claim: { status: string; createdAt: string | Date }): boolean {
-  if (claim.status !== "claimed") return false;
+  if (claim.status !== "claimed" || isClaimExpired(claim)) return false;
   const created =
     typeof claim.createdAt === "string" ? new Date(claim.createdAt) : claim.createdAt;
   const ageDays = (Date.now() - created.getTime()) / (1000 * 60 * 60 * 24);
-  return ageDays >= 14;
+  // Flag a week in, while there is still time to chase before expiry.
+  return ageDays >= 7;
 }
 
 export const MAX_WEDDING_PHOTOS = 6;
@@ -152,10 +189,15 @@ export function generateWeddingSlug(partner1: string, partner2: string): string 
 
   const p1 = clean(partner1) || "couple";
   const p2 = clean(partner2) || "wedding";
+  // The slug is the only thing guarding the public page, so the suffix
+  // must not be guessable: 10 crypto-random chars from a 31-char
+  // unambiguous alphabet (~49 bits), not Math.random() x4.
   const chars = "abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = new Uint8Array(10);
+  globalThis.crypto.getRandomValues(bytes);
   let suffix = "";
-  for (let i = 0; i < 4; i++) {
-    suffix += chars[Math.floor(Math.random() * chars.length)];
+  for (const b of bytes) {
+    suffix += chars[b % chars.length];
   }
   return `${p1}-and-${p2}-${suffix}`;
 }
@@ -174,11 +216,11 @@ export interface GoalProgressSummary {
 
 export function computeGoalProgress(
   goal: Pick<Goal, "type" | "targetAmount" | "allowOverfund" | "status">,
-  goalClaims: Array<Pick<Claim, "status" | "amount">>
+  goalClaims: Array<
+    Pick<Claim, "status" | "amount"> & { createdAt?: string | Date | null }
+  >
 ): GoalProgressSummary {
-  const activeClaims = goalClaims.filter(
-    (c) => c.status === "claimed" || c.status === "received"
-  );
+  const activeClaims = goalClaims.filter((c) => isActiveClaim(c));
   const receivedClaims = activeClaims.filter((c) => c.status === "received");
   const pledgedClaims = activeClaims.filter((c) => c.status === "claimed");
 
@@ -236,4 +278,64 @@ export function computeGoalProgress(
     displayStatus: isManuallyFunded ? "funded" : "open",
     canClaim: goal.status === "open",
   };
+}
+
+/**
+ * Strict "YYYY-MM-DD" calendar-date check: rejects free text and
+ * impossible dates (31 Feb must not silently become March).
+ */
+export function isValidCalendarDate(value: string | null | undefined): boolean {
+  if (!value) return false;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!m) return false;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return (
+    d.getUTCFullYear() === year &&
+    d.getUTCMonth() === month - 1 &&
+    d.getUTCDate() === day
+  );
+}
+
+/** Today as YYYY-MM-DD in UTC; a date is "past" only if before today. */
+export function todayCalendarDate(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10);
+}
+
+export function isPastCalendarDate(value: string, now: Date = new Date()): boolean {
+  return isValidCalendarDate(value) && value.trim() < todayCalendarDate(now);
+}
+
+/** "HH:MM" 24-hour clock check for event times. */
+export function isValidEventTime(value: string | null | undefined): boolean {
+  if (!value) return false;
+  const m = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+  if (!m) return false;
+  return Number(m[1]) <= 23 && Number(m[2]) <= 59;
+}
+
+/**
+ * Chronological event order: by date (undated events belong to the
+ * wedding day), then time, then the couple's manual sort order.
+ * Multi-day functions must never render out of order.
+ */
+export function sortWeddingEvents<
+  T extends { eventDate?: string | null; time: string; sortOrder?: number }
+>(events: T[], weddingDate?: string | null): T[] {
+  const dateKey = (e: T) =>
+    e.eventDate && isValidCalendarDate(e.eventDate)
+      ? e.eventDate
+      : weddingDate && isValidCalendarDate(weddingDate)
+        ? weddingDate
+        : "9999-12-31";
+  return [...events].sort((a, b) => {
+    const byDate = dateKey(a).localeCompare(dateKey(b));
+    if (byDate !== 0) return byDate;
+    const byTime = a.time.localeCompare(b.time);
+    if (byTime !== 0) return byTime;
+    return (a.sortOrder ?? 0) - (b.sortOrder ?? 0);
+  });
 }

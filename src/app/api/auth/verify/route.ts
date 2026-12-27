@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
-import { and, desc, eq, gt } from "drizzle-orm";
+import { and, desc, eq, gt, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { couples, otpCodes } from "@/db/schema";
 import { normalizeIndianPhone } from "@/lib/format";
 import { createSession, getCouplePrimaryWedding } from "@/lib/auth";
-import { ensureDemoSeeded } from "@/lib/seed";
-import { hashOtp } from "@/lib/security";
+import { hashOtp, safeEqualHex } from "@/lib/security";
+
+/** Wrong guesses allowed against one code before it is invalidated. */
+const MAX_OTP_ATTEMPTS = 5;
 
 export async function POST(request: Request) {
   try {
-    await ensureDemoSeeded();
     const body = await request.json().catch(() => ({}));
     const normalized = normalizeIndianPhone(String(body.phone ?? ""));
     const otp = String(body.otp ?? "").trim();
@@ -29,13 +30,14 @@ export async function POST(request: Request) {
     }
 
     const now = new Date();
-    const matching = await db
+    // Only the latest live code can verify: requesting a new OTP
+    // invalidates older ones, and expiry is enforced here.
+    const [live] = await db
       .select()
       .from(otpCodes)
       .where(
         and(
           eq(otpCodes.phone, normalized),
-          eq(otpCodes.code, hashOtp(normalized, otp)),
           eq(otpCodes.used, false),
           gt(otpCodes.expiresAt, now)
         )
@@ -43,17 +45,56 @@ export async function POST(request: Request) {
       .orderBy(desc(otpCodes.createdAt))
       .limit(1);
 
-    if (matching.length === 0) {
+    if (!live) {
       return NextResponse.json(
-        { error: "That OTP is incorrect or has expired. Please try again." },
+        { error: "That OTP is incorrect or has expired. Please request a new one." },
         { status: 400 }
       );
     }
 
+    if (live.attempts >= MAX_OTP_ATTEMPTS) {
+      await db
+        .update(otpCodes)
+        .set({ used: true })
+        .where(eq(otpCodes.id, live.id));
+      return NextResponse.json(
+        { error: "Too many wrong attempts. Please request a new OTP." },
+        { status: 429 }
+      );
+    }
+
+    if (!safeEqualHex(live.code, hashOtp(normalized, otp))) {
+      // Count the guess atomically; the cap-th failure kills the code.
+      const [updated] = await db
+        .update(otpCodes)
+        .set({ attempts: sql`${otpCodes.attempts} + 1` })
+        .where(eq(otpCodes.id, live.id))
+        .returning({ attempts: otpCodes.attempts });
+      const attempts = updated?.attempts ?? live.attempts + 1;
+      if (attempts >= MAX_OTP_ATTEMPTS) {
+        await db
+          .update(otpCodes)
+          .set({ used: true })
+          .where(eq(otpCodes.id, live.id));
+        return NextResponse.json(
+          { error: "Too many wrong attempts. Please request a new OTP." },
+          { status: 429 }
+        );
+      }
+      return NextResponse.json(
+        {
+          error: "That OTP is incorrect or has expired. Please try again.",
+          attemptsRemaining: MAX_OTP_ATTEMPTS - attempts,
+        },
+        { status: 400 }
+      );
+    }
+
+    // Success: burn this code and any other outstanding ones.
     await db
       .update(otpCodes)
       .set({ used: true })
-      .where(eq(otpCodes.id, matching[0].id));
+      .where(and(eq(otpCodes.phone, normalized), eq(otpCodes.used, false)));
 
     let coupleRows = await db
       .select()

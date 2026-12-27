@@ -10,11 +10,8 @@ import {
   weddingSongs,
   weddings,
 } from "@/db/schema";
-import {
-  computeGoalProgress,
-  formatWeddingDate,
-  parseWeddingPhotos,
-} from "@/lib/format";
+import { formatWeddingDate, sortWeddingEvents } from "@/lib/format";
+import { publicGoalsView, publicWeddingView } from "@/lib/public-wedding";
 import { resolveCardTemplate } from "@/lib/card-templates";
 import { ensureDemoSeeded } from "@/lib/seed";
 import {
@@ -117,72 +114,14 @@ export default async function GuestWeddingPage({
   ]);
 
   const payload: PublicWeddingPayload = {
-    wedding: {
-      slug: wedding.slug,
-      partner1Name: wedding.partner1Name,
-      partner2Name: wedding.partner2Name,
-      weddingDate: wedding.weddingDate,
-      story: wedding.story,
-      coverImage: wedding.coverImage,
-      photos: parseWeddingPhotos(wedding.photos),
-      showNames: wedding.showNames,
-      showAmounts: wedding.showAmounts,
-      allowAnonymous: wedding.allowAnonymous,
-      isPaused: wedding.isPaused,
-      language: wedding.language,
-      hashtag: wedding.hashtag,
-      venueName: wedding.venueName,
-      venueAddress: wedding.venueAddress,
-      spotifyUrl: wedding.spotifyUrl,
-      driveUrl: wedding.driveUrl,
-      showPlaylist: wedding.showPlaylist,
-      cardTemplateId: wedding.cardTemplateId,
-    },
-    goals: allGoals
-      .filter((g) => g.status !== "hidden" && g.status !== "deleted")
-      .map((goal) => {
-        const goalClaims = allClaims.filter((c) => c.goalId === goal.id);
-        const activeClaims = goalClaims.filter(
-          (c) => c.status === "claimed" || c.status === "received"
-        );
-        const progress = computeGoalProgress(goal, goalClaims);
-
-        const publicContributors =
-          wedding.showNames || wedding.showAmounts
-            ? activeClaims.map((c) => ({
-                id: c.id,
-                name: wedding.showNames ? c.guestName : null,
-                amount: wedding.showAmounts ? c.amount : null,
-                status: c.status,
-              }))
-            : [];
-
-        return {
-          id: goal.id,
-          title: goal.title,
-          description: goal.description,
-          image: goal.image,
-          type: goal.type,
-          targetAmount: goal.targetAmount,
-          allowOverfund: goal.allowOverfund,
-          receivedAmount: progress.receivedAmount,
-          pledgedAmount: progress.pledgedAmount,
-          totalCommitted: progress.totalCommitted,
-          publicContributorCount:
-            wedding.showNames || wedding.showAmounts
-              ? progress.activeClaimCount
-              : null,
-          displayStatus: progress.displayStatus,
-          canClaim: !wedding.isPaused && progress.canClaim,
-          contributors: publicContributors,
-        };
-      }),
+    wedding: publicWeddingView(wedding),
+    goals: publicGoalsView(wedding, allGoals, allClaims),
     receivedGifts: allReceived.map((item) => ({
       id: item.id,
       itemName: item.itemName,
       givenBy: wedding.showNames ? item.givenBy : null,
     })),
-    events: allEvents,
+    events: sortWeddingEvents(allEvents, wedding.weddingDate),
     songs: allSongs,
   };
 

@@ -25,9 +25,10 @@ export interface PublicGoal {
   type: string;
   targetAmount: number | null;
   allowOverfund: boolean;
-  receivedAmount: number;
-  pledgedAmount: number;
-  totalCommitted: number;
+  // Null when the couple hid amounts: totals never leave the server.
+  receivedAmount: number | null;
+  pledgedAmount: number | null;
+  totalCommitted: number | null;
   publicContributorCount: number | null;
   displayStatus: "open" | "partly_funded" | "claimed" | "funded";
   canClaim: boolean;
@@ -81,6 +82,13 @@ export function GuestClaimSheet({
   const [submittedAmount, setSubmittedAmount] = useState<number | null>(null);
   const [submittedMethod, setSubmittedMethod] = useState<"upi" | "cash">("upi");
   const [copied, setCopied] = useState(false);
+  // One idempotency key per sheet opening: double-taps/retries replay
+  // the same claim instead of double-pledging.
+  const [idempotencyKey, setIdempotencyKey] = useState<string>("");
+  const [claimId, setClaimId] = useState<string | null>(null);
+  const [cancelToken, setCancelToken] = useState<string | null>(null);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelled, setCancelled] = useState(false);
   const isMobileDevice = useSyncExternalStore(
     () => () => {},
     () =>
@@ -98,6 +106,10 @@ export function GuestClaimSheet({
     setError(null);
     setPaymentData(null);
     setCopied(false);
+    setIdempotencyKey(crypto.randomUUID());
+    setClaimId(null);
+    setCancelToken(null);
+    setCancelled(false);
     // Pre-suggest a warm amount for contribution/open goals, empty for item goals
     setAmount(goal.type === "item" ? "" : "2100");
     setMethod(goal.type === "item" ? "cash" : "upi");
@@ -144,6 +156,7 @@ export function GuestClaimSheet({
           amount: numericAmount,
           message: message.trim(),
           method,
+          idempotencyKey: idempotencyKey || undefined,
         }),
       });
 
@@ -160,6 +173,8 @@ export function GuestClaimSheet({
         return;
       }
 
+      setClaimId(data.claim?.id ?? null);
+      setCancelToken(data.cancelToken ?? null);
       setSubmittedName(data.claim?.guestName || trimmedName || t.aFriend);
       setSubmittedAmount(data.claim?.amount ?? numericAmount);
       setSubmittedMethod(method);
@@ -175,6 +190,43 @@ export function GuestClaimSheet({
       setError(t.errorGeneric);
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleCancelPledge() {
+    if (!claimId || !cancelToken || cancelling) return;
+    if (
+      !window.confirm(
+        lang === "hi"
+          ? "Apna vaada radd karein? Ye goal dusre mehmaanon ke liye phir se khul jayega."
+          : "Cancel this pledge? The goal will open up again for other guests."
+      )
+    ) {
+      return;
+    }
+    setCancelling(true);
+    try {
+      const res = await fetch(
+        `/api/w/${encodeURIComponent(slug)}/claims/${encodeURIComponent(claimId)}/cancel`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cancelToken }),
+        }
+      );
+      if (res.ok) {
+        setCancelled(true);
+        setPaymentData(null);
+        setStep("thankyou");
+        await onClaimSuccess();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || t.errorGeneric);
+      }
+    } catch {
+      setError(t.errorGeneric);
+    } finally {
+      setCancelling(false);
     }
   }
 
@@ -511,6 +563,19 @@ export function GuestClaimSheet({
               </p>
             )}
 
+            {cancelToken && (
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={handleCancelPledge}
+                className="min-h-[44px] w-full rounded-2xl px-6 text-sm font-medium text-[#8C7D72] underline-offset-4 hover:underline disabled:opacity-60"
+              >
+                {lang === "hi"
+                  ? "Mann badal gaya? Vaada radd karein"
+                  : "Changed your mind? Cancel this pledge"}
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setStep("thankyou")}
@@ -539,10 +604,21 @@ export function GuestClaimSheet({
                 </p>
               )}
               <p className="mx-auto max-w-sm text-base leading-relaxed text-[#5E5148]">
-                {submittedMethod === "cash"
-                  ? t.thankYouCashBody(coupleName)
-                  : t.thankYouBody(coupleName)}
+                {cancelled
+                  ? lang === "hi"
+                    ? "Aapka vaada radd ho gaya hai. Koi baat nahi — aapki upasthiti hi sabse bada uphaar hai."
+                    : "Your pledge has been cancelled. No worries — your presence is the greatest gift."
+                  : submittedMethod === "cash"
+                    ? t.thankYouCashBody(coupleName)
+                    : t.thankYouBody(coupleName)}
               </p>
+              {!cancelled && (
+                <p className="mx-auto max-w-sm text-xs leading-relaxed text-[#8C7D72]">
+                  {lang === "hi"
+                    ? "Agar 14 din me uphaar nahi pahuncha, to ye vaada apne aap khatm ho jayega aur goal dusron ke liye khul jayega."
+                    : "If the gift doesn't arrive within 14 days, this pledge expires on its own and the goal reopens for others."}
+                </p>
+              )}
             </div>
 
             <button
@@ -552,6 +628,18 @@ export function GuestClaimSheet({
             >
               {t.backToPageBtn}
             </button>
+            {!cancelled && cancelToken && (
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={handleCancelPledge}
+                className="min-h-[44px] w-full rounded-2xl px-6 text-sm font-medium text-[#8C7D72] underline-offset-4 hover:underline disabled:opacity-60"
+              >
+                {lang === "hi"
+                  ? "Mann badal gaya? Vaada radd karein"
+                  : "Changed your mind? Cancel this pledge"}
+              </button>
+            )}
           </div>
         )}
       </div>

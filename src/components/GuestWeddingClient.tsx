@@ -62,6 +62,7 @@ export interface PublicWeddingPayload {
     driveUrl?: string | null;
     showPlaylist: boolean;
     cardTemplateId?: string | null;
+    isDemo?: boolean;
   };
   goals: PublicGoal[];
   receivedGifts: Array<{
@@ -344,6 +345,14 @@ export function GuestWeddingClient({
           >
             Back to dashboard →
           </Link>
+        </div>
+      )}
+
+      {/* Demo wedding: clearly labelled, gifting/payment disabled */}
+      {wedding.isDemo && (
+        <div className="relative z-30 border-b border-[#C9A227]/50 bg-[#420615] px-4 py-2.5 text-center text-xs font-semibold text-[#F6E7C1]">
+          Demo wedding — this is a sample page. Gifting and payment are
+          disabled here; no real money can be sent.
         </div>
       )}
 
@@ -883,10 +892,14 @@ export function GuestWeddingClient({
                 !goal.allowOverfund;
 
               const target = goal.targetAmount ?? 0;
+              const amountsVisible =
+                goal.receivedAmount !== null && goal.pledgedAmount !== null;
               const receivedPct =
-                target > 0 ? Math.min(100, (goal.receivedAmount / target) * 100) : 0;
+                target > 0 && goal.receivedAmount !== null
+                  ? Math.min(100, (goal.receivedAmount / target) * 100)
+                  : 0;
               const pledgedPct =
-                target > 0
+                target > 0 && goal.pledgedAmount !== null
                   ? Math.min(100 - receivedPct, (goal.pledgedAmount / target) * 100)
                   : 0;
 
@@ -927,39 +940,47 @@ export function GuestWeddingClient({
                       </p>
                     )}
 
-                    {/* Contribution Progress */}
+                    {/* Contribution Progress — amounts only if the couple
+                        opted to show them; otherwise just the target. */}
                     {goal.type === "contribution" && target > 0 && (
                       <div className="mt-4 space-y-2 rounded-2xl bg-[#EEE7DA]/50 p-3.5 border border-[#B7A991]/25">
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#EEE7DA]">
-                          <div className="flex h-full w-full">
-                            <div
-                              style={{ width: `${receivedPct}%` }}
-                              className="h-full bg-[#85866B] transition-all duration-500"
-                            />
-                            <div
-                              style={{ width: `${pledgedPct}%` }}
-                              className="h-full bg-[#B7A991] transition-all duration-500"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
-                            <span className="inline-flex items-center gap-1.5 font-semibold text-[#49463E]">
-                              <span className="h-2 w-2 rounded-full bg-[#85866B]" />
-                              {formatINR(goal.receivedAmount)} {t.receivedLabel}
-                            </span>
-                            {goal.pledgedAmount > 0 && (
-                              <span className="inline-flex items-center gap-1.5 text-[#777166]">
-                                <span className="h-2 w-2 rounded-full bg-[#B7A991]" />
-                                {formatINR(goal.pledgedAmount)} {t.pledgedLabel}
+                        {amountsVisible ? (
+                          <>
+                            <div className="h-2 w-full overflow-hidden rounded-full bg-[#EEE7DA]">
+                              <div className="flex h-full w-full">
+                                <div
+                                  style={{ width: `${receivedPct}%` }}
+                                  className="h-full bg-[#85866B] transition-all duration-500"
+                                />
+                                <div
+                                  style={{ width: `${pledgedPct}%` }}
+                                  className="h-full bg-[#B7A991] transition-all duration-500"
+                                />
+                              </div>
+                            </div>
+                            <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums">
+                                <span className="inline-flex items-center gap-1.5 font-semibold text-[#49463E]">
+                                  <span className="h-2 w-2 rounded-full bg-[#85866B]" />
+                                  {formatINR(goal.receivedAmount ?? 0)} {t.receivedLabel}
+                                </span>
+                                {(goal.pledgedAmount ?? 0) > 0 && (
+                                  <span className="inline-flex items-center gap-1.5 text-[#777166]">
+                                    <span className="h-2 w-2 rounded-full bg-[#B7A991]" />
+                                    {formatINR(goal.pledgedAmount ?? 0)} {t.pledgedLabel}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="font-semibold tabular-nums text-[#85866B]">
+                                {t.ofTarget} {formatINR(target)}
                               </span>
-                            )}
-                          </div>
-                          <span className="font-semibold tabular-nums text-[#85866B]">
+                            </div>
+                          </>
+                        ) : (
+                          <p className="text-xs font-semibold tabular-nums text-[#85866B]">
                             {t.ofTarget} {formatINR(target)}
-                          </span>
-                        </div>
+                          </p>
+                        )}
                       </div>
                     )}
 
@@ -1017,7 +1038,11 @@ export function GuestWeddingClient({
                           disabled
                           className="min-h-[46px] w-full cursor-not-allowed rounded-full border border-[#B7A991]/40 bg-[#EEE7DA] text-xs font-semibold uppercase tracking-wider text-[#777166]"
                         >
-                          {wedding.isPaused ? t.pausedTitle : t.goalFundedButton}
+                          {wedding.isDemo
+                            ? "Demo — gifting disabled"
+                            : wedding.isPaused
+                              ? t.pausedTitle
+                              : t.goalFundedButton}
                         </button>
                       ) : (
                         <button

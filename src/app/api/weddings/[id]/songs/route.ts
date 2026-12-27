@@ -2,14 +2,21 @@ import { NextResponse } from "next/server";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { weddingSongs } from "@/db/schema";
-import { getSessionCouple } from "@/lib/auth";
+import { getOwnedWedding, getSessionCouple } from "@/lib/auth";
 
 export async function GET(
   _request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const couple = await getSessionCouple();
+    if (!couple) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { id } = await context.params;
+    if (!(await getOwnedWedding(id, couple.id))) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const songs = await db
       .select()
       .from(weddingSongs)
@@ -26,7 +33,14 @@ export async function POST(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const couple = await getSessionCouple();
+    if (!couple) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { id } = await context.params;
+    if (!(await getOwnedWedding(id, couple.id))) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const body = await request.json().catch(() => ({}));
     const { songId, action } = body;
 
@@ -48,8 +62,8 @@ export async function POST(
       .insert(weddingSongs)
       .values({
         weddingId: id,
-        title: String(body.title).trim(),
-        artist: String(body.artist).trim(),
+        title: String(body.title).trim().slice(0, 100),
+        artist: String(body.artist).trim().slice(0, 100),
         requestedBy: body.requestedBy ? String(body.requestedBy).trim() : "Couple",
         votes: 1,
       })
@@ -71,6 +85,9 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await context.params;
+    if (!(await getOwnedWedding(id, couple.id))) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const { searchParams } = new URL(request.url);
     const songId = searchParams.get("songId");
     if (!songId) {

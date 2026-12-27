@@ -23,6 +23,8 @@ export const otpCodes = pgTable(
     code: text("code").notNull(),
     expiresAt: timestamp("expires_at").notNull(),
     used: boolean("used").default(false).notNull(),
+    // Failed verify attempts against this code; invalidated at the cap.
+    attempts: integer("attempts").default(0).notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
   (table) => [index("otp_codes_phone_idx").on(table.phone)]
@@ -118,12 +120,19 @@ export const claims = pgTable(
     method: text("method").notNull(), // 'upi' | 'cash'
     status: text("status").default("claimed").notNull(), // 'claimed' | 'received' | 'cancelled'
     guestIp: text("guest_ip"),
+    // Hash of the one-time token handed to the guest at claim time so
+    // they (and only they) can cancel their own unpaid pledge.
+    cancelTokenHash: text("cancel_token_hash"),
+    // Client-generated key: a retried/double-tapped submit returns the
+    // original claim instead of creating a duplicate.
+    idempotencyKey: text("idempotency_key"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     confirmedAt: timestamp("confirmed_at"),
   },
   (table) => [
     index("claims_wedding_idx").on(table.weddingId),
     index("claims_goal_idx").on(table.goalId),
+    uniqueIndex("claims_idempotency_key_idx").on(table.idempotencyKey),
   ]
 );
 

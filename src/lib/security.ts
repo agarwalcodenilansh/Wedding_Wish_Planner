@@ -23,3 +23,15 @@ export function hashOtp(phone: string, code: string): string {
 export function hashSessionToken(token: string): string {
   return hashSecret(`session:${token}`);
 }
+
+export function hashClaimCancelToken(token: string): string {
+  return hashSecret(`claim-cancel:${token}`);
+}
+
+/** Constant-time comparison of two hex digests. */
+export function safeEqualHex(a: string, b: string): boolean {
+  const ba = Buffer.from(a, "hex");
+  const bb = Buffer.from(b, "hex");
+  if (ba.length === 0 || ba.length !== bb.length) return false;
+  return crypto.timingSafeEqual(ba, bb);
+}

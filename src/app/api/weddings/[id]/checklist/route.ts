@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { weddingChecklist, weddings } from "@/db/schema";
-import { getSessionCouple } from "@/lib/auth";
+import { weddingChecklist } from "@/db/schema";
+import { getOwnedWedding, getSessionCouple } from "@/lib/auth";
 
 export async function GET(
   _request: Request,
@@ -14,6 +14,9 @@ export async function GET(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await context.params;
+    if (!(await getOwnedWedding(id, couple.id))) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const items = await db
       .select()
       .from(weddingChecklist)
@@ -35,6 +38,9 @@ export async function POST(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await context.params;
+    if (!(await getOwnedWedding(id, couple.id))) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const body = await request.json().catch(() => ({}));
     if (!body.title) {
       return NextResponse.json({ error: "Title is required" }, { status: 400 });
@@ -44,8 +50,8 @@ export async function POST(
       .insert(weddingChecklist)
       .values({
         weddingId: id,
-        title: String(body.title).trim(),
-        category: body.category ? String(body.category).trim() : "general",
+        title: String(body.title).trim().slice(0, 160),
+        category: body.category ? String(body.category).trim().slice(0, 40) : "general",
         dueDate: body.dueDate ? String(body.dueDate).trim() : null,
         completed: false,
       })
@@ -67,6 +73,9 @@ export async function PATCH(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await context.params;
+    if (!(await getOwnedWedding(id, couple.id))) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const body = await request.json().catch(() => ({}));
     const { itemId, completed, title } = body;
 
@@ -76,7 +85,12 @@ export async function PATCH(
 
     const updates: Partial<typeof weddingChecklist.$inferInsert> = {};
     if (typeof completed === "boolean") updates.completed = completed;
-    if (typeof title === "string") updates.title = title.trim();
+    if (typeof title === "string" && title.trim()) {
+      updates.title = title.trim().slice(0, 160);
+    }
+    if (Object.keys(updates).length === 0) {
+      return NextResponse.json({ error: "Nothing to update" }, { status: 400 });
+    }
 
     const [updated] = await db
       .update(weddingChecklist)
@@ -102,6 +116,9 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await context.params;
+    if (!(await getOwnedWedding(id, couple.id))) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const { searchParams } = new URL(request.url);
     const itemId = searchParams.get("itemId");
     if (!itemId) {

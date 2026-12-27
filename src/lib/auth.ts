@@ -67,3 +67,26 @@ export async function getCouplePrimaryWedding(coupleId: string) {
     .limit(1);
   return rows[0] ?? null;
 }
+
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isUuid(value: string | null | undefined): value is string {
+  return typeof value === "string" && UUID_RE.test(value);
+}
+
+/**
+ * The wedding with this id IF it belongs to the signed-in couple,
+ * else null. Every /api/weddings/[id]/... route must gate on this
+ * (auth alone is not ownership — that was the checklist/songs IDOR).
+ * A malformed id is "not found", not a 500 from the uuid cast.
+ */
+export async function getOwnedWedding(id: string, coupleId: string) {
+  if (!isUuid(id)) return null;
+  const rows = await db
+    .select()
+    .from(weddings)
+    .where(and(eq(weddings.id, id), eq(weddings.coupleId, coupleId)))
+    .limit(1);
+  return rows[0] ?? null;
+}
