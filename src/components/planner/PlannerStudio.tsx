@@ -24,7 +24,8 @@ import {
   Utensils,
   X,
 } from "lucide-react";
-import { formatINR, formatWeddingDate, MAX_WEDDING_PHOTOS } from "@/lib/format";
+import { formatWeddingDate, MAX_WEDDING_PHOTOS } from "@/lib/format";
+import { formatMoney } from "@/lib/money";
 import { compressFileToDataUrl } from "@/components/ImagePicker";
 
 export interface StudioEvent {
@@ -67,6 +68,8 @@ export interface StudioWedding {
   driveUrl: string | null;
   showPlaylist: boolean;
   cardTemplateId?: string | null;
+  currency?: string;
+  timezone?: string;
 }
 
 const inputClass =
@@ -1234,7 +1237,7 @@ export function PlannerStudio({
                             </p>
                             {goal.type === "contribution" && goal.targetAmount ? (
                               <p className="mt-1 text-xs tabular-nums text-[#5A5348]">
-                                {formatINR(goal.targetAmount)} goal
+                                {formatMoney(goal.targetAmount, wedding.currency ?? "INR")} goal
                               </p>
                             ) : null}
                           </div>

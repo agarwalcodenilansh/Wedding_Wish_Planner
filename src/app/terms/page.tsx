@@ -13,7 +13,7 @@ const SECTIONS = [
   },
   {
     title: "Gifts and money",
-    body: "Gifts go from the guest directly to the couple's UPI ID. AreOne holds no money, takes a 0% cut, and is not a party to any payment. Money sent to a wrongly entered UPI ID cannot be recovered by us — please check the ID carefully (that is why setup offers a ₹1 test).",
+    body: "Gifts go from the guest directly to the couple — by UPI, payment link or bank transfer, whichever the couple set up. AreOne holds no money, takes a 0% cut, and is not a party to any payment. Money sent to wrongly entered payment details cannot be recovered by us — please check them carefully (that is why setup offers a ₹1 UPI test).",
   },
   {
     title: "Your responsibilities",

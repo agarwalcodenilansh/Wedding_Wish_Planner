@@ -12,6 +12,8 @@ import {
   X,
 } from "lucide-react";
 import { buildUpiLink, isValidUpiId } from "@/lib/format";
+import { CURRENCIES, isValidPaymentLink } from "@/lib/money";
+import { TIMEZONES } from "@/lib/cultural";
 import { IMAGE_PRESETS } from "@/lib/templates";
 import { ImagePicker } from "@/components/ImagePicker";
 import { QrCodeImage } from "@/components/QrCodeCanvas";
@@ -41,8 +43,12 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
   const [weddingDate, setWeddingDate] = useState(wedding.weddingDate);
   const [story, setStory] = useState(wedding.story);
   const [coverImage, setCoverImage] = useState<string | null>(wedding.coverImage);
-  const [upiId, setUpiId] = useState(wedding.upiId);
+  const [currency, setCurrency] = useState(wedding.currency ?? "INR");
+  const [timezone, setTimezone] = useState(wedding.timezone ?? "Asia/Kolkata");
+  const [upiId, setUpiId] = useState(wedding.upiId ?? "");
   const [upiQrImage, setUpiQrImage] = useState<string | null>(wedding.upiQrImage);
+  const [paymentLink, setPaymentLink] = useState(wedding.paymentLink ?? "");
+  const [bankDetails, setBankDetails] = useState(wedding.bankDetails ?? "");
 
   const [savingPrivacy, setSavingPrivacy] = useState(false);
   const [savingDetails, setSavingDetails] = useState(false);
@@ -101,8 +107,12 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
 
   async function handleSaveDetails(e: React.FormEvent) {
     e.preventDefault();
-    if (!isValidUpiId(upiId)) {
-      setError("Please enter a valid UPI ID (e.g., name@okhdfcbank).");
+    if (upiId.trim() && !isValidUpiId(upiId)) {
+      setError("That UPI ID doesn't look right (e.g., name@okhdfcbank) — fix it or leave it blank.");
+      return;
+    }
+    if (paymentLink.trim() && !isValidPaymentLink(paymentLink)) {
+      setError("Please paste a full payment link starting with https://, or leave it blank.");
       return;
     }
     await patchWedding(
@@ -112,10 +122,18 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
         weddingDate,
         story,
         coverImage,
-        upiId,
-        upiQrImage,
+        currency,
+        timezone,
+        upiId: upiId.trim() || null,
+        // Changing the UPI ID clears the old QR server-side; send the
+        // QR only when the ID is unchanged or a new QR was uploaded.
+        ...(upiId.trim() === (wedding.upiId ?? "") || upiQrImage !== wedding.upiQrImage
+          ? { upiQrImage: upiId.trim() ? upiQrImage : null }
+          : {}),
+        paymentLink: paymentLink.trim() || null,
+        bankDetails: bankDetails.trim() || null,
       },
-      "Wedding page & UPI details saved.",
+      "Wedding page & payment details saved.",
       "details"
     );
   }
@@ -301,7 +319,7 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
         className="space-y-5 rounded-3xl border border-[#1A1714]/12 bg-white p-5 sm:p-7"
       >
         <h2 className="font-editorial text-2xl font-semibold text-[#1A1714]">
-          Page details & UPI account
+          Page details & payment methods
         </h2>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -341,6 +359,37 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
           />
         </div>
 
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-1">
+            <label className="block text-xs font-semibold text-[#1A1714]">Gift currency</label>
+            <select
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              className="min-h-[46px] w-full rounded-xl border border-[#1A1714]/15 bg-white px-3.5 text-sm"
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.code} — {c.name} ({c.symbol})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label className="block text-xs font-semibold text-[#1A1714]">Wedding timezone</label>
+            <select
+              value={timezone}
+              onChange={(e) => setTimezone(e.target.value)}
+              className="min-h-[46px] w-full rounded-xl border border-[#1A1714]/15 bg-white px-3.5 text-sm"
+            >
+              {TIMEZONES.map((tz) => (
+                <option key={tz.value} value={tz.value}>
+                  {tz.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
         <div className="space-y-1">
           <div className="flex justify-between text-xs">
             <label className="font-semibold text-[#1A1714]">Short story</label>
@@ -366,7 +415,7 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
         <div className="border-t border-[#1A1714]/10 pt-5">
           <div className="space-y-2">
             <label className="block text-xs font-semibold text-[#1A1714]">
-              Your UPI ID (shown to guests only after claiming a goal)
+              UPI ID — optional, India (shown to guests only after claiming a goal)
             </label>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
@@ -402,12 +451,43 @@ export function SettingsTab({ wedding, onRefresh }: SettingsTabProps) {
           </div>
         </div>
 
+        <div className="space-y-4 border-t border-[#1A1714]/10 pt-5">
+          <div className="space-y-1">
+            <label className="block text-xs font-semibold text-[#1A1714]">
+              PayPal / payment link — optional (shown only after a guest claims)
+            </label>
+            <input
+              type="url"
+              value={paymentLink}
+              onChange={(e) => setPaymentLink(e.target.value)}
+              placeholder="https://paypal.me/yourname"
+              className="min-h-[46px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 font-mono text-sm"
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="block text-xs font-semibold text-[#1A1714]">
+              Bank details — optional (shown only to guests who choose bank transfer)
+            </label>
+            <textarea
+              rows={3}
+              maxLength={1000}
+              value={bankDetails}
+              onChange={(e) => setBankDetails(e.target.value)}
+              placeholder={"Account name: …\nIBAN / account number: …\nBank & branch / SWIFT: …"}
+              className="w-full rounded-xl border border-[#1A1714]/15 px-3.5 py-2.5 font-mono text-sm"
+            />
+          </div>
+          <p className="text-xs text-[#5A5348]">
+            All payment methods are optional. With none set, guests can still gift in person at the wedding.
+          </p>
+        </div>
+
         <button
           type="submit"
           disabled={savingDetails}
           className="min-h-[48px] rounded-2xl bg-[#1A1714] px-6 text-sm font-semibold text-white hover:bg-[#1A1714] disabled:opacity-50"
         >
-          {savingDetails ? "Saving changes..." : "Save page & UPI details"}
+          {savingDetails ? "Saving changes..." : "Save page & payment details"}
         </button>
       </form>
 

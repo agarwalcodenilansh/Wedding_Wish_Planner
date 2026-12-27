@@ -19,7 +19,8 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { formatINR, formatWeddingDate } from "@/lib/format";
+import { formatWeddingDate } from "@/lib/format";
+import { formatMoney } from "@/lib/money";
 import { ClaimsTab } from "./ClaimsTab";
 import { GuestsTab } from "./GuestsTab";
 import { GoalsTab } from "./GoalsTab";
@@ -182,7 +183,7 @@ export function CoupleDashboardClient({
           <div className="sm:pr-8">
             <p className="invite-eyebrow text-[#8A6D1F]">Total received</p>
             <p className="font-editorial mt-2.5 text-4xl font-light tabular-nums text-[#2F6B3A] sm:text-5xl">
-              {formatINR(summary.totalReceived)}
+              {formatMoney(summary.totalReceived, wedding.currency ?? "INR")}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
               Confirmed in your bank or received in person
@@ -192,7 +193,7 @@ export function CoupleDashboardClient({
           <div className="sm:px-8">
             <p className="invite-eyebrow text-[#8A6D1F]">Total pledged</p>
             <p className="font-editorial mt-2.5 text-4xl font-light tabular-nums text-[#8A6D1F] sm:text-5xl">
-              {formatINR(summary.totalPledged)}
+              {formatMoney(summary.totalPledged, wedding.currency ?? "INR")}
             </p>
             <p className="mt-2 text-xs leading-relaxed text-[#5A5348]">
               Awaiting your “Mark as received” confirmation
@@ -333,6 +334,7 @@ export function CoupleDashboardClient({
           {/* Active Tab View */}
           {activeTab === "claims" && (
             <ClaimsTab
+              currency={wedding.currency ?? "INR"}
               weddingId={wedding.id}
               claims={claims}
               goals={goals}
@@ -344,10 +346,11 @@ export function CoupleDashboardClient({
             <InvitationCardTab wedding={wedding} onRefresh={refreshDashboard} />
           )}
 
-          {activeTab === "guests" && <GuestsTab weddingId={wedding.id} />}
+          {activeTab === "guests" && <GuestsTab weddingId={wedding.id} partner1Name={wedding.partner1Name} partner2Name={wedding.partner2Name} />}
 
           {activeTab === "goals" && (
             <GoalsTab
+              currency={wedding.currency ?? "INR"}
               weddingId={wedding.id}
               goals={goals}
               onRefresh={refreshDashboard}

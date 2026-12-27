@@ -7,8 +7,12 @@ export interface DashboardWedding {
   weddingDate: string;
   story: string;
   coverImage: string | null;
+  currency?: string;
+  timezone?: string;
   upiId: string | null;
   upiQrImage: string | null;
+  paymentLink?: string | null;
+  bankDetails?: string | null;
   showNames: boolean;
   showAmounts: boolean;
   allowAnonymous: boolean;

@@ -19,12 +19,23 @@ import {
 import { GOAL_TEMPLATES, IMAGE_PRESETS, type GoalTemplate } from "@/lib/templates";
 import {
   buildUpiLink,
-  formatINR,
   isPastCalendarDate,
   isValidCalendarDate,
   isValidUpiId,
   todayCalendarDate,
 } from "@/lib/format";
+import {
+  CURRENCIES,
+  currencyInfo,
+  formatMoney,
+  isValidPaymentLink,
+} from "@/lib/money";
+import { TIMEZONES } from "@/lib/cultural";
+import {
+  CARD_TEMPLATE_STORAGE_KEY,
+  isCardTemplateId,
+  resolveCardTemplate,
+} from "@/lib/card-templates";
 import { ImagePicker } from "@/components/ImagePicker";
 import { QrCodeImage } from "@/components/QrCodeCanvas";
 
@@ -67,7 +78,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
     return d.toISOString().slice(0, 10);
   });
   const [story, setStory] = useState(
-    "Your blessings and presence at our wedding mean the world to us. If you’d like to send shagun, here are a few real dreams we’re building together."
+    "Your blessings and presence at our wedding mean the world to us. If you’d like to give a gift with meaning, here are a few real dreams we’re building together."
   );
   const [coverImage, setCoverImage] = useState<string | null>("/images/couple-cover.jpg");
 
@@ -103,10 +114,17 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
   const [newRecItem, setNewRecItem] = useState("");
   const [newRecBy, setNewRecBy] = useState("");
 
-  // Step 3: UPI
+  // Step 1 (global basics) + Step 3 (payment rails, all optional)
+  const [currency, setCurrency] = useState("INR");
+  const [timezone, setTimezone] = useState("Asia/Kolkata");
+  const [cardTemplateId, setCardTemplateId] = useState<string | null>(null);
   const [upiId, setUpiId] = useState("");
   const [upiQrImage, setUpiQrImage] = useState<string | null>(null);
+  const [paymentLink, setPaymentLink] = useState("");
+  const [bankDetails, setBankDetails] = useState("");
   const [showTestPayModal, setShowTestPayModal] = useState(false);
+  const money = currencyInfo(currency);
+  const fmt = (amount: number) => formatMoney(amount, currency);
 
   // Step 4: Privacy
   const [showNames, setShowNames] = useState(false);
@@ -140,6 +158,11 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
         }
         if (Array.isArray(d.receivedList)) setReceivedList(d.receivedList as DraftReceived[]);
         if (typeof d.upiId === "string") setUpiId(d.upiId);
+        if (typeof d.currency === "string") setCurrency(d.currency);
+        if (typeof d.timezone === "string") setTimezone(d.timezone);
+        if (typeof d.paymentLink === "string") setPaymentLink(d.paymentLink);
+        if (typeof d.bankDetails === "string") setBankDetails(d.bankDetails);
+        if (isCardTemplateId(d.cardTemplateId)) setCardTemplateId(d.cardTemplateId);
         if (typeof d.showNames === "boolean") setShowNames(d.showNames);
         if (typeof d.showAmounts === "boolean") setShowAmounts(d.showAmounts);
         if (typeof d.allowAnonymous === "boolean") setAllowAnonymous(d.allowAnonymous);
@@ -147,6 +170,20 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
       }
     } catch {
       // Corrupt/blocked storage: start fresh rather than crash setup.
+    }
+    // Gallery carry-through: a card chosen on /wedding-cards (query
+    // param wins, then localStorage) becomes this wedding's card.
+    try {
+      const fromQuery = new URLSearchParams(window.location.search).get("template");
+      const fromStorage = window.localStorage.getItem(CARD_TEMPLATE_STORAGE_KEY);
+      const chosen = isCardTemplateId(fromQuery)
+        ? fromQuery
+        : isCardTemplateId(fromStorage)
+          ? fromStorage
+          : null;
+      if (chosen) setCardTemplateId(chosen);
+    } catch {
+      // ignore
     }
     draftLoadedRef.current = true;
     /* eslint-enable react-hooks/set-state-in-effect */
@@ -168,7 +205,12 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
             coverImage && coverImage.length < 500 ? coverImage : null,
           goalsList,
           receivedList,
+          currency,
+          timezone,
+          cardTemplateId,
           upiId,
+          paymentLink,
+          bankDetails,
           showNames,
           showAmounts,
           allowAnonymous,
@@ -188,7 +230,12 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
     coverImage,
     goalsList,
     receivedList,
+    currency,
+    timezone,
+    cardTemplateId,
     upiId,
+    paymentLink,
+    bankDetails,
     showNames,
     showAmounts,
     allowAnonymous,
@@ -211,7 +258,14 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
       title: tpl.title,
       description: tpl.description,
       type: tpl.type,
-      targetAmount: tpl.targetAmount,
+      // Templates are INR-denominated; scale into the wedding currency.
+      targetAmount:
+        tpl.targetAmount === null
+          ? null
+          : Math.max(
+              money.goalMin,
+              Math.round((tpl.targetAmount * money.suggestedAmount) / 2100 / 10) * 10
+            ),
       image: tpl.image || null,
       allowOverfund: false,
     });
@@ -226,9 +280,11 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
     }
     if (
       editingGoal.type === "contribution" &&
-      (!editingGoal.targetAmount || editingGoal.targetAmount < 500)
+      (!editingGoal.targetAmount || editingGoal.targetAmount < money.goalMin)
     ) {
-      setError("Contribution goals need a target amount of at least ₹500.");
+      setError(
+        `Contribution goals need a target amount of at least ${fmt(money.goalMin)}.`
+      );
       return;
     }
     setError(null);
@@ -286,8 +342,12 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
       }
     }
     if (current === 3) {
-      if (!isValidUpiId(upiId)) {
-        setError("Please enter a valid UPI ID (for example, priyarohan@okhdfcbank).");
+      if (upiId.trim() && !isValidUpiId(upiId)) {
+        setError("That UPI ID doesn't look right (for example, priyarohan@okhdfcbank) — fix it or leave it blank.");
+        return false;
+      }
+      if (paymentLink.trim() && !isValidPaymentLink(paymentLink)) {
+        setError("Please paste a full payment link starting with https:// (for example your PayPal.me link), or leave it blank.");
         return false;
       }
     }
@@ -320,8 +380,13 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
           weddingDate,
           story,
           coverImage,
-          upiId,
-          upiQrImage,
+          currency,
+          timezone,
+          cardTemplateId,
+          upiId: upiId.trim() || null,
+          upiQrImage: upiId.trim() ? upiQrImage : null,
+          paymentLink: paymentLink.trim() || null,
+          bankDetails: bankDetails.trim() || null,
           showNames,
           showAmounts,
           allowAnonymous,
@@ -350,6 +415,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
 
       try {
         window.localStorage.removeItem(draftKey);
+        window.localStorage.removeItem(CARD_TEMPLATE_STORAGE_KEY);
       } catch {
         // ignore
       }
@@ -494,6 +560,59 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
               />
             </div>
 
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label htmlFor="setup-currency" className="block text-sm font-medium text-[#1A1714]">
+                  Gift currency
+                </label>
+                <select
+                  id="setup-currency"
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value)}
+                  className="min-h-[48px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
+                >
+                  {CURRENCIES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.code} — {c.name} ({c.symbol})
+                    </option>
+                  ))}
+                </select>
+                <p className="text-xs text-[#5A5348]">
+                  Every goal and gift amount will show in {currency}, like {fmt(money.suggestedAmount)}.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <label htmlFor="setup-timezone" className="block text-sm font-medium text-[#1A1714]">
+                  Wedding timezone
+                </label>
+                <select
+                  id="setup-timezone"
+                  value={timezone}
+                  onChange={(e) => setTimezone(e.target.value)}
+                  className="min-h-[48px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
+                >
+                  {TIMEZONES.map((tz) => (
+                    <option key={tz.value} value={tz.value}>
+                      {tz.label}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-xs text-[#5A5348]">
+                  Event times and the countdown use this timezone, wherever guests open the link.
+                </p>
+              </div>
+            </div>
+
+            {cardTemplateId && (
+              <p className="rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] px-4 py-3 text-sm text-[#5A5348]">
+                Invitation card:{" "}
+                <strong className="text-[#1A1714]">
+                  {resolveCardTemplate(cardTemplateId).name}
+                </strong>{" "}
+                — carried over from the gallery. You can change it anytime from your dashboard.
+              </p>
+            )}
+
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-medium text-[#1A1714]">
@@ -611,7 +730,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                             type: opt.value,
                             targetAmount:
                               opt.value === "contribution"
-                                ? editingGoal.targetAmount ?? 50000
+                                ? editingGoal.targetAmount ?? money.suggestedAmount * 25
                                 : null,
                           })
                         }
@@ -667,13 +786,13 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                   {editingGoal.type === "contribution" && (
                     <div className="space-y-2">
                       <label className="block text-sm font-medium text-[#1A1714]">
-                        Target amount (₹)
+                        Target amount ({money.symbol})
                       </label>
                       <input
                         type="number"
-                        min={500}
-                        max={10000000}
-                        step={500}
+                        min={money.goalMin}
+                        max={money.goalMax}
+                        step={money.goalMin}
                         value={editingGoal.targetAmount ?? ""}
                         onChange={(e) =>
                           setEditingGoal({
@@ -683,7 +802,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                               : null,
                           })
                         }
-                        placeholder="150000"
+                        placeholder={String(money.suggestedAmount * 50)}
                         className="min-h-[46px] w-full rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm font-semibold tabular-nums text-[#1A1714] sm:w-56"
                       />
                     </div>
@@ -748,7 +867,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                         </span>
                         {goal.type === "contribution" && goal.targetAmount && (
                           <span className="text-xs font-semibold tabular-nums text-[#1A1714]">
-                            Target {formatINR(goal.targetAmount)}
+                            Target {fmt(goal.targetAmount)}
                           </span>
                         )}
                       </div>
@@ -865,7 +984,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 How guests can gift directly to you
               </h1>
               <p className="mt-1 text-sm text-[#5A5348]">
-                AreOne never touches or holds money. Guests pay straight to your UPI ID — and only see it after tapping “I’d love to gift this.”
+                AreOne never touches or holds money. Add whichever ways guests can pay you directly — UPI in India, a PayPal/payment link or bank details anywhere else. All are optional, and guests only see them after tapping “I’d love to gift this.” With none, guests can still gift in person.
               </p>
             </div>
 
@@ -874,7 +993,7 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 htmlFor="setup-upi"
                 className="block text-sm font-medium text-[#1A1714]"
               >
-                Your UPI ID
+                Your UPI ID <span className="font-normal text-[#5A5348]">(optional — India)</span>
               </label>
               <input
                 id="setup-upi"
@@ -927,6 +1046,41 @@ export function CoupleSetupWizard({ couplePhone }: { couplePhone: string }) {
                 </div>
               </div>
             )}
+
+            <div className="space-y-1.5">
+              <label htmlFor="setup-payment-link" className="block text-sm font-medium text-[#1A1714]">
+                PayPal / payment link <span className="font-normal text-[#5A5348]">(optional)</span>
+              </label>
+              <input
+                id="setup-payment-link"
+                type="url"
+                value={paymentLink}
+                onChange={(e) => setPaymentLink(e.target.value)}
+                placeholder="https://paypal.me/yourname"
+                className="min-h-[50px] w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 font-mono text-base text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
+              />
+              <p className="text-xs text-[#5A5348]">
+                Your PayPal.me, Venmo, Wise or other payment page. Guests open it in a new tab and send {currency} directly to you.
+              </p>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="setup-bank-details" className="block text-sm font-medium text-[#1A1714]">
+                Bank details <span className="font-normal text-[#5A5348]">(optional)</span>
+              </label>
+              <textarea
+                id="setup-bank-details"
+                rows={3}
+                maxLength={1000}
+                value={bankDetails}
+                onChange={(e) => setBankDetails(e.target.value)}
+                placeholder={"Account name: …\nIBAN / account number: …\nBank & branch / SWIFT: …"}
+                className="w-full rounded-2xl border border-[#E3D9C8] bg-white px-4 py-3 font-mono text-sm text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
+              />
+              <p className="text-xs text-[#5A5348]">
+                Shown only to a guest who chooses bank transfer, after they claim a gift.
+              </p>
+            </div>
 
             <ImagePicker
               label="Optional: Upload your own UPI QR screenshot"

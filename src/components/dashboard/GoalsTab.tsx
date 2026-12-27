@@ -12,12 +12,13 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { formatINR } from "@/lib/format";
+import { currencyInfo, formatMoney } from "@/lib/money";
 import { GOAL_TEMPLATES, IMAGE_PRESETS, type GoalTemplate } from "@/lib/templates";
 import { ImagePicker } from "@/components/ImagePicker";
 import type { DashboardGoal } from "./types";
 
 interface GoalsTabProps {
+  currency?: string;
   weddingId: string;
   goals: DashboardGoal[];
   onRefresh: () => Promise<void>;
@@ -33,7 +34,9 @@ interface GoalFormState {
   allowOverfund: boolean;
 }
 
-export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
+export function GoalsTab({ currency = "INR", weddingId, goals, onRefresh }: GoalsTabProps) {
+  const money = currencyInfo(currency);
+  const fmt = (amount: number) => formatMoney(amount, currency);
   const [formState, setFormState] = useState<GoalFormState | null>(null);
   const [saving, setSaving] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -53,7 +56,9 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
       title: tpl.title,
       description: tpl.description,
       type: tpl.type,
-      targetAmount: tpl.targetAmount ? String(tpl.targetAmount) : "",
+      targetAmount: tpl.targetAmount
+        ? String(Math.max(money.goalMin, Math.round((tpl.targetAmount * money.suggestedAmount) / 2100 / 10) * 10))
+        : "",
       image: tpl.image || null,
       allowOverfund: false,
     });
@@ -87,7 +92,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
       formState.type === "contribution" &&
       (!formState.targetAmount || Number(formState.targetAmount) < 500)
     ) {
-      setError("Please enter a target amount of at least ₹500.");
+      setError(`Please enter a target amount of at least ${fmt(money.goalMin)}.`);
       return;
     }
 
@@ -255,20 +260,20 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
                       <span>
                         Target:{" "}
                         <strong className="text-[#1A1714]">
-                          {formatINR(goal.targetAmount)}
+                          {fmt(goal.targetAmount)}
                         </strong>
                       </span>
                     )}
                     <span>
                       Received:{" "}
                       <strong className="text-[#2F6B3A]">
-                        {formatINR(goal.receivedAmount)}
+                        {fmt(goal.receivedAmount)}
                       </strong>
                     </span>
                     <span>
                       Pledged:{" "}
                       <strong className="text-[#8A6D1F]">
-                        {formatINR(goal.pledgedAmount)}
+                        {fmt(goal.pledgedAmount)}
                       </strong>
                     </span>
                     <span>
@@ -437,7 +442,7 @@ export function GoalsTab({ weddingId, goals, onRefresh }: GoalsTabProps) {
               {formState.type === "contribution" && (
                 <div className="space-y-2">
                   <label className="block text-xs font-semibold text-[#1A1714]">
-                    Target amount (₹)
+                    Target amount ({money.symbol})
                   </label>
                   <input
                     type="number"

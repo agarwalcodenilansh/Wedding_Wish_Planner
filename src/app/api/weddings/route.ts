@@ -10,6 +10,14 @@ import {
   isValidUpiId,
 } from "@/lib/format";
 import { isCardTemplateId } from "@/lib/card-templates";
+import {
+  currencyInfo,
+  formatMoney,
+  isSupportedCurrency,
+  isValidPaymentLink,
+  normalizeCurrency,
+} from "@/lib/money";
+import { isValidTimezone, normalizeTimezone } from "@/lib/cultural";
 
 interface IncomingGoal {
   title: string;
@@ -57,8 +65,15 @@ export async function POST(request: Request) {
     const weddingDate = String(body.weddingDate ?? "").trim();
     const story = String(body.story ?? "").trim();
     const coverImage = body.coverImage ? String(body.coverImage) : null;
-    const upiId = String(body.upiId ?? "").trim();
-    const upiQrImage = body.upiQrImage ? String(body.upiQrImage) : null;
+    const currency = normalizeCurrency(body.currency);
+    const timezone = normalizeTimezone(body.timezone);
+    const upiIdRaw = String(body.upiId ?? "").trim();
+    const upiId = upiIdRaw || null;
+    const upiQrImage = upiId && body.upiQrImage ? String(body.upiQrImage) : null;
+    const paymentLinkRaw = String(body.paymentLink ?? "").trim();
+    const paymentLink = paymentLinkRaw || null;
+    const bankDetailsRaw = String(body.bankDetails ?? "").trim();
+    const bankDetails = bankDetailsRaw ? bankDetailsRaw.slice(0, 1000) : null;
     const showNames = Boolean(body.showNames);
     const showAmounts = Boolean(body.showAmounts);
     const allowAnonymous = Boolean(body.allowAnonymous);
@@ -98,9 +113,22 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!isValidUpiId(upiId)) {
+    if (body.currency !== undefined && !isSupportedCurrency(body.currency)) {
+      return NextResponse.json({ error: "Please choose a supported currency." }, { status: 400 });
+    }
+    if (body.timezone !== undefined && !isValidTimezone(body.timezone)) {
+      return NextResponse.json({ error: "Please choose a valid timezone." }, { status: 400 });
+    }
+    // UPI is one optional rail (India), not a requirement to publish.
+    if (upiId && !isValidUpiId(upiId)) {
       return NextResponse.json(
-        { error: "Please enter a valid UPI ID (for example, name@okhdfcbank)." },
+        { error: "Please enter a valid UPI ID (for example, name@okhdfcbank), or leave it blank." },
+        { status: 400 }
+      );
+    }
+    if (paymentLink && !isValidPaymentLink(paymentLink)) {
+      return NextResponse.json(
+        { error: "Please paste a full payment link starting with https:// (for example your PayPal.me link), or leave it blank." },
         { status: 400 }
       );
     }
@@ -127,9 +155,10 @@ export async function POST(request: Request) {
       }
       if (g.type === "contribution") {
         const amt = Number(g.targetAmount);
-        if (!Number.isFinite(amt) || amt < 500 || amt > 10000000) {
+        const limits = currencyInfo(currency);
+        if (!Number.isFinite(amt) || amt < limits.goalMin || amt > limits.goalMax) {
           return NextResponse.json(
-            { error: `Contribution goal "${g.title}" needs a target amount between ₹500 and ₹1,00,00,000.` },
+            { error: `Contribution goal "${g.title}" needs a target amount between ${formatMoney(limits.goalMin, currency)} and ${formatMoney(limits.goalMax, currency)}.` },
             { status: 400 }
           );
         }
@@ -159,8 +188,12 @@ export async function POST(request: Request) {
           weddingDate,
           story: story.slice(0, 300),
           coverImage,
+          currency,
+          timezone,
           upiId,
           upiQrImage,
+          paymentLink,
+          bankDetails,
           showNames,
           showAmounts,
           allowAnonymous,

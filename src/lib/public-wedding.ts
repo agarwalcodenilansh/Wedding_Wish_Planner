@@ -5,6 +5,7 @@ import {
   parseWeddingPhotos,
 } from "@/lib/format";
 import { isDemoSlug } from "@/lib/demo";
+import { availablePaymentMethods } from "@/lib/money";
 
 /**
  * The single public projection of a wedding, shared by the guest API
@@ -40,6 +41,12 @@ export function publicWeddingView(wedding: Wedding) {
     driveUrl: wedding.driveUrl,
     showPlaylist: wedding.showPlaylist,
     cardTemplateId: wedding.cardTemplateId,
+    currency: wedding.currency,
+    timezone: wedding.timezone,
+    // Method NAMES only, so the claim sheet can offer what exists.
+    // The details (UPI id, payment link, bank text) are revealed
+    // only after a claim, exactly as UPI always was.
+    paymentMethods: availablePaymentMethods(wedding),
     isDemo: isDemoSlug(wedding.slug),
   };
 }

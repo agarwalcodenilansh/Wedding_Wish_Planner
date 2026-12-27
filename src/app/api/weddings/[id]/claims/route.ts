@@ -100,7 +100,9 @@ export async function POST(
     const body = await request.json().catch(() => ({}));
     const goalId = String(body.goalId ?? "").trim();
     const guestName = String(body.guestName ?? "").trim();
-    const method = body.method === "cash" ? "cash" : "upi";
+    const method = ["upi", "payment_link", "bank", "cash"].includes(body.method)
+      ? body.method
+      : "cash";
     const status = body.status === "claimed" ? "claimed" : "received";
     const message = String(body.message ?? "").trim() || null;
 

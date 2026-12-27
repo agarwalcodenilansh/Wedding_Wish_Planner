@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 const SECTIONS = [
   {
     title: "What we keep",
-    body: "The couple's phone number (for login), wedding details (names, dates, celebrations, venue), the guest list the couple enters (names, phone numbers, side, food preferences, travel details), guest RSVP answers, and gift goals. A guest's personal invite link exists only for that guest's RSVP.",
+    body: "The couple's phone number or email address (for login), wedding details (names, dates, celebrations, venue), the guest list the couple enters (names, phone numbers, side, food preferences, travel details), guest RSVP answers, and gift goals. A guest's personal invite link exists only for that guest's RSVP.",
   },
   {
     title: "We never hold gift money",
-    body: "Gifts travel from the guest's UPI app directly to the couple's UPI ID. AreOne never receives money into its own account, so we never ask for or store your bank or card details.",
+    body: "Gifts travel directly from the guest to the couple — UPI app to UPI ID, payment link, or bank transfer. AreOne never receives money into its own account, so we never ask for or store your bank or card details.",
   },
   {
     title: "Who sees what",

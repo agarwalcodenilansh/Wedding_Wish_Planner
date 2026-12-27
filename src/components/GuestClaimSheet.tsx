@@ -13,8 +13,11 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { GUEST_COPY, type SupportedLang } from "@/lib/i18n";
-import { formatINR } from "@/lib/format";
-import { QUICK_AMOUNTS } from "@/lib/templates";
+import {
+  currencyInfo,
+  formatMoney,
+  type PaymentMethod,
+} from "@/lib/money";
 import { QrCodeImage } from "@/components/QrCodeCanvas";
 
 export interface PublicGoal {
@@ -46,6 +49,10 @@ interface GuestClaimSheetProps {
   allowAnonymous: boolean;
   goal: PublicGoal | null;
   lang: SupportedLang;
+  /** Wedding currency (ISO code); amounts format + validate in it. */
+  currency?: string;
+  /** Methods the couple actually set up (names only, from the API). */
+  paymentMethods?: PaymentMethod[];
   onClose: () => void;
   onClaimSuccess: () => Promise<void> | void;
 }
@@ -53,9 +60,12 @@ interface GuestClaimSheetProps {
 type SheetStep = "form" | "payment" | "thankyou";
 
 interface PaymentReveal {
-  upiId: string;
+  method: PaymentMethod;
+  upiId: string | null;
   upiQrImage: string | null;
-  upiLink: string;
+  upiLink: string | null;
+  paymentLink: string | null;
+  bankDetails: string | null;
   coupleName: string;
 }
 
@@ -65,22 +75,28 @@ export function GuestClaimSheet({
   allowAnonymous,
   goal,
   lang,
+  currency = "INR",
+  paymentMethods = ["upi", "cash"],
   onClose,
   onClaimSuccess,
 }: GuestClaimSheetProps) {
   const t = GUEST_COPY[lang];
+  const money = currencyInfo(currency);
+  const fmt = (amount: number) => formatMoney(amount, currency, lang);
+  const onlineMethods = paymentMethods.filter((m) => m !== "cash");
+  const defaultMethod: PaymentMethod = onlineMethods[0] ?? "cash";
 
   const [step, setStep] = useState<SheetStep>("form");
   const [guestName, setGuestName] = useState("");
   const [amount, setAmount] = useState<string>("");
   const [message, setMessage] = useState("");
-  const [method, setMethod] = useState<"upi" | "cash">("upi");
+  const [method, setMethod] = useState<PaymentMethod>("cash");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [paymentData, setPaymentData] = useState<PaymentReveal | null>(null);
   const [submittedName, setSubmittedName] = useState<string>("");
   const [submittedAmount, setSubmittedAmount] = useState<number | null>(null);
-  const [submittedMethod, setSubmittedMethod] = useState<"upi" | "cash">("upi");
+  const [submittedMethod, setSubmittedMethod] = useState<PaymentMethod>("cash");
   const [copied, setCopied] = useState(false);
   // One idempotency key per sheet opening: double-taps/retries replay
   // the same claim instead of double-pledging.
@@ -111,8 +127,8 @@ export function GuestClaimSheet({
     setCancelToken(null);
     setCancelled(false);
     // Pre-suggest a warm amount for contribution/open goals, empty for item goals
-    setAmount(goal.type === "item" ? "" : "2100");
-    setMethod(goal.type === "item" ? "cash" : "upi");
+    setAmount(goal.type === "item" ? "" : String(money.suggestedAmount));
+    setMethod(goal.type === "item" ? "cash" : defaultMethod);
   }
 
   if (!goal) return null;
@@ -136,10 +152,10 @@ export function GuestClaimSheet({
       if (
         !Number.isFinite(parsed) ||
         !Number.isInteger(parsed) ||
-        parsed < 100 ||
-        parsed > 1000000
+        parsed < money.claimMin ||
+        parsed > money.claimMax
       ) {
-        setError(t.errorAmountRange);
+        setError(t.errorAmountRange(fmt(money.claimMin), fmt(money.claimMax)));
         return;
       }
       numericAmount = parsed;
@@ -180,7 +196,7 @@ export function GuestClaimSheet({
       setSubmittedMethod(method);
       await onClaimSuccess();
 
-      if (method === "upi" && data.payment) {
+      if (method !== "cash" && data.payment) {
         setPaymentData(data.payment);
         setStep("payment");
       } else {
@@ -230,16 +246,16 @@ export function GuestClaimSheet({
     }
   }
 
-  async function handleCopyUpi() {
-    if (!paymentData?.upiId) return;
+  async function handleCopyText(text: string | null | undefined) {
+    if (!text) return;
     try {
-      await navigator.clipboard.writeText(paymentData.upiId);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
       // Fallback copy
       const el = document.createElement("textarea");
-      el.value = paymentData.upiId;
+      el.value = text;
       document.body.appendChild(el);
       el.select();
       document.execCommand("copy");
@@ -273,7 +289,11 @@ export function GuestClaimSheet({
               {step === "form"
                 ? t.claimSheetTitle
                 : step === "payment"
-                  ? t.paymentTitle
+                  ? paymentData?.method === "payment_link"
+                    ? t.paymentLinkTitle
+                    : paymentData?.method === "bank"
+                      ? t.bankTitle
+                      : t.paymentTitle
                   : coupleName}
             </p>
             <h2 className="font-editorial mt-0.5 text-2xl font-semibold text-[#1A1714] sm:text-3xl">
@@ -340,14 +360,14 @@ export function GuestClaimSheet({
                   htmlFor="guest-amount"
                   className="flex items-center justify-between text-base font-medium text-[#1A1714]"
                 >
-                  <span>{t.amountLabel}</span>
+                  <span>{t.amountLabel(money.symbol)}</span>
                   <span className="text-xs font-normal text-[#5A5348]">
-                    {t.amountHint}
+                    {t.amountHint(fmt(money.claimMin), fmt(money.claimMax))}
                   </span>
                 </label>
 
                 <div className="grid grid-cols-4 gap-2">
-                  {QUICK_AMOUNTS.map((preset) => {
+                  {money.quickAmounts.map((preset) => {
                     const active = Number(amount) === preset;
                     return (
                       <button
@@ -360,93 +380,74 @@ export function GuestClaimSheet({
                             : "border-[#E3D9C8] bg-white text-[#1A1714] hover:border-[#1A1714]/50"
                         }`}
                       >
-                        {formatINR(preset)}
+                        {fmt(preset)}
                       </button>
                     );
                   })}
                 </div>
 
                 <div className="relative">
-                  <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg font-semibold text-[#5A5348]">
-                    ₹
+                  <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base font-semibold text-[#5A5348]">
+                    {money.symbol}
                   </span>
                   <input
                     id="guest-amount"
                     type="number"
                     inputMode="numeric"
-                    min={100}
-                    max={1000000}
+                    min={money.claimMin}
+                    max={money.claimMax}
                     step={1}
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    placeholder="2100"
-                    className="min-h-[52px] w-full rounded-2xl border border-[#E3D9C8] bg-white pl-9 pr-4 text-lg font-semibold tabular-nums text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
+                    placeholder={String(money.suggestedAmount)}
+                    className="min-h-[52px] w-full rounded-2xl border border-[#E3D9C8] bg-white pl-12 pr-4 text-lg font-semibold tabular-nums text-[#1A1714] focus:border-[#1A1714] focus:outline-none focus:ring-2 focus:ring-[#1A1714]/20"
                   />
                 </div>
               </div>
             )}
 
-            {/* Method selection: UPI vs Cash at Wedding */}
+            {/* Method selection: only what the couple set up, + in person */}
             <div className="space-y-2">
               <p className="text-base font-medium text-[#1A1714]">
                 {t.howToGiftLabel}
               </p>
               <div className="grid grid-cols-1 gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setMethod("upi")}
-                  className={`flex min-h-[60px] items-center gap-3.5 rounded-2xl border p-3.5 text-left transition ${
-                    method === "upi"
-                      ? "border-[#1A1714] bg-[#1A1714]/5 ring-2 ring-[#1A1714]/20"
-                      : "border-[#E3D9C8] bg-white hover:border-[#1A1714]/40"
-                  }`}
-                >
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                      method === "upi"
-                        ? "bg-[#1A1714] text-white"
-                        : "bg-[#FAF7F2] text-[#5A5348]"
-                    }`}
-                  >
-                    <Smartphone className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-base font-semibold text-[#1A1714]">
-                      {t.payByUpi}
-                    </span>
-                    <span className="block text-xs text-[#5A5348]">
-                      {t.payByUpiSub}
-                    </span>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setMethod("cash")}
-                  className={`flex min-h-[60px] items-center gap-3.5 rounded-2xl border p-3.5 text-left transition ${
-                    method === "cash"
-                      ? "border-[#1A1714] bg-[#1A1714]/5 ring-2 ring-[#1A1714]/20"
-                      : "border-[#E3D9C8] bg-white hover:border-[#1A1714]/40"
-                  }`}
-                >
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                      method === "cash"
-                        ? "bg-[#1A1714] text-white"
-                        : "bg-[#FAF7F2] text-[#5A5348]"
-                    }`}
-                  >
-                    <Gift className="h-5 w-5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-base font-semibold text-[#1A1714]">
-                      {t.cashOption}
-                    </span>
-                    <span className="block text-xs text-[#5A5348]">
-                      {t.cashOptionSub}
-                    </span>
-                  </span>
-                </button>
+                {paymentMethods.map((m) => {
+                  const meta: Record<PaymentMethod, { title: string; sub: string }> = {
+                    upi: { title: t.payByUpi, sub: t.payByUpiSub },
+                    payment_link: { title: t.payByLink, sub: t.payByLinkSub },
+                    bank: { title: t.payByBank, sub: t.payByBankSub },
+                    cash: { title: t.cashOption, sub: t.cashOptionSub },
+                  };
+                  const active = method === m;
+                  return (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMethod(m)}
+                      aria-pressed={active}
+                      className={`flex min-h-[60px] items-center gap-3.5 rounded-2xl border p-3.5 text-left transition ${
+                        active
+                          ? "border-[#1A1714] bg-[#1A1714]/5 ring-2 ring-[#1A1714]/20"
+                          : "border-[#E3D9C8] bg-white hover:border-[#1A1714]/40"
+                      }`}
+                    >
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                          active ? "bg-[#1A1714] text-white" : "bg-[#FAF7F2] text-[#5A5348]"
+                        }`}
+                      >
+                        {m === "cash" ? <Gift className="h-5 w-5" /> : <Smartphone className="h-5 w-5" />}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-base font-semibold text-[#1A1714]">
+                          {meta[m].title}
+                        </span>
+                        <span className="block text-xs text-[#5A5348]">{meta[m].sub}</span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -482,16 +483,16 @@ export function GuestClaimSheet({
           </form>
         )}
 
-        {/* STEP 2: UPI PAYMENT SCREEN */}
+        {/* STEP 2: PAYMENT SCREEN (method the guest chose) */}
         {step === "payment" && paymentData && (
           <div className="mt-5 space-y-5">
             {submittedAmount && (
               <div className="rounded-2xl border border-[#E3D9C8] bg-white px-4 py-3.5 text-center">
                 <p className="text-xs font-medium uppercase tracking-wider text-[#5A5348]">
-                  {t.amountLabel}
+                  {t.amountLabel(money.symbol)}
                 </p>
                 <p className="mt-0.5 text-3xl font-bold tabular-nums text-[#1A1714]">
-                  {formatINR(submittedAmount)}
+                  {fmt(submittedAmount)}
                 </p>
               </div>
             )}
@@ -502,66 +503,102 @@ export function GuestClaimSheet({
                 {t.paymentNote(paymentData.coupleName)}
               </div>
 
-              {paymentData.upiQrImage ? (
-                <img
-                  src={paymentData.upiQrImage}
-                  alt="Couple UPI QR Code"
-                  className="h-56 w-56 rounded-2xl border border-[#E3D9C8] bg-white object-contain p-2"
-                />
-              ) : (
-                <QrCodeImage
-                  value={paymentData.upiLink}
-                  size={224}
-                  alt={`UPI QR code for ${paymentData.coupleName}`}
-                />
+              {paymentData.method === "upi" && (
+                <>
+                  {paymentData.upiQrImage ? (
+                    <img
+                      src={paymentData.upiQrImage}
+                      alt="Couple UPI QR Code"
+                      className="h-56 w-56 rounded-2xl border border-[#E3D9C8] bg-white object-contain p-2"
+                    />
+                  ) : paymentData.upiLink ? (
+                    <QrCodeImage
+                      value={paymentData.upiLink}
+                      size={224}
+                      alt={`UPI QR code for ${paymentData.coupleName}`}
+                    />
+                  ) : null}
+                  <p className="mt-3 text-sm text-[#5A5348]">{t.scanQrPrompt}</p>
+                  <div className="mt-4 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5">
+                    <div className="min-w-0 text-left">
+                      <p className="text-xs font-medium uppercase tracking-wide text-[#5A5348]">
+                        {t.upiIdLabel}
+                      </p>
+                      <p className="truncate font-mono text-sm font-semibold text-[#1A1714]">
+                        {paymentData.upiId}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyText(paymentData.upiId)}
+                      className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm font-medium text-[#1A1714] transition hover:bg-[#FAF7F2]"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-4 w-4 text-[#2D6A4F]" />
+                          <span className="text-[#2D6A4F]">{t.copied}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-4 w-4 text-[#5A5348]" />
+                          <span>{t.copyUpi}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </>
               )}
 
-              <p className="mt-3 text-sm text-[#5A5348]">{t.scanQrPrompt}</p>
-
-              {/* UPI ID + Copy button */}
-              <div className="mt-4 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-2.5">
-                <div className="min-w-0 text-left">
-                  <p className="text-xs font-medium uppercase tracking-wide text-[#5A5348]">
-                    {t.upiIdLabel}
+              {paymentData.method === "payment_link" && paymentData.paymentLink && (
+                <div className="w-full space-y-3">
+                  <p className="break-all rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-3 font-mono text-sm font-semibold text-[#1A1714]">
+                    {paymentData.paymentLink}
                   </p>
-                  <p className="truncate font-mono text-sm font-semibold text-[#1A1714]">
-                    {paymentData.upiId}
-                  </p>
+                  <a
+                    href={paymentData.paymentLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1714] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#5C0A1E]"
+                  >
+                    <span>{t.openPaymentLink}</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopyUpi}
-                  className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[#E3D9C8] bg-white px-3.5 text-sm font-medium text-[#1A1714] transition hover:bg-[#FAF7F2]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-4 w-4 text-[#2D6A4F]" />
-                      <span className="text-[#2D6A4F]">{t.copied}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-[#5A5348]" />
-                      <span>{t.copyUpi}</span>
-                    </>
-                  )}
-                </button>
-              </div>
+              )}
+
+              {paymentData.method === "bank" && paymentData.bankDetails && (
+                <div className="w-full space-y-3 text-left">
+                  <pre className="whitespace-pre-wrap break-words rounded-2xl border border-[#E3D9C8] bg-[#FAF7F2] px-3.5 py-3 font-mono text-sm font-medium text-[#1A1714]">
+                    {paymentData.bankDetails}
+                  </pre>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyText(paymentData.bankDetails)}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[#E3D9C8] bg-white px-4 text-sm font-medium text-[#1A1714] transition hover:bg-[#FAF7F2]"
+                  >
+                    {copied ? <Check className="h-4 w-4 text-[#2D6A4F]" /> : <Copy className="h-4 w-4 text-[#5A5348]" />}
+                    {copied ? t.copied : t.copyDetails}
+                  </button>
+                  <p className="text-xs leading-relaxed text-[#5A5348]">{t.bankNote}</p>
+                </div>
+              )}
             </div>
 
-            {/* Mobile UPI deep link button (PRD Section 27) */}
-            {isMobileDevice ? (
-              <a
-                href={paymentData.upiLink}
-                className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1714] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#5C0A1E]"
-              >
-                <span>{t.payNowBtn}</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            ) : (
-              <p className="rounded-2xl bg-[#FAF7F2] px-4 py-3 text-center text-sm text-[#5A5348]">
-                {t.desktopQrNote}
-              </p>
-            )}
+            {paymentData.method === "upi" &&
+              paymentData.upiLink &&
+              (isMobileDevice ? (
+                <a
+                  href={paymentData.upiLink}
+                  className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-[#1A1714] px-6 text-base font-semibold text-white shadow-sm transition hover:bg-[#5C0A1E]"
+                >
+                  <span>{t.payNowBtn}</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              ) : (
+                <p className="rounded-2xl bg-[#FAF7F2] px-4 py-3 text-center text-sm text-[#5A5348]">
+                  {t.desktopQrNote}
+                </p>
+              ))}
 
             {cancelToken && (
               <button
@@ -600,7 +637,7 @@ export function GuestClaimSheet({
             <div className="space-y-2">
               {submittedAmount && (
                 <p className="inline-block rounded-full bg-[#FAF7F2] px-4 py-1 text-base font-semibold tabular-nums text-[#1A1714]">
-                  {formatINR(submittedAmount)} · {goal.title}
+                  {fmt(submittedAmount)} · {goal.title}
                 </p>
               )}
               <p className="mx-auto max-w-sm text-base leading-relaxed text-[#5A5348]">

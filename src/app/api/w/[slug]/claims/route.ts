@@ -13,6 +13,12 @@ import { ensureDemoSeeded } from "@/lib/seed";
 import { isDemoSlug } from "@/lib/demo";
 import { isUuid } from "@/lib/auth";
 import { hashClaimCancelToken } from "@/lib/security";
+import {
+  availablePaymentMethods,
+  currencyInfo,
+  formatMoney,
+  type PaymentMethod,
+} from "@/lib/money";
 
 class ConflictError extends Error {
   constructor(message: string) {
@@ -100,7 +106,15 @@ export async function POST(
 
     const goalId = String(body.goalId ?? "").trim();
     const rawName = String(body.guestName ?? "").trim();
-    const method = body.method === "cash" ? "cash" : "upi";
+    const requestedMethod = String(body.method ?? "cash") as PaymentMethod;
+    const methods = availablePaymentMethods(wedding);
+    if (!methods.includes(requestedMethod)) {
+      return NextResponse.json(
+        { error: "That payment method is not available for this wedding. Please choose one of the options shown." },
+        { status: 400 }
+      );
+    }
+    const method = requestedMethod;
     const rawMessage = String(body.message ?? "").trim();
 
     if (!goalId || !isUuid(goalId)) {
@@ -224,23 +238,24 @@ export async function POST(
         );
       }
 
+      const limits = currencyInfo(wedding.currency);
       let validatedAmount: number | null = null;
       if (row.type === "contribution" || row.type === "open") {
         const parsed = Number(body.amount);
         if (
           !Number.isFinite(parsed) ||
           !Number.isInteger(parsed) ||
-          parsed < 100 ||
-          parsed > 1000000
+          parsed < limits.claimMin ||
+          parsed > limits.claimMax
         ) {
           throw new BadRequestError(
-            "Please enter a whole rupee amount between ₹100 and ₹10,00,000."
+            `Please enter a whole amount between ${formatMoney(limits.claimMin, wedding.currency)} and ${formatMoney(limits.claimMax, wedding.currency)}.`
           );
         }
         validatedAmount = parsed;
       } else if (body.amount !== undefined && body.amount !== null && body.amount !== "") {
         const parsed = Number(body.amount);
-        if (Number.isFinite(parsed) && parsed >= 100 && parsed <= 1000000) {
+        if (Number.isFinite(parsed) && parsed >= limits.claimMin && parsed <= limits.claimMax) {
           validatedAmount = Math.round(parsed);
         }
       }
@@ -291,12 +306,14 @@ export async function POST(
     });
 
     const coupleName = `${wedding.partner1Name} & ${wedding.partner2Name}`;
-    const upiLink = buildUpiLink({
-      upiId: wedding.upiId ?? "",
-      coupleName,
-      amount: createdClaim.claim.amount,
-      note: `Wedding gift from ${createdClaim.claim.guestName}`,
-    });
+    const upiLink = wedding.upiId
+      ? buildUpiLink({
+          upiId: wedding.upiId,
+          coupleName,
+          amount: createdClaim.claim.amount,
+          note: `Wedding gift from ${createdClaim.claim.guestName}`,
+        })
+      : null;
 
     // Reveal UPI details ONLY after claim creation (PRD Rule 9 & Section 26)
     return NextResponse.json(
@@ -317,15 +334,21 @@ export async function POST(
           status: createdClaim.claim.status,
           holdExpiresAt: claimHoldExpiresAt(createdClaim.claim).toISOString(),
         },
+        currency: wedding.currency,
+        // Reveal payment details ONLY after claim creation, and only
+        // for the method the guest chose.
         payment:
-          method === "upi"
-            ? {
-                upiId: wedding.upiId ?? "",
-                upiQrImage: wedding.upiQrImage,
-                upiLink,
+          method === "cash"
+            ? null
+            : {
+                method,
+                upiId: method === "upi" ? wedding.upiId : null,
+                upiQrImage: method === "upi" ? wedding.upiQrImage : null,
+                upiLink: method === "upi" ? upiLink : null,
+                paymentLink: method === "payment_link" ? wedding.paymentLink : null,
+                bankDetails: method === "bank" ? wedding.bankDetails : null,
                 coupleName,
-              }
-            : null,
+              },
       },
       { status: createdClaim.replayed ? 200 : 201 }
     );

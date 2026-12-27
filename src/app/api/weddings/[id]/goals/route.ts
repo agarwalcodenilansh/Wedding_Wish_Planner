@@ -3,6 +3,7 @@ import { and, eq, ne } from "drizzle-orm";
 import { db } from "@/db";
 import { goals, weddings } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
+import { currencyInfo, formatMoney } from "@/lib/money";
 
 export async function POST(
   request: Request,
@@ -55,9 +56,10 @@ export async function POST(
     let targetAmount: number | null = null;
     if (type === "contribution") {
       const parsed = Number(body.targetAmount);
-      if (!Number.isFinite(parsed) || parsed < 500 || parsed > 10000000) {
+      const limits = currencyInfo(weddingRows[0].currency);
+      if (!Number.isFinite(parsed) || parsed < limits.goalMin || parsed > limits.goalMax) {
         return NextResponse.json(
-          { error: "Please enter a target amount between ₹500 and ₹1,00,00,000." },
+          { error: `Please enter a target amount between ${formatMoney(limits.goalMin, weddingRows[0].currency)} and ${formatMoney(limits.goalMax, weddingRows[0].currency)}.` },
           { status: 400 }
         );
       }

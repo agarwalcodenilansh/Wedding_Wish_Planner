@@ -12,6 +12,8 @@ import {
 } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
 import { isCardTemplateId } from "@/lib/card-templates";
+import { isSupportedCurrency, isValidPaymentLink } from "@/lib/money";
+import { isValidTimezone } from "@/lib/cultural";
 import {
   computeGoalProgress,
   isActiveClaim,
@@ -133,7 +135,7 @@ export async function GET(
 
     return NextResponse.json({
       wedding,
-      couple: { id: couple.id, phone: couple.phone },
+      couple: { id: couple.id, phone: couple.phone, email: couple.email },
       goals: activeGoals,
       claims: enrichedClaims,
       receivedGifts: allReceived,
@@ -270,15 +272,50 @@ export async function PATCH(
       }
     }
 
-    if (typeof body.upiId === "string") {
-      const val = body.upiId.trim();
-      if (!isValidUpiId(val)) {
+    if (body.currency !== undefined) {
+      if (!isSupportedCurrency(body.currency)) {
+        return NextResponse.json({ error: "Please choose a supported currency." }, { status: 400 });
+      }
+      updates.currency = String(body.currency).toUpperCase();
+    }
+
+    if (body.timezone !== undefined) {
+      if (!isValidTimezone(body.timezone)) {
+        return NextResponse.json({ error: "Please choose a valid timezone." }, { status: 400 });
+      }
+      updates.timezone = String(body.timezone).trim();
+    }
+
+    if (typeof body.upiId === "string" || body.upiId === null) {
+      const val = typeof body.upiId === "string" ? body.upiId.trim() : "";
+      if (val && !isValidUpiId(val)) {
         return NextResponse.json(
-          { error: "Please enter a valid UPI ID (e.g., name@okhdfcbank)." },
+          { error: "Please enter a valid UPI ID (e.g., name@okhdfcbank), or leave it blank." },
           { status: 400 }
         );
       }
-      updates.upiId = val;
+      updates.upiId = val || null;
+      // A changed/removed UPI ID invalidates any uploaded QR: a stale
+      // QR would send guests' money to the old account.
+      if (updates.upiId !== existing[0].upiId && body.upiQrImage === undefined) {
+        updates.upiQrImage = null;
+      }
+    }
+
+    if (body.paymentLink !== undefined) {
+      const val = body.paymentLink ? String(body.paymentLink).trim() : "";
+      if (val && !isValidPaymentLink(val)) {
+        return NextResponse.json(
+          { error: "Please paste a full payment link starting with https:// (for example your PayPal.me link), or leave it blank." },
+          { status: 400 }
+        );
+      }
+      updates.paymentLink = val || null;
+    }
+
+    if (body.bankDetails !== undefined) {
+      const val = body.bankDetails ? String(body.bankDetails).trim() : "";
+      updates.bankDetails = val ? val.slice(0, 1000) : null;
     }
 
     if (body.upiQrImage !== undefined) {

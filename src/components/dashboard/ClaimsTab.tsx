@@ -15,10 +15,12 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import { formatINR, formatRelativeTime } from "@/lib/format";
+import { formatRelativeTime } from "@/lib/format";
+import { currencyInfo, formatMoney } from "@/lib/money";
 import type { DashboardClaim, DashboardGoal } from "./types";
 
 interface ClaimsTabProps {
+  currency?: string;
   weddingId: string;
   claims: DashboardClaim[];
   goals: DashboardGoal[];
@@ -26,11 +28,14 @@ interface ClaimsTabProps {
 }
 
 export function ClaimsTab({
+  currency = "INR",
   weddingId,
   claims,
   goals,
   onRefresh,
 }: ClaimsTabProps) {
+  const money = currencyInfo(currency);
+  const fmt = (amount: number) => formatMoney(amount, currency);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [goalFilter, setGoalFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
@@ -45,7 +50,7 @@ export function ClaimsTab({
   const [manualGoalId, setManualGoalId] = useState<string>(goals[0]?.id ?? "");
   const [manualName, setManualName] = useState("");
   const [manualAmount, setManualAmount] = useState("");
-  const [manualMethod, setManualMethod] = useState<"upi" | "cash">("upi");
+  const [manualMethod, setManualMethod] = useState<string>("cash");
   const [manualMessage, setManualMessage] = useState("");
   const [manualError, setManualError] = useState<string | null>(null);
   const [savingManual, setSavingManual] = useState(false);
@@ -247,7 +252,7 @@ export function ClaimsTab({
 
                       {claim.amount !== null && (
                         <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold tabular-nums text-[#8A6D1F]">
-                          {formatINR(claim.amount)}
+                          {fmt(claim.amount)}
                         </span>
                       )}
 
@@ -297,7 +302,11 @@ export function ClaimsTab({
                         ) : (
                           <>
                             <Smartphone className="h-3.5 w-3.5 text-[#2F6B3A]" />
-                            UPI
+                            {claim.method === "payment_link"
+                              ? "Payment link"
+                              : claim.method === "bank"
+                                ? "Bank transfer"
+                                : "UPI"}
                           </>
                         )}
                       </span>
@@ -392,7 +401,7 @@ export function ClaimsTab({
                   <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-[#2F6B3A]/30 bg-[#2F6B3A]/18/60 p-4 sm:flex-row sm:items-end">
                     <div className="flex-1 space-y-1">
                       <label className="block text-xs font-semibold text-[#2F6B3A]">
-                        Confirm received amount (₹) — edit if they sent a different amount
+                        Confirm received amount ({money.symbol}) — edit if they sent a different amount
                       </label>
                       <input
                         type="number"
@@ -452,7 +461,7 @@ export function ClaimsTab({
               </button>
             </div>
             <p className="mt-1 text-xs text-[#5A5348]">
-              Use this if a guest sent UPI or handed you shagun directly without filling out the page.
+              Use this if a guest paid you directly or handed you a gift without filling out the page.
             </p>
 
             {manualError && (
@@ -496,14 +505,14 @@ export function ClaimsTab({
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label className="block text-xs font-semibold text-[#1A1714]">
-                    Amount (₹)
+                    Amount ({money.symbol})
                   </label>
                   <input
                     type="number"
                     min={1}
                     value={manualAmount}
                     onChange={(e) => setManualAmount(e.target.value)}
-                    placeholder="5100"
+                    placeholder={String(money.suggestedAmount)}
                     className="min-h-[44px] w-full rounded-xl border border-[#1A1714]/15 px-3.5 text-sm tabular-nums"
                   />
                 </div>
@@ -513,13 +522,13 @@ export function ClaimsTab({
                   </label>
                   <select
                     value={manualMethod}
-                    onChange={(e) =>
-                      setManualMethod(e.target.value === "cash" ? "cash" : "upi")
-                    }
+                    onChange={(e) => setManualMethod(e.target.value)}
                     className="min-h-[44px] w-full rounded-xl border border-[#1A1714]/15 bg-white px-3 text-sm"
                   >
-                    <option value="upi">UPI</option>
                     <option value="cash">Cash at wedding</option>
+                    <option value="upi">UPI</option>
+                    <option value="payment_link">Payment link</option>
+                    <option value="bank">Bank transfer</option>
                   </select>
                 </div>
               </div>
