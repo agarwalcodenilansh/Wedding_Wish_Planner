@@ -14,6 +14,14 @@ export async function GET(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await context.params;
+    const owned = await db
+      .select({ id: weddings.id })
+      .from(weddings)
+      .where(and(eq(weddings.id, id), eq(weddings.coupleId, couple.id)))
+      .limit(1);
+    if (owned.length === 0) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const events = await db
       .select()
       .from(weddingEvents)
@@ -59,7 +67,11 @@ export async function POST(
         weddingId: id,
         time: String(body.time).trim(),
         title: String(body.title).trim(),
+        eventDate: body.eventDate ? String(body.eventDate).trim().slice(0, 20) : null,
         location: body.location ? String(body.location).trim() : null,
+        venueAddress: body.venueAddress ? String(body.venueAddress).trim().slice(0, 300) : null,
+        mapUrl: body.mapUrl ? String(body.mapUrl).trim().slice(0, 500) : null,
+        dressCode: body.dressCode ? String(body.dressCode).trim().slice(0, 120) : null,
         description: body.description ? String(body.description).trim() : null,
         icon: body.icon ? String(body.icon).trim() : "ceremony",
         sortOrder: typeof body.sortOrder === "number" ? body.sortOrder : 0,
@@ -111,6 +123,18 @@ export async function PATCH(
         ? String(body.description).trim().slice(0, 400)
         : null;
     }
+    if (body.eventDate !== undefined) {
+      updates.eventDate = body.eventDate ? String(body.eventDate).trim().slice(0, 20) : null;
+    }
+    if (body.venueAddress !== undefined) {
+      updates.venueAddress = body.venueAddress ? String(body.venueAddress).trim().slice(0, 300) : null;
+    }
+    if (body.mapUrl !== undefined) {
+      updates.mapUrl = body.mapUrl ? String(body.mapUrl).trim().slice(0, 500) : null;
+    }
+    if (body.dressCode !== undefined) {
+      updates.dressCode = body.dressCode ? String(body.dressCode).trim().slice(0, 120) : null;
+    }
     if (typeof body.icon === "string") {
       updates.icon = body.icon.trim();
     }
@@ -141,6 +165,14 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { id } = await context.params;
+    const owned = await db
+      .select({ id: weddings.id })
+      .from(weddings)
+      .where(and(eq(weddings.id, id), eq(weddings.coupleId, couple.id)))
+      .limit(1);
+    if (owned.length === 0) {
+      return NextResponse.json({ error: "Wedding not found" }, { status: 404 });
+    }
     const { searchParams } = new URL(request.url);
     const eventId = searchParams.get("eventId");
     if (!eventId) {

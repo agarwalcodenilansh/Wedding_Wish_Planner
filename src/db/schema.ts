@@ -6,6 +6,7 @@ import {
   integer,
   timestamp,
   index,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const couples = pgTable("couples", {
@@ -147,7 +148,13 @@ export const weddingEvents = pgTable(
       .references(() => weddings.id, { onDelete: "cascade" }),
     time: text("time").notNull(), // e.g. "16:00"
     title: text("title").notNull(), // e.g. "Ceremony"
+    // Multi-day functions (haldi/mehndi/sangeet/...): nullable for
+    // backward compatibility with single-day timelines.
+    eventDate: text("event_date"), // e.g. "2027-02-14"
     location: text("location"), // e.g. "Santa María Chapel"
+    venueAddress: text("venue_address"),
+    mapUrl: text("map_url"),
+    dressCode: text("dress_code"),
     description: text("description"),
     icon: text("icon").default("ceremony").notNull(), // 'arrival' | 'ceremony' | 'toast' | 'dinner' | 'party' | 'music'
     sortOrder: integer("sort_order").default(0).notNull(),
@@ -189,6 +196,60 @@ export const weddingSongs = pgTable(
   (table) => [index("wedding_songs_wedding_idx").on(table.weddingId)]
 );
 
+
+export const guests = pgTable(
+  "guests",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    weddingId: uuid("wedding_id")
+      .notNull()
+      .references(() => weddings.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    phone: text("phone"), // normalized +91... when known
+    side: text("side").default("both").notNull(), // 'bride' | 'groom' | 'both'
+    relation: text("relation"), // e.g. "Mamaji", "College friends"
+    groupName: text("group_name"), // e.g. "Sharma family"
+    partySize: integer("party_size").default(1).notNull(), // invited headcount incl. plus-ones
+    diet: text("diet"), // 'veg' | 'jain' | 'non-veg' | free text
+    notes: text("notes"),
+    // Personal invite link token: guest RSVPs without OTP/login.
+    // Treat like a password for this guest's RSVP only.
+    inviteToken: text("invite_token").notNull().unique(),
+    whatsappOptIn: boolean("whatsapp_opt_in").default(false).notNull(),
+    whatsappOptInAt: timestamp("whatsapp_opt_in_at"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [
+    index("guests_wedding_idx").on(table.weddingId),
+    index("guests_wedding_side_idx").on(table.weddingId, table.side),
+    index("guests_invite_token_idx").on(table.inviteToken),
+  ]
+);
+
+export const guestEventRsvps = pgTable(
+  "guest_event_rsvps",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    guestId: uuid("guest_id")
+      .notNull()
+      .references(() => guests.id, { onDelete: "cascade" }),
+    eventId: uuid("event_id")
+      .notNull()
+      .references(() => weddingEvents.id, { onDelete: "cascade" }),
+    status: text("status").default("maybe").notNull(), // 'yes' | 'no' | 'maybe'
+    partyCount: integer("party_count").default(1).notNull(), // attending headcount for this function
+    mealPreference: text("meal_preference"),
+    respondedAt: timestamp("responded_at").defaultNow().notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("guest_event_rsvps_guest_event_idx").on(table.guestId, table.eventId),
+    index("guest_event_rsvps_event_idx").on(table.eventId),
+  ]
+);
+
 export type Couple = typeof couples.$inferSelect;
 export type Wedding = typeof weddings.$inferSelect;
 export type Goal = typeof goals.$inferSelect;
@@ -197,3 +258,5 @@ export type ReceivedGift = typeof receivedGifts.$inferSelect;
 export type WeddingEvent = typeof weddingEvents.$inferSelect;
 export type WeddingChecklistItem = typeof weddingChecklist.$inferSelect;
 export type WeddingSong = typeof weddingSongs.$inferSelect;
+export type Guest = typeof guests.$inferSelect;
+export type GuestEventRsvp = typeof guestEventRsvps.$inferSelect;
