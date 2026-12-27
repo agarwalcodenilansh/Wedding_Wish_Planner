@@ -4,7 +4,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { guestEventRsvps, guests, weddingEvents, weddings } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
-import { normalizeIndianPhone } from "@/lib/format";
+import { normalizeIndianPhone, sortWeddingEvents } from "@/lib/format";
 
 const SIDES = new Set(["bride", "groom", "both"]);
 
@@ -80,7 +80,7 @@ export async function GET(
         ...guest,
         rsvps: rsvps.filter((r) => r.guestId === guest.id),
       })),
-      events,
+      events: sortWeddingEvents(events),
       headcountByEvent,
     });
   } catch (err) {
@@ -124,6 +124,27 @@ export async function POST(
         return NextResponse.json(
           { error: "Please enter a valid 10-digit Indian phone number." },
           { status: 400 }
+        );
+      }
+    }
+
+    // Same phone twice in one wedding = duplicate invite links and
+    // split RSVPs. Block with a pointer to the existing guest.
+    if (phone) {
+      const [existingGuest] = await db
+        .select({ id: guests.id, name: guests.name })
+        .from(guests)
+        .where(and(eq(guests.weddingId, id), eq(guests.phone, phone)))
+        .limit(1);
+      if (existingGuest) {
+        return NextResponse.json(
+          {
+            error: `Is number par pehle se guest hai: ${existingGuest.name}. Duplicate guest nahi banaya gaya.`,
+            code: "DUPLICATE_GUEST",
+            existingGuestId: existingGuest.id,
+            existingGuestName: existingGuest.name,
+          },
+          { status: 409 }
         );
       }
     }

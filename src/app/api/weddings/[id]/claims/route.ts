@@ -3,7 +3,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { claims, goals, weddings } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
-import { isNeedsReview } from "@/lib/format";
+import { isClaimExpired, isNeedsReview } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -42,13 +42,17 @@ export async function GET(
     const enriched = rows
       .map((c) => ({
         ...c,
+        cancelTokenHash: undefined,
         needsReview: isNeedsReview(c),
+        expired: isClaimExpired(c),
+        effectiveStatus: isClaimExpired(c) ? "expired" : c.status,
       }))
       .filter((c) => {
         if (statusFilter === "needs_review" && !c.needsReview) return false;
+        if (statusFilter === "expired" && !c.expired) return false;
         if (
           ["claimed", "received", "cancelled"].includes(statusFilter) &&
-          c.status !== statusFilter
+          c.effectiveStatus !== statusFilter
         ) {
           return false;
         }

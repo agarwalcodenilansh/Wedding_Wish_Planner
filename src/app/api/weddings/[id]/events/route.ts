@@ -3,6 +3,12 @@ import { and, asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { weddingEvents, weddings } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
+import {
+  isPastCalendarDate,
+  isValidCalendarDate,
+  isValidEventTime,
+  sortWeddingEvents,
+} from "@/lib/format";
 
 export async function GET(
   _request: Request,
@@ -27,7 +33,7 @@ export async function GET(
       .from(weddingEvents)
       .where(eq(weddingEvents.weddingId, id))
       .orderBy(asc(weddingEvents.sortOrder), asc(weddingEvents.time));
-    return NextResponse.json({ events });
+    return NextResponse.json({ events: sortWeddingEvents(events) });
   } catch (err) {
     return NextResponse.json({ error: "Failed to fetch events" }, { status: 500 });
   }
@@ -59,6 +65,27 @@ export async function POST(
         { error: "Time and title are required" },
         { status: 400 }
       );
+    }
+    if (!isValidEventTime(String(body.time))) {
+      return NextResponse.json(
+        { error: "Please enter a valid event time (HH:MM)." },
+        { status: 400 }
+      );
+    }
+    if (body.eventDate) {
+      const eventDate = String(body.eventDate).trim();
+      if (!isValidCalendarDate(eventDate)) {
+        return NextResponse.json(
+          { error: "Please pick a real event date." },
+          { status: 400 }
+        );
+      }
+      if (isPastCalendarDate(eventDate)) {
+        return NextResponse.json(
+          { error: "This event date is in the past." },
+          { status: 400 }
+        );
+      }
     }
 
     const [event] = await db
@@ -110,6 +137,12 @@ export async function PATCH(
 
     const updates: Partial<typeof weddingEvents.$inferInsert> = {};
     if (typeof body.time === "string" && body.time.trim()) {
+      if (!isValidEventTime(body.time)) {
+        return NextResponse.json(
+          { error: "Please enter a valid event time (HH:MM)." },
+          { status: 400 }
+        );
+      }
       updates.time = body.time.trim().slice(0, 20);
     }
     if (typeof body.title === "string" && body.title.trim()) {
@@ -124,7 +157,35 @@ export async function PATCH(
         : null;
     }
     if (body.eventDate !== undefined) {
-      updates.eventDate = body.eventDate ? String(body.eventDate).trim().slice(0, 20) : null;
+      if (body.eventDate) {
+        const eventDate = String(body.eventDate).trim();
+        if (!isValidCalendarDate(eventDate)) {
+          return NextResponse.json(
+            { error: "Please pick a real event date." },
+            { status: 400 }
+          );
+        }
+        if (isPastCalendarDate(eventDate)) {
+          // Allow keeping an already-past date unchanged; reject
+          // moving an event into the past.
+          const [current] = await db
+            .select({ eventDate: weddingEvents.eventDate })
+            .from(weddingEvents)
+            .where(
+              and(eq(weddingEvents.id, body.eventId), eq(weddingEvents.weddingId, id))
+            )
+            .limit(1);
+          if (current?.eventDate !== eventDate) {
+            return NextResponse.json(
+              { error: "This event date is in the past." },
+              { status: 400 }
+            );
+          }
+        }
+        updates.eventDate = eventDate;
+      } else {
+        updates.eventDate = null;
+      }
     }
     if (body.venueAddress !== undefined) {
       updates.venueAddress = body.venueAddress ? String(body.venueAddress).trim().slice(0, 300) : null;

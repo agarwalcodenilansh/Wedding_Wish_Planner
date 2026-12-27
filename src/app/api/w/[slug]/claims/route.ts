@@ -1,9 +1,18 @@
 import { NextResponse } from "next/server";
 import { and, count, eq, gte, sql } from "drizzle-orm";
+import crypto from "crypto";
 import { db } from "@/db";
 import { claims, goals, weddings } from "@/db/schema";
-import { buildUpiLink, computeGoalProgress } from "@/lib/format";
+import {
+  buildUpiLink,
+  claimHoldExpiresAt,
+  computeGoalProgress,
+  isActiveClaim,
+} from "@/lib/format";
 import { ensureDemoSeeded } from "@/lib/seed";
+import { isDemoSlug } from "@/lib/demo";
+import { isUuid } from "@/lib/auth";
+import { hashClaimCancelToken } from "@/lib/security";
 
 class ConflictError extends Error {
   constructor(message: string) {
@@ -26,6 +35,19 @@ export async function POST(
   try {
     await ensureDemoSeeded();
     const { slug } = await context.params;
+
+    // The demo wedding is read-only: no claim, no payment details, ever.
+    if (isDemoSlug(slug)) {
+      return NextResponse.json(
+        {
+          error:
+            "This is a demo wedding — gifting is disabled here and no payment can be made.",
+          code: "DEMO_READ_ONLY",
+        },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json().catch(() => ({}));
 
     const weddingRows = await db
@@ -81,12 +103,18 @@ export async function POST(
     const method = body.method === "cash" ? "cash" : "upi";
     const rawMessage = String(body.message ?? "").trim();
 
-    if (!goalId) {
+    if (!goalId || !isUuid(goalId)) {
       return NextResponse.json(
         { error: "Please select a goal." },
         { status: 400 }
       );
     }
+
+    const rawIdempotencyKey = String(body.idempotencyKey ?? "").trim();
+    const idempotencyKey =
+      rawIdempotencyKey.length >= 8 && rawIdempotencyKey.length <= 80
+        ? rawIdempotencyKey
+        : null;
 
     if (!rawName && !wedding.allowAnonymous) {
       return NextResponse.json(
@@ -133,10 +161,37 @@ export async function POST(
         throw new BadRequestError("This goal is no longer accepting gifts.");
       }
 
+      // Idempotent replay: a retried submit with the same key returns
+      // the original claim instead of double-pledging.
+      if (idempotencyKey) {
+        const [replay] = await tx
+          .select()
+          .from(claims)
+          .where(
+            and(
+              eq(claims.weddingId, wedding.id),
+              eq(claims.idempotencyKey, idempotencyKey)
+            )
+          )
+          .limit(1);
+        if (replay) {
+          return {
+            claim: replay,
+            goalTitle: row.title,
+            goalType: row.type,
+            cancelToken: null as string | null,
+            replayed: true,
+          };
+        }
+      }
+
       const existingClaims = await tx
         .select({
           status: claims.status,
           amount: claims.amount,
+          guestName: claims.guestName,
+          guestIp: claims.guestIp,
+          createdAt: claims.createdAt,
         })
         .from(claims)
         .where(eq(claims.goalId, row.id));
@@ -190,6 +245,25 @@ export async function POST(
         }
       }
 
+      // Duplicate guard: same guest, same goal, same amount, still
+      // active, from the same connection in the last 10 minutes is a
+      // double-submit, not a second gift.
+      const tenMinutesAgo = Date.now() - 10 * 60 * 1000;
+      const duplicate = existingClaims.some(
+        (c) =>
+          isActiveClaim(c) &&
+          c.guestIp === guestIp &&
+          c.guestName.trim().toLowerCase() === guestName.toLowerCase() &&
+          (c.amount ?? null) === validatedAmount &&
+          c.createdAt.getTime() >= tenMinutesAgo
+      );
+      if (duplicate) {
+        throw new ConflictError(
+          "This looks like the same gift submitted twice — your earlier pledge is already saved."
+        );
+      }
+
+      const cancelToken = crypto.randomBytes(24).toString("base64url");
       const [inserted] = await tx
         .insert(claims)
         .values({
@@ -202,10 +276,18 @@ export async function POST(
           method,
           status: "claimed",
           guestIp,
+          cancelTokenHash: hashClaimCancelToken(cancelToken),
+          idempotencyKey,
         })
         .returning();
 
-      return { claim: inserted, goalTitle: row.title, goalType: row.type };
+      return {
+        claim: inserted,
+        goalTitle: row.title,
+        goalType: row.type,
+        cancelToken: cancelToken as string | null,
+        replayed: false,
+      };
     });
 
     const coupleName = `${wedding.partner1Name} & ${wedding.partner2Name}`;
@@ -220,6 +302,10 @@ export async function POST(
     return NextResponse.json(
       {
         ok: true,
+        replayed: createdClaim.replayed,
+        // Lets this guest cancel their own unpaid pledge. Null on an
+        // idempotent replay (the original response carried it).
+        cancelToken: createdClaim.cancelToken,
         claim: {
           id: createdClaim.claim.id,
           goalId: createdClaim.claim.goalId,
@@ -229,6 +315,7 @@ export async function POST(
           amount: createdClaim.claim.amount,
           method: createdClaim.claim.method,
           status: createdClaim.claim.status,
+          holdExpiresAt: claimHoldExpiresAt(createdClaim.claim).toISOString(),
         },
         payment:
           method === "upi"
@@ -240,7 +327,7 @@ export async function POST(
               }
             : null,
       },
-      { status: 201 }
+      { status: createdClaim.replayed ? 200 : 201 }
     );
   } catch (err) {
     if (err instanceof ConflictError) {

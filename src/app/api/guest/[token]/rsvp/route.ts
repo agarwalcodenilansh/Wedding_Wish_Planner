@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import { guestEventRsvps, guests, weddingEvents, weddings } from "@/db/schema";
+import { sortWeddingEvents } from "@/lib/format";
 
 /**
  * Guest RSVP via personal invite token — no OTP, no login.
@@ -76,7 +77,7 @@ export async function GET(
         whatsappOptIn: guest.whatsappOptIn,
       },
       wedding,
-      events,
+      events: sortWeddingEvents(events, wedding?.weddingDate),
       rsvps,
     });
   } catch (err) {
@@ -139,13 +140,16 @@ export async function POST(
         const eventId = String(r.eventId ?? "");
         if (!validIds.has(eventId)) continue;
         const status = STATUSES.has(r.status) ? r.status : "maybe";
+        // Cap at the invited party size: a guest invited as 2 cannot
+        // RSVP 50 and wreck the caterer's headcount.
         const partyRaw = Number(r.partyCount ?? guest.partySize);
+        const invitedMax = Math.max(1, Math.min(guest.partySize, 50));
         const partyCount =
           status === "no"
             ? 0
-            : Number.isInteger(partyRaw) && partyRaw >= 1 && partyRaw <= 50
-              ? partyRaw
-              : guest.partySize;
+            : Number.isInteger(partyRaw) && partyRaw >= 1
+              ? Math.min(partyRaw, invitedMax)
+              : invitedMax;
         const mealPreference = r.mealPreference
           ? String(r.mealPreference).trim().slice(0, 40)
           : null;

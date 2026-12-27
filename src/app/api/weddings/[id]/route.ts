@@ -14,9 +14,14 @@ import { getSessionCouple } from "@/lib/auth";
 import { isCardTemplateId } from "@/lib/card-templates";
 import {
   computeGoalProgress,
+  isActiveClaim,
+  isClaimExpired,
   isNeedsReview,
+  isPastCalendarDate,
+  isValidCalendarDate,
   isValidUpiId,
   parseWeddingPhotos,
+  sortWeddingEvents,
 } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -95,19 +100,33 @@ export async function GET(
 
     const enrichedClaims = allClaims.map((c) => ({
       ...c,
+      // Never leak the guest's cancel credential, even hashed.
+      cancelTokenHash: undefined,
       needsReview: isNeedsReview(c),
+      expired: isClaimExpired(c),
+      effectiveStatus: isClaimExpired(c) ? "expired" : c.status,
     }));
 
-    const totalReceived = allClaims
+    // Summary must reconcile with the goal cards: claims on deleted
+    // goals stay in history but leave the totals, and expired pledges
+    // no longer count as pledged.
+    const deletedGoalIds = new Set(
+      allGoals.filter((g) => g.status === "deleted").map((g) => g.id)
+    );
+    const summaryClaims = allClaims.filter(
+      (c) => !c.goalId || !deletedGoalIds.has(c.goalId)
+    );
+
+    const totalReceived = summaryClaims
       .filter((c) => c.status === "received")
       .reduce((sum, c) => sum + (c.amount ?? 0), 0);
 
-    const totalPledged = allClaims
-      .filter((c) => c.status === "claimed")
+    const totalPledged = summaryClaims
+      .filter((c) => c.status === "claimed" && isActiveClaim(c))
       .reduce((sum, c) => sum + (c.amount ?? 0), 0);
 
-    const activeClaimsCount = allClaims.filter(
-      (c) => c.status === "claimed" || c.status === "received"
+    const activeClaimsCount = summaryClaims.filter((c) =>
+      isActiveClaim(c)
     ).length;
 
     const needsReviewCount = enrichedClaims.filter((c) => c.needsReview).length;
@@ -118,7 +137,7 @@ export async function GET(
       goals: activeGoals,
       claims: enrichedClaims,
       receivedGifts: allReceived,
-      events: allEvents,
+      events: sortWeddingEvents(allEvents, wedding.weddingDate),
       checklist: allChecklist,
       songs: allSongs,
       summary: {
@@ -181,7 +200,22 @@ export async function PATCH(
     }
 
     if (typeof body.weddingDate === "string" && body.weddingDate.trim()) {
-      updates.weddingDate = body.weddingDate.trim();
+      const val = body.weddingDate.trim();
+      if (!isValidCalendarDate(val)) {
+        return NextResponse.json(
+          { error: "Please pick a real wedding date." },
+          { status: 400 }
+        );
+      }
+      // Changing to a past date is a mistake; keeping an already-past
+      // date (wedding done, editing other settings) is fine.
+      if (val !== existing[0].weddingDate && isPastCalendarDate(val)) {
+        return NextResponse.json(
+          { error: "Your wedding date is in the past — please pick the upcoming date." },
+          { status: 400 }
+        );
+      }
+      updates.weddingDate = val;
     }
 
     if (typeof body.story === "string") {

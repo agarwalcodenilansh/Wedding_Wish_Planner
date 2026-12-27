@@ -3,7 +3,12 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { goals, receivedGifts, weddings } from "@/db/schema";
 import { getSessionCouple } from "@/lib/auth";
-import { generateWeddingSlug, isValidUpiId } from "@/lib/format";
+import {
+  generateWeddingSlug,
+  isPastCalendarDate,
+  isValidCalendarDate,
+  isValidUpiId,
+} from "@/lib/format";
 import { isCardTemplateId } from "@/lib/card-templates";
 
 interface IncomingGoal {
@@ -73,9 +78,15 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!weddingDate) {
+    if (!isValidCalendarDate(weddingDate)) {
       return NextResponse.json(
-        { error: "Please pick your wedding date." },
+        { error: "Please pick a real wedding date." },
+        { status: 400 }
+      );
+    }
+    if (isPastCalendarDate(weddingDate)) {
+      return NextResponse.json(
+        { error: "Your wedding date is in the past — please pick the upcoming date." },
         { status: 400 }
       );
     }

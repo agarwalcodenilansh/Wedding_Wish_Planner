@@ -35,6 +35,11 @@ export async function PATCH(
     if (body.status && ["claimed", "received", "cancelled"].includes(body.status)) {
       updates.status = body.status;
       updates.confirmedAt = body.status === "received" ? new Date() : null;
+      // Restoring an old/cancelled pledge restarts its 14-day hold,
+      // otherwise it would be expired again instantly.
+      if (body.status === "claimed" && rows[0].claim.status !== "claimed") {
+        updates.createdAt = new Date();
+      }
     }
 
     // Support editing the actual received amount (PRD Section 24: "Guest pays a different amount than claimed")
@@ -59,7 +64,10 @@ export async function PATCH(
       .where(eq(claims.id, claimId))
       .returning();
 
-    return NextResponse.json({ ok: true, claim: updated });
+    return NextResponse.json({
+      ok: true,
+      claim: { ...updated, cancelTokenHash: undefined },
+    });
   } catch (err) {
     console.error("PATCH /api/claims/[claimId] error:", err);
     return NextResponse.json(
