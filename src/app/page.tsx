@@ -20,6 +20,32 @@ import { getCouplePrimaryWedding, getSessionCouple } from "@/lib/auth";
 import { DEMO_SLUG, ensureDemoSeeded } from "@/lib/seed";
 import { CARD_TEMPLATES } from "@/lib/card-templates";
 import { InvitationCardPreview } from "@/components/InvitationCardPreview";
+import { PhotoCollage, type CollagePhoto } from "@/components/PhotoCollage";
+import { PhotoMarquee, Reveal, WeddingStory } from "@/components/home/HomeAnimations";
+
+const collagePhotos: CollagePhoto[] = [
+  { src: "/images/collage/couple-close.jpg", alt: "The couple sharing a quiet moment in their wedding finery", width: 452, height: 678 },
+  { src: "/images/collage/lakeside-kiss.jpg", alt: "A first kiss beneath the floral arch with the mountains behind", width: 479, height: 640 },
+  { src: "/images/collage/ring-hands.jpg", alt: "Hands meeting during the ring exchange", width: 480, height: 269 },
+  { src: "/images/collage/jaimala-red.jpg", alt: "The red dupatta moment during the varmala", width: 387, height: 516 },
+  { src: "/images/collage/mandap-blessing.jpg", alt: "A blessing showered over the bride at the white mandap", width: 800, height: 1200 },
+  { src: "/images/collage/flower-shower.jpg", alt: "Flower petals raining over the wedding mandap", width: 678, height: 452 },
+  { src: "/images/collage/first-dance.jpg", alt: "First dance beneath the barn chandeliers", width: 480, height: 638 },
+  { src: "/images/collage/street-laughter.jpg", alt: "The couple laughing through the street with a bouquet of pink flowers", width: 335, height: 597 },
+  { src: "/images/collage/marigold-shower.jpg", alt: "Marigold petals falling around the couple", width: 679, height: 450 },
+  { src: "/images/collage/aisle-procession.jpg", alt: "Bridesmaids leading the procession into the ceremony", width: 415, height: 739 },
+  { src: "/images/collage/confetti-celebration.jpg", alt: "Family and friends celebrating under a shower of rose petals", width: 447, height: 447 },
+];
+
+const PETALS = [
+  { left: "6%", size: 12, delay: "0s", dur: "11s" },
+  { left: "18%", size: 9, delay: "2.5s", dur: "13s" },
+  { left: "34%", size: 14, delay: "1.2s", dur: "10s" },
+  { left: "52%", size: 10, delay: "4s", dur: "14s" },
+  { left: "68%", size: 13, delay: "0.8s", dur: "12s" },
+  { left: "82%", size: 9, delay: "3.2s", dur: "11.5s" },
+  { left: "93%", size: 12, delay: "5s", dur: "13.5s" },
+];
 
 export const dynamic = "force-dynamic";
 
@@ -266,14 +292,35 @@ export default async function HomePage() {
       <main>
         {/* Hero */}
         <section className="relative overflow-hidden bg-[#420615]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/wedding-backdrop.jpg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+          />
           <div
             className="pointer-events-none absolute inset-0"
             aria-hidden
             style={{
               background:
-                "radial-gradient(ellipse 75% 55% at 15% -5%, rgba(201,162,39,.22), transparent 60%), radial-gradient(ellipse 70% 60% at 95% 110%, rgba(122,14,42,.9), transparent 65%), linear-gradient(165deg, #5C0A1E 0%, #420615 70%)",
+                "radial-gradient(ellipse 75% 55% at 15% -5%, rgba(201,162,39,.22), transparent 60%), linear-gradient(165deg, rgba(92,10,30,.88) 0%, rgba(66,6,21,.94) 70%)",
             }}
           />
+          <div className="hero-petals pointer-events-none absolute inset-0" aria-hidden>
+            {PETALS.map((petal, i) => (
+              <span
+                key={i}
+                style={{
+                  left: petal.left,
+                  width: petal.size,
+                  height: petal.size,
+                  animationDelay: petal.delay,
+                  animationDuration: petal.dur,
+                }}
+              />
+            ))}
+          </div>
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-24 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:pb-28">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A227]">
@@ -312,7 +359,7 @@ export default async function HomePage() {
                 ))}
               </ul>
             </div>
-            <WhatsAppMock />
+            <Reveal variant="zoom" delay={150}><div className="float-slow"><WhatsAppMock /></div></Reveal>
           </div>
         </section>
 
@@ -326,6 +373,42 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* Photo collage — owner favourite, restored */}
+        <section className="relative overflow-hidden bg-[#2A050F]">
+          <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+            <Reveal className="text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A227]">
+                Every little detail, one beautiful beginning
+              </p>
+              <h2 className="mx-auto mt-4 max-w-3xl text-3xl leading-tight text-[#FFF9EE] sm:text-5xl">
+                More than a wedding,{" "}
+                <span className="italic text-[#F6E7C1]">a lifetime of memories begins here.</span>
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#EEE7DA]">
+                From the first invitation to the last dance — har pal, har photo,
+                har rishtedaar, ek hi jagah. Photo par touch karo, rang aa jayega.
+              </p>
+            </Reveal>
+            <Reveal variant="zoom" delay={120} className="mt-12">
+              <PhotoCollage photos={collagePhotos} />
+            </Reveal>
+            <div className="mt-12">
+              <PhotoMarquee
+                photos={[
+                  { src: "/images/story/puja.webp", alt: "Puja" },
+                  { src: "/images/story/haldi.webp", alt: "Haldi" },
+                  { src: "/images/story/mehndi.webp", alt: "Mehndi" },
+                  { src: "/images/collage/first-dance.jpg", alt: "Sangeet" },
+                  { src: "/images/collage/jaimala-red.jpg", alt: "Jaimala" },
+                  { src: "/images/story/shagun.webp", alt: "Shagun" },
+                  { src: "/images/collage/confetti-celebration.jpg", alt: "Reception" },
+                  { src: "/images/collage/marigold-shower.jpg", alt: "Marigold shower" },
+                ]}
+              />
+            </div>
+          </div>
         </section>
 
         {/* Problem */}
@@ -350,6 +433,8 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
+
+        <WeddingStory />
 
         {/* Features */}
         <section id="features" className="scroll-mt-24 bg-[#5C0A1E]">
@@ -451,11 +536,12 @@ export default async function HomePage() {
               </Link>
             </div>
             <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-              {cardTeaser.map((t) => (
+              {cardTeaser.map((t, i) => (
+                <Reveal key={t.id} variant="flip" delay={(i % 4) * 110}>
                 <Link
                   key={t.id}
                   href="/wedding-cards"
-                  className="group overflow-hidden rounded-[22px] border border-[#C9A227]/40 bg-[#1E1B18] shadow-[0_16px_36px_-20px_rgba(66,6,21,0.7)] transition hover:border-[#C9A227]"
+                  className="group block h-full overflow-hidden rounded-[22px] border border-[#C9A227]/40 bg-[#1E1B18] shadow-[0_16px_36px_-20px_rgba(66,6,21,0.7)] transition hover:border-[#C9A227]"
                 >
                   <InvitationCardPreview
                     template={t}
@@ -471,6 +557,7 @@ export default async function HomePage() {
                     <ArrowRight className="h-4 w-4 shrink-0 text-[#C9A227] transition group-hover:translate-x-0.5" />
                   </span>
                 </Link>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -621,12 +708,20 @@ export default async function HomePage() {
 
         {/* Sample + final CTA */}
         <section className="relative overflow-hidden bg-[#420615]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/collage/flower-shower.jpg"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+          />
           <div
             className="pointer-events-none absolute inset-0"
             aria-hidden
             style={{
               background:
-                "radial-gradient(ellipse 70% 60% at 50% -10%, rgba(201,162,39,.25), transparent 60%), linear-gradient(170deg, #5C0A1E, #420615 75%)",
+                "radial-gradient(ellipse 70% 60% at 50% -10%, rgba(201,162,39,.25), transparent 60%), linear-gradient(170deg, rgba(92,10,30,.9), rgba(66,6,21,.95) 75%)",
             }}
           />
           <div className="relative mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
