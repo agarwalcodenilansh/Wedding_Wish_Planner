@@ -65,9 +65,19 @@ export function InvitationCardPreview({
       )}
 
       {/* Readability scrim only where artwork is dark/busy behind text */}
-      {light && template.artwork && (
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_46%_at_50%_47%,rgba(10,6,24,0.52),transparent_72%)]" />
-      )}
+      {template.artwork &&
+        (light ? (
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_46%_at_50%_47%,rgba(10,6,24,0.52),transparent_72%)]" />
+        ) : (
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: `radial-gradient(ellipse 68% 40% at 50% ${
+                template.textZone === "upper" ? "30%" : "50%"
+              }, rgba(255,249,238,0.55), transparent 72%)`,
+            }}
+          />
+        ))}
 
       <div
         className={`absolute inset-0 flex flex-col items-center px-[13%] text-center ${zoneClass}`}

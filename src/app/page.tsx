@@ -184,7 +184,7 @@ function WhatsAppMock() {
       </div>
 
       {/* Headcount preview card */}
-      <div className="absolute -bottom-8 -left-3 w-[230px] rounded-3xl border border-[#C9A227]/60 bg-[#FFF9EE] p-4 shadow-[0_24px_50px_-16px_rgba(0,0,0,0.7)] sm:-left-14">
+      <div className="relative z-10 mx-auto -mt-7 w-[260px] max-w-[86%] rounded-3xl border border-[#C9A227]/60 bg-[#FFF9EE] p-4 shadow-[0_24px_50px_-16px_rgba(0,0,0,0.7)] sm:-left-14">
         <p className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-[#9A7B1E]">
           Headcount <span className="normal-case tracking-normal text-[#9A7B1E]/70">example</span>
         </p>
@@ -237,16 +237,16 @@ export default async function HomePage() {
             </span>
           </Link>
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-semibold tracking-[0.1em] text-[#EEE7DA]">
-            <a href="#features" className="inline-flex min-h-[40px] items-center hover:text-[#F6E7C1]">
+            <a href="#features" className="hidden min-h-[40px] items-center hover:text-[#F6E7C1] md:inline-flex">
               Features
             </a>
             <Link href="/wedding-cards" className="inline-flex min-h-[40px] items-center hover:text-[#F6E7C1]">
               Wedding Cards
             </Link>
-            <a href="#pricing" className="inline-flex min-h-[40px] items-center hover:text-[#F6E7C1]">
+            <a href="#pricing" className="hidden min-h-[40px] items-center hover:text-[#F6E7C1] md:inline-flex">
               Pricing
             </a>
-            <a href="#faq" className="inline-flex min-h-[40px] items-center hover:text-[#F6E7C1]">
+            <a href="#faq" className="hidden min-h-[40px] items-center hover:text-[#F6E7C1] md:inline-flex">
               FAQ
             </a>
             <Link href={`/w/${DEMO_SLUG}`} className="inline-flex min-h-[40px] items-center hover:text-[#F6E7C1]">
