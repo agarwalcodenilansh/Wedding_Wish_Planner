@@ -1,0 +1,393 @@
+"use client";
+
+import { use, useEffect, useState } from "react";
+import { Calendar, CheckCircle2, Clock, MapPin, Shirt } from "lucide-react";
+
+/**
+ * Guest RSVP page — personal invite link, no OTP, no login.
+ * Hindi-first, elder-friendly: bade button, saaf shabdon me.
+ */
+
+interface InviteEvent {
+  id: string;
+  title: string;
+  time: string;
+  eventDate: string | null;
+  location: string | null;
+  venueAddress: string | null;
+  mapUrl: string | null;
+  dressCode: string | null;
+  description: string | null;
+}
+
+interface InviteData {
+  guest: {
+    name: string;
+    side: string;
+    partySize: number;
+    diet: string | null;
+    whatsappOptIn: boolean;
+  };
+  wedding: {
+    partner1Name: string;
+    partner2Name: string;
+    weddingDate: string;
+    slug: string;
+  } | null;
+  events: InviteEvent[];
+  rsvps: { eventId: string; status: string; partyCount: number; mealPreference: string | null }[];
+}
+
+type Answer = { status: "yes" | "no" | "maybe" | ""; partyCount: number; meal: string };
+
+function formatDate(iso: string | null) {
+  if (!iso) return null;
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("hi-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+export default function InvitePage({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}) {
+  const { token } = use(params);
+  const [data, setData] = useState<InviteData | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<Record<string, Answer>>({});
+  const [diet, setDiet] = useState("");
+  const [whatsapp, setWhatsapp] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch(`/api/guest/${encodeURIComponent(token)}/rsvp`, { cache: "no-store" })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("not-found");
+        return (await res.json()) as InviteData;
+      })
+      .then((payload) => {
+        setData(payload);
+        setDiet(payload.guest.diet ?? "");
+        setWhatsapp(payload.guest.whatsappOptIn);
+        const initial: Record<string, Answer> = {};
+        for (const ev of payload.events) {
+          const existing = payload.rsvps.find((r) => r.eventId === ev.id);
+          initial[ev.id] = {
+            status: (existing?.status as Answer["status"]) ?? "",
+            partyCount: existing?.partyCount || payload.guest.partySize || 1,
+            meal: existing?.mealPreference ?? "",
+          };
+        }
+        setAnswers(initial);
+        if (payload.rsvps.length > 0) setSaved(true);
+      })
+      .catch(() =>
+        setLoadError(
+          "Ye invite link sahi nahi lag raha. Kripya parivaar se naya link maangein."
+        )
+      );
+  }, [token]);
+
+  function setAnswer(eventId: string, patch: Partial<Answer>) {
+    setSaved(false);
+    setAnswers((prev) => ({
+      ...prev,
+      [eventId]: { ...(prev[eventId] ?? { status: "", partyCount: 1, meal: "" }), ...patch },
+    }));
+  }
+
+  async function handleSubmit() {
+    if (!data) return;
+    const responses = data.events
+      .filter((ev) => answers[ev.id]?.status)
+      .map((ev) => ({
+        eventId: ev.id,
+        status: answers[ev.id].status,
+        partyCount: answers[ev.id].partyCount,
+        mealPreference: answers[ev.id].meal || undefined,
+      }));
+    if (responses.length === 0) {
+      setError("Kripya kam se kam ek karyakram ke liye jawab chunein — हाँ, नहीं या शायद।");
+      return;
+    }
+    setSaving(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/guest/${encodeURIComponent(token)}/rsvp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ responses, whatsappOptIn: whatsapp, diet }),
+      });
+      if (!res.ok) {
+        const payload = await res.json().catch(() => ({}));
+        setError(payload.error || "Jawab save nahi hua. Dobara koshish karein.");
+        return;
+      }
+      setSaved(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      setError("Network me dikkat hai. Dobara koshish karein.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (loadError) {
+    return (
+      <main className="mx-auto flex min-h-screen max-w-xl items-center px-5 py-10">
+        <div className="w-full rounded-3xl border border-[#E5DCC8] bg-white p-8 text-center shadow-sm">
+          <p className="text-lg leading-relaxed text-[#231B16]">{loadError}</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (!data) {
+    return (
+      <main className="mx-auto flex min-h-screen max-w-xl items-center justify-center px-5">
+        <p className="text-lg text-[#6B5D4F]">निमंत्रण खुल रहा है…</p>
+      </main>
+    );
+  }
+
+  const couple = data.wedding
+    ? `${data.wedding.partner1Name} ❤️ ${data.wedding.partner2Name}`
+    : "शादी का निमंत्रण";
+
+  return (
+    <main className="mx-auto min-h-screen max-w-xl px-4 py-8 sm:px-5">
+      <header className="text-center">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#85866B]">
+          ॥ शुभ विवाह ॥
+        </p>
+        <h1 className="mt-3 text-3xl font-bold leading-snug text-[#231B16] sm:text-4xl">
+          {couple}
+        </h1>
+        {data.wedding && (
+          <p className="mt-2 text-lg text-[#6B5D4F]">
+            {formatDate(data.wedding.weddingDate.slice(0, 10))}
+          </p>
+        )}
+        <p className="mt-5 text-lg leading-relaxed text-[#231B16]">
+          नमस्ते <strong>{data.guest.name}</strong> जी 🙏
+        </p>
+        <p className="mt-1 text-base leading-relaxed text-[#6B5D4F]">
+          Aapko shaadi ke karyakramon me bulaya gaya hai. Neeche har karyakram ke
+          liye batayein — aap aa rahe hain ya nahi. Koi login ya OTP nahi chahiye.
+        </p>
+      </header>
+
+      {saved && (
+        <div className="mt-6 flex items-start gap-3 rounded-3xl border border-[#A9BC96] bg-[#F1F5EA] p-5">
+          <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#5C6B4C]" />
+          <div>
+            <p className="text-lg font-bold text-[#3E4A33]">धन्यवाद! Aapka jawab mil gaya hai।</p>
+            <p className="mt-1 text-base text-[#5C6B4C]">
+              Plan badle to isi link ko dobara kholkar jawab badal sakte hain.
+            </p>
+          </div>
+        </div>
+      )}
+
+      <section className="mt-7 space-y-5">
+        {data.events.length === 0 && (
+          <p className="rounded-3xl border border-[#E5DCC8] bg-white p-6 text-center text-lg text-[#6B5D4F]">
+            Karyakramon ki jaankari jald aayegi.
+          </p>
+        )}
+        {data.events.map((ev) => {
+          const ans = answers[ev.id] ?? { status: "" as const, partyCount: 1, meal: "" };
+          return (
+            <article
+              key={ev.id}
+              className="rounded-3xl border border-[#E5DCC8] bg-white p-5 shadow-sm sm:p-6"
+            >
+              <h2 className="text-2xl font-bold text-[#231B16]">{ev.title}</h2>
+              <div className="mt-3 space-y-1.5 text-base text-[#6B5D4F]">
+                {ev.eventDate && (
+                  <p className="flex items-center gap-2">
+                    <Calendar className="h-5 w-5 shrink-0 text-[#85866B]" />
+                    {formatDate(ev.eventDate)}
+                  </p>
+                )}
+                {ev.time && (
+                  <p className="flex items-center gap-2">
+                    <Clock className="h-5 w-5 shrink-0 text-[#85866B]" />
+                    Samay: {ev.time}
+                  </p>
+                )}
+                {(ev.location || ev.venueAddress) && (
+                  <p className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#85866B]" />
+                    <span>
+                      {[ev.location, ev.venueAddress].filter(Boolean).join(", ")}
+                      {ev.mapUrl && (
+                        <>
+                          {" "}
+                          <a
+                            href={ev.mapUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-[#5C6B4C] underline"
+                          >
+                            Map par dekhein
+                          </a>
+                        </>
+                      )}
+                    </span>
+                  </p>
+                )}
+                {ev.dressCode && (
+                  <p className="flex items-center gap-2">
+                    <Shirt className="h-5 w-5 shrink-0 text-[#85866B]" />
+                    Pehnaava: {ev.dressCode}
+                  </p>
+                )}
+                {ev.description && <p>{ev.description}</p>}
+              </div>
+
+              <p className="mt-5 text-lg font-semibold text-[#231B16]">
+                Kya aap is karyakram me aayenge?
+              </p>
+              <div className="mt-3 grid grid-cols-3 gap-2.5">
+                {(
+                  [
+                    ["yes", "हाँ, आऊँगा/आऊँगी"],
+                    ["maybe", "शायद"],
+                    ["no", "नहीं आ पाऊँगा"],
+                  ] as const
+                ).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setAnswer(ev.id, { status: value })}
+                    aria-pressed={ans.status === value}
+                    className={`min-h-[56px] rounded-2xl border-2 px-2 py-3 text-base font-bold leading-tight transition ${
+                      ans.status === value
+                        ? value === "yes"
+                          ? "border-[#5C6B4C] bg-[#5C6B4C] text-white"
+                          : value === "no"
+                            ? "border-[#B84A39] bg-[#B84A39] text-white"
+                            : "border-[#B7A991] bg-[#B7A991] text-white"
+                        : "border-[#E5DCC8] bg-[#FDFBF7] text-[#231B16] hover:border-[#B7A991]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {ans.status !== "" && ans.status !== "no" && (
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label className="text-base font-semibold text-[#231B16]">
+                    Kul kitne log aayenge?
+                    <span className="mt-2 flex items-center gap-3">
+                      <button
+                        type="button"
+                        aria-label="Ek kam"
+                        onClick={() =>
+                          setAnswer(ev.id, { partyCount: Math.max(1, ans.partyCount - 1) })
+                        }
+                        className="h-12 w-12 rounded-full border-2 border-[#E5DCC8] bg-[#FDFBF7] text-2xl font-bold"
+                      >
+                        −
+                      </button>
+                      <span className="min-w-[2ch] text-center text-2xl font-bold tabular-nums">
+                        {ans.partyCount}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Ek zyada"
+                        onClick={() =>
+                          setAnswer(ev.id, { partyCount: Math.min(50, ans.partyCount + 1) })
+                        }
+                        className="h-12 w-12 rounded-full border-2 border-[#E5DCC8] bg-[#FDFBF7] text-2xl font-bold"
+                      >
+                        +
+                      </button>
+                    </span>
+                  </label>
+                  <label className="text-base font-semibold text-[#231B16]">
+                    Khana kaisa chahiye?
+                    <select
+                      value={ans.meal}
+                      onChange={(e) => setAnswer(ev.id, { meal: e.target.value })}
+                      className="mt-2 min-h-[48px] w-full rounded-2xl border-2 border-[#E5DCC8] bg-[#FDFBF7] px-3 text-base"
+                    >
+                      <option value="">Chunein (optional)</option>
+                      <option value="veg">शाकाहारी (Veg)</option>
+                      <option value="jain">Jain (bina lahsun-pyaaz)</option>
+                      <option value="non-veg">Non-veg</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </section>
+
+      <section className="mt-6 rounded-3xl border border-[#E5DCC8] bg-white p-5 shadow-sm sm:p-6">
+        <label className="block text-lg font-semibold text-[#231B16]">
+          Aapke khane ki pasand (sab karyakramon ke liye)
+          <select
+            value={diet}
+            onChange={(e) => {
+              setDiet(e.target.value);
+              setSaved(false);
+            }}
+            className="mt-2 min-h-[52px] w-full rounded-2xl border-2 border-[#E5DCC8] bg-[#FDFBF7] px-3 text-base"
+          >
+            <option value="">Chunein (optional)</option>
+            <option value="veg">शाकाहारी (Veg)</option>
+            <option value="jain">Jain (bina lahsun-pyaaz)</option>
+            <option value="non-veg">Non-veg</option>
+          </select>
+        </label>
+
+        <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl bg-[#F1F5EA] p-4">
+          <input
+            type="checkbox"
+            checked={whatsapp}
+            onChange={(e) => {
+              setWhatsapp(e.target.checked);
+              setSaved(false);
+            }}
+            className="mt-1 h-6 w-6 shrink-0 accent-[#5C6B4C]"
+          />
+          <span className="text-base leading-relaxed text-[#3E4A33]">
+            <strong>WhatsApp par jaankari bhejein</strong> — har karyakram se pehle
+            samay aur jagah ki yaad dilane ke liye. Spam nahi bheja jayega.
+          </span>
+        </label>
+      </section>
+
+      {error && (
+        <p className="mt-4 rounded-2xl border border-[#B84A39]/40 bg-[#FDF0EC] p-4 text-base font-semibold text-[#8C3527]">
+          {error}
+        </p>
+      )}
+
+      <button
+        type="button"
+        onClick={handleSubmit}
+        disabled={saving}
+        className="mt-6 min-h-[60px] w-full rounded-full bg-[#5C6B4C] px-6 text-xl font-bold text-white shadow-sm transition hover:bg-[#4A573D] disabled:opacity-50"
+      >
+        {saving ? "Bheja ja raha hai…" : saved ? "Jawab badalkar dobara bhejein" : "जवाब भेजें"}
+      </button>
+
+      <p className="mt-5 pb-4 text-center text-sm text-[#6B5D4F]">
+        Ye link sirf aapke liye hai. Jawab badalna ho to yahi link dobara kholein.
+      </p>
+    </main>
+  );
+}

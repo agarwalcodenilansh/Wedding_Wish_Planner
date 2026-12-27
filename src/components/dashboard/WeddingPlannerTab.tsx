@@ -128,28 +128,62 @@ export function WeddingPlannerTab({
   const [newEventTime, setNewEventTime] = useState("");
   const [newEventTitle, setNewEventTitle] = useState("");
   const [newEventLocation, setNewEventLocation] = useState("");
+  const [newEventDate, setNewEventDate] = useState("");
+  const [newEventVenueAddress, setNewEventVenueAddress] = useState("");
+  const [newEventMapUrl, setNewEventMapUrl] = useState("");
+  const [newEventDressCode, setNewEventDressCode] = useState("");
   const [newEventIcon, setNewEventIcon] = useState("ceremony");
   const [isAddingEvent, setIsAddingEvent] = useState(false);
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
+
+  function resetEventForm() {
+    setNewEventTime("");
+    setNewEventTitle("");
+    setNewEventLocation("");
+    setNewEventDate("");
+    setNewEventVenueAddress("");
+    setNewEventMapUrl("");
+    setNewEventDressCode("");
+    setEditingEventId(null);
+    setIsAddingEvent(false);
+  }
+
+  function startEditEvent(evt: DashboardEvent) {
+    setEditingEventId(evt.id);
+    setNewEventTime(evt.time);
+    setNewEventTitle(evt.title);
+    setNewEventLocation(evt.location || "");
+    setNewEventDate(evt.eventDate || "");
+    setNewEventVenueAddress(evt.venueAddress || "");
+    setNewEventMapUrl(evt.mapUrl || "");
+    setNewEventDressCode(evt.dressCode || "");
+    setNewEventIcon(evt.icon || "ceremony");
+    setIsAddingEvent(true);
+  }
 
   async function handleAddEvent(e: React.FormEvent) {
     e.preventDefault();
     if (!newEventTime.trim() || !newEventTitle.trim()) return;
     try {
+      const payload = {
+        time: newEventTime.trim(),
+        title: newEventTitle.trim(),
+        location: newEventLocation.trim(),
+        eventDate: newEventDate || null,
+        venueAddress: newEventVenueAddress.trim() || null,
+        mapUrl: newEventMapUrl.trim() || null,
+        dressCode: newEventDressCode.trim() || null,
+        icon: newEventIcon,
+      };
       const res = await fetch(`/api/weddings/${wedding.id}/events`, {
-        method: "POST",
+        method: editingEventId ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          time: newEventTime.trim(),
-          title: newEventTitle.trim(),
-          location: newEventLocation.trim(),
-          icon: newEventIcon,
-        }),
+        body: JSON.stringify(
+          editingEventId ? { eventId: editingEventId, ...payload } : payload
+        ),
       });
       if (res.ok) {
-        setNewEventTime("");
-        setNewEventTitle("");
-        setNewEventLocation("");
-        setIsAddingEvent(false);
+        resetEventForm();
         await onRefresh();
       }
     } catch (err) {
@@ -424,7 +458,7 @@ export function WeddingPlannerTab({
               onSubmit={handleAddEvent}
               className="rounded-3xl border border-[#B7A991] bg-[#FAF7F0]/[0.08] p-5 space-y-3"
             >
-              <h4 className="text-sm font-bold text-[#FAF7F0]">Add New Wedding Day Event</h4>
+              <h4 className="text-sm font-bold text-[#FAF7F0]">{editingEventId ? "Function edit karo" : "Naya function add karo (haldi, mehndi, sangeet…)"}</h4>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input
                   type="text"
@@ -449,6 +483,36 @@ export function WeddingPlannerTab({
                   onChange={(e) => setNewEventLocation(e.target.value)}
                   className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
                 />
+                <label className="text-xs text-[#EEE7DA]/70">
+                  Function ki date
+                  <input
+                    type="date"
+                    value={newEventDate}
+                    onChange={(e) => setNewEventDate(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] [color-scheme:dark]"
+                  />
+                </label>
+                <input
+                  type="text"
+                  placeholder="Poora pata (venue address)"
+                  value={newEventVenueAddress}
+                  onChange={(e) => setNewEventVenueAddress(e.target.value)}
+                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] sm:self-end"
+                />
+                <input
+                  type="url"
+                  placeholder="Google Maps link"
+                  value={newEventMapUrl}
+                  onChange={(e) => setNewEventMapUrl(e.target.value)}
+                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0] sm:self-end"
+                />
+                <input
+                  type="text"
+                  placeholder="Dress code (e.g. Peela / ethnic)"
+                  value={newEventDressCode}
+                  onChange={(e) => setNewEventDressCode(e.target.value)}
+                  className="rounded-xl border border-[#FAF7F0]/12 bg-[#FAF7F0]/[0.05] px-3.5 py-2 text-sm text-[#FAF7F0]"
+                />
               </div>
               <div className="flex items-center justify-between pt-1">
                 <div className="flex items-center gap-2 text-xs">
@@ -471,7 +535,7 @@ export function WeddingPlannerTab({
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    onClick={() => setIsAddingEvent(false)}
+                    onClick={resetEventForm}
                     className="rounded-xl px-3 py-1.5 text-xs text-[#EEE7DA]/70 hover:bg-[#FAF7F0]/[0.12]"
                   >
                     Cancel
@@ -480,7 +544,7 @@ export function WeddingPlannerTab({
                     type="submit"
                     className="rounded-xl bg-[#85866B] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#696B55]"
                   >
-                    Save Event
+                    {editingEventId ? "Changes save karo" : "Save Event"}
                   </button>
                 </div>
               </div>
@@ -503,8 +567,17 @@ export function WeddingPlannerTab({
                     <div className="flex-1 rounded-2xl border border-[#FAF7F0]/10 bg-[#FAF7F0]/[0.05] p-4 transition hover:border-[#85866B]/40">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-editorial text-lg font-bold text-[#B7A991]">
+                          {evt.eventDate ? `${evt.eventDate} · ` : ""}
                           {evt.time}
                         </span>
+                        <span className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => startEditEvent(evt)}
+                          className="text-xs font-semibold text-[#B7A991] hover:text-[#FAF7F0]"
+                        >
+                          Edit
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteEvent(evt.id)}
@@ -513,12 +586,27 @@ export function WeddingPlannerTab({
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
+                        </span>
                       </div>
                       <h4 className="mt-1 text-base font-bold text-[#FAF7F0]">{evt.title}</h4>
                       {evt.location && (
                         <p className="mt-1 flex items-center gap-1.5 text-xs text-[#EEE7DA]/70">
                           <MapPin className="h-3.5 w-3.5 text-[#B7A991]" />
                           {evt.location}
+                        </p>
+                      )}
+                      {evt.venueAddress && (
+                        <p className="mt-1 text-xs text-[#EEE7DA]/70">{evt.venueAddress}</p>
+                      )}
+                      {(evt.dressCode || evt.mapUrl) && (
+                        <p className="mt-1 text-xs text-[#EEE7DA]/70">
+                          {evt.dressCode ? `Dress code: ${evt.dressCode}` : ""}
+                          {evt.dressCode && evt.mapUrl ? " · " : ""}
+                          {evt.mapUrl && (
+                            <a href={evt.mapUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#B7A991] underline">
+                              Map link
+                            </a>
+                          )}
                         </p>
                       )}
                       {evt.description && (

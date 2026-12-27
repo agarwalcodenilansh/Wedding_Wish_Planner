@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { formatINR, formatWeddingDate } from "@/lib/format";
 import { ClaimsTab } from "./ClaimsTab";
+import { GuestsTab } from "./GuestsTab";
 import { GoalsTab } from "./GoalsTab";
 import { ReceivedGiftsTab } from "./ReceivedGiftsTab";
 import { SettingsTab } from "./SettingsTab";
@@ -27,7 +28,7 @@ import { WeddingPlannerTab } from "./WeddingPlannerTab";
 import { ShareToolkit } from "./ShareModal";
 import type { DashboardPayload } from "./types";
 
-type TabId = "claims" | "goals" | "planner" | "received" | "settings";
+type TabId = "claims" | "guests" | "goals" | "planner" | "received" | "settings";
 
 export function CoupleDashboardClient({
   initialData,
@@ -258,6 +259,12 @@ export function CoupleDashboardClient({
                 icon: Users,
               },
               {
+                id: "guests",
+                label: "Guests & RSVP",
+                count: null,
+                icon: Users,
+              },
+              {
                 id: "goals",
                 label: "Goals",
                 count: goals.length,
@@ -323,6 +330,8 @@ export function CoupleDashboardClient({
               onRefresh={refreshDashboard}
             />
           )}
+
+          {activeTab === "guests" && <GuestsTab weddingId={wedding.id} />}
 
           {activeTab === "goals" && (
             <GoalsTab

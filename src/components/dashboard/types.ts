@@ -71,6 +71,10 @@ export interface DashboardEvent {
   time: string;
   title: string;
   location: string | null;
+  eventDate?: string | null;
+  venueAddress?: string | null;
+  mapUrl?: string | null;
+  dressCode?: string | null;
   description: string | null;
   icon: string;
   sortOrder: number;
