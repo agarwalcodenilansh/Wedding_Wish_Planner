@@ -1,11 +1,13 @@
 import type { Goal, Claim } from "@/db/schema";
+import { formatMoney } from "@/lib/money";
+import { normalizePhone } from "@/lib/phone";
 
+export { formatMoney } from "@/lib/money";
+export { normalizePhone, displayPhone } from "@/lib/phone";
+
+/** @deprecated Use formatMoney(amount, wedding.currency). INR only. */
 export function formatINR(amount: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+  return formatMoney(amount, "INR");
 }
 
 export function formatWeddingDate(dateStr: string, lang: "en" | "hi" = "en"): string {
@@ -126,32 +128,15 @@ export function parseWeddingPhotos(raw: unknown): string[] {
     .slice(0, MAX_WEDDING_PHOTOS);
 }
 
+/**
+ * @deprecated Explicit-India wrapper kept for legacy callers. New code
+ * must use normalizePhone(input, { defaultCountry }) with the country
+ * the user actually picked — a bare number is never silently +91.
+ */
 export function normalizeIndianPhone(input: string): string | null {
-  const digits = input.replace(/\D/g, "");
-  if (digits.length === 10 && /^[6-9]\d{9}$/.test(digits)) {
-    return `+91${digits}`;
-  }
-  if (digits.length === 12 && digits.startsWith("91") && /^91[6-9]\d{9}$/.test(digits)) {
-    return `+${digits}`;
-  }
-  // Allow any 10 digits for prototype flexibility (e.g. demo numbers)
-  if (digits.length === 10) {
-    return `+91${digits}`;
-  }
-  if (digits.length === 12 && digits.startsWith("91")) {
-    return `+${digits}`;
-  }
-  return null;
+  return normalizePhone(input, { defaultCountry: "IN" });
 }
 
-export function displayPhone(phone: string): string {
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length === 12 && digits.startsWith("91")) {
-    const local = digits.slice(2);
-    return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
-  }
-  return phone;
-}
 
 const UPI_REGEX = /^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9.-]{1,64}$/;
 

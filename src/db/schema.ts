@@ -11,7 +11,11 @@ import {
 
 export const couples = pgTable("couples", {
   id: uuid("id").defaultRandom().primaryKey(),
-  phone: text("phone").notNull().unique(),
+  // Auth identity: a couple signs in by phone OR email (Sprint 3).
+  // At least one is always set (enforced in the auth routes); each is
+  // unique when present. Existing phone couples are untouched.
+  phone: text("phone").unique(),
+  email: text("email").unique(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -19,7 +23,12 @@ export const otpCodes = pgTable(
   "otp_codes",
   {
     id: uuid("id").defaultRandom().primaryKey(),
-    phone: text("phone").notNull(),
+    // Legacy phone column (kept for existing rows); new codes key on
+    // `identifier` + `channel` so email OTP shares the same table,
+    // attempt caps, expiry and invalidation rules.
+    phone: text("phone"),
+    identifier: text("identifier"),
+    channel: text("channel").default("phone").notNull(), // 'phone' | 'email'
     code: text("code").notNull(),
     expiresAt: timestamp("expires_at").notNull(),
     used: boolean("used").default(false).notNull(),
@@ -27,7 +36,10 @@ export const otpCodes = pgTable(
     attempts: integer("attempts").default(0).notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
   },
-  (table) => [index("otp_codes_phone_idx").on(table.phone)]
+  (table) => [
+    index("otp_codes_phone_idx").on(table.phone),
+    index("otp_codes_identifier_idx").on(table.identifier),
+  ]
 );
 
 export const sessions = pgTable(
@@ -58,8 +70,16 @@ export const weddings = pgTable(
     story: text("story").notNull(),
     coverImage: text("cover_image"),
     photos: text("photos"), // JSON array of image URLs; first photo is the cover
-    upiId: text("upi_id").notNull(),
+    // Money (Sprint 3): currency for every amount on this wedding;
+    // payment rails are all optional — UPI for India, a PayPal /
+    // payment link and/or bank details text anywhere else. A couple
+    // with none of them can still publish (guests gift in person).
+    currency: text("currency").default("INR").notNull(),
+    timezone: text("timezone").default("Asia/Kolkata").notNull(),
+    upiId: text("upi_id"),
     upiQrImage: text("upi_qr_image"),
+    paymentLink: text("payment_link"),
+    bankDetails: text("bank_details"),
     showNames: boolean("show_names").default(false).notNull(),
     showAmounts: boolean("show_amounts").default(false).notNull(),
     allowAnonymous: boolean("allow_anonymous").default(false).notNull(),
@@ -72,7 +92,7 @@ export const weddings = pgTable(
     driveUrl: text("drive_url"),
     showPlaylist: boolean("show_playlist").default(true).notNull(),
     // Invitation card template id (src/lib/card-templates.ts). Nullable:
-    // app layer defaults to 'shaadi-pheras' when null.
+    // app layer defaults to the global minimal B/W design when null.
     cardTemplateId: text("card_template_id"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
@@ -117,7 +137,7 @@ export const claims = pgTable(
     guestName: text("guest_name").notNull(),
     amount: integer("amount"),
     message: text("message"),
-    method: text("method").notNull(), // 'upi' | 'cash'
+    method: text("method").notNull(), // 'upi' | 'payment_link' | 'bank' | 'cash'
     status: text("status").default("claimed").notNull(), // 'claimed' | 'received' | 'cancelled'
     guestIp: text("guest_ip"),
     // Hash of the one-time token handed to the guest at claim time so
@@ -217,12 +237,14 @@ export const guests = pgTable(
       .notNull()
       .references(() => weddings.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
-    phone: text("phone"), // normalized +91... when known
-    side: text("side").default("both").notNull(), // 'bride' | 'groom' | 'both'
+    phone: text("phone"), // normalized E.164 (+<country>...) when known
+    // 'bride' = partner 1's side, 'groom' = partner 2's side; only
+    // ever labelled with partner names (src/lib/cultural.ts).
+    side: text("side").default("both").notNull(),
     relation: text("relation"), // e.g. "Mamaji", "College friends"
     groupName: text("group_name"), // e.g. "Sharma family"
     partySize: integer("party_size").default(1).notNull(), // invited headcount incl. plus-ones
-    diet: text("diet"), // 'veg' | 'jain' | 'non-veg' | free text
+    diet: text("diet"), // DIET_OPTIONS value (veg/vegan/halal/kosher/...) | free text
     notes: text("notes"),
     // Personal invite link token: guest RSVPs without OTP/login.
     // Treat like a password for this guest's RSVP only.

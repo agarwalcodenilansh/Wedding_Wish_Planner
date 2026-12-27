@@ -10,7 +10,8 @@
     "db:studio": "drizzle-kit studio",
     "db:push": "drizzle-kit push",
     "db:local": "node scripts/local-db.mjs",
-    "seed:local": "node scripts/seed-local.mjs"
+    "seed:local": "node scripts/seed-local.mjs",
+    "test:global": "node scripts/test-global.mjs"
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",

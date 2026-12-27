@@ -52,7 +52,15 @@ export interface CardTemplate {
   description: string;
 }
 
-export const DEFAULT_CARD_TEMPLATE_ID = "shaadi-pheras";
+/**
+ * Global default when a couple has not chosen: the editorial B/W
+ * design that works in every country. Heritage designs (shaadi-pheras
+ * etc.) are a choice, never forced (Sprint 3).
+ */
+export const DEFAULT_CARD_TEMPLATE_ID = "minimal-bw-editorial";
+
+/** localStorage key carrying a gallery choice into setup. */
+export const CARD_TEMPLATE_STORAGE_KEY = "areone-card-template";
 
 export const CARD_TEMPLATES: CardTemplate[] = [
   {
