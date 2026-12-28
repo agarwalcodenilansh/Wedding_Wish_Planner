@@ -34,6 +34,13 @@ export interface HomeCopy {
   storyBody: string;
   storyChapterLabel: string;
   chapters: Array<{ title: string; body: string; widgetTitle: string; widgetBody: string }>;
+  scrollCard: {
+    eyebrow: string; titleA: string; titleB: string; body: string;
+    steps: Array<{ title: string; body: string }>;
+    together: string; names: string; date: string; venue: string;
+    functions: string[]; rsvp: string[]; goal: string; goalAmount: string;
+    complete: string; example: string;
+  };
   featuresEyebrow: string;
   featuresTitleA: string;
   featuresTitleB: string;
@@ -147,6 +154,31 @@ export const HOME_COPY: Record<SupportedLang, HomeCopy> = {
       { title: "Gifts, with meaning", body: "No more duplicate gifts. You list your dreams — honeymoon, first home — and guests send gifts directly to you. 0% cut; we never touch the money.", widgetTitle: "Gift goal", widgetBody: "Honeymoon fund · direct · 0% cut · no duplicates" },
       { title: "Reception and memories", body: "The last night, a shower of petals, and everyone's photos in one place. The wedding ends, but the story stays — exactly as you lived it.", widgetTitle: "Memories", widgetBody: "Photos, RSVP and gifts — all on one link." },
     ],
+    scrollCard: {
+      eyebrow: "Scroll — watch the card complete itself",
+      titleA: "Guests are happy.",
+      titleB: "Nobody is hustling.",
+      body: "Keep scrolling. Name by name, celebration by celebration, the invitation card completes itself — while everyone simply enjoys the wedding.",
+      steps: [
+        { title: "Two names, one beginning", body: "The couple creates the wedding once. No spreadsheets, no scattered chats — one beautiful page begins." },
+        { title: "The date appears", body: "Every guest sees the same true date and countdown, in their own language." },
+        { title: "The venue finds everyone", body: "Address and map travel with the card. The \u201cwhere do we come?\u201d calls never happen." },
+        { title: "Every celebration, listed", body: "Haldi, sangeet, ceremony, reception — each function with its own time and place." },
+        { title: "RSVPs tick themselves in", body: "Guests answer per celebration on one personal link. Real headcounts, zero chasing." },
+        { title: "Gifts fill a dream", body: "Shagun goals fill up directly — no duplicates, 0% cut, money straight to the couple." },
+        { title: "The card is complete", body: "Invitation, RSVP and gifts on one live link. The guests dance; AreOne holds the list." },
+      ],
+      together: "Together with their families",
+      names: "Aarav & Diya",
+      date: "Saturday, 14 February 2027",
+      venue: "The Tamarind Tree, Bengaluru",
+      functions: ["Haldi · Thu 11 Feb", "Sangeet · Fri 12 Feb", "Ceremony · Sat 14 Feb", "Reception · Sun 15 Feb"],
+      rsvp: ["Haldi ✓ 86", "Sangeet ✓ 142", "Ceremony ✓ 248"],
+      goal: "Honeymoon fund",
+      goalAmount: "₹1,02,000 of ₹1,50,000",
+      complete: "Invitation complete — see you there!",
+      example: "Example card",
+    },
     featuresEyebrow: "Everything, in one place",
     featuresTitleA: "One link.",
     featuresTitleB: "The whole wedding, handled.",
@@ -287,6 +319,31 @@ export const HOME_COPY: Record<SupportedLang, HomeCopy> = {
       { title: "Shagun, matlab ke saath", body: "Do mixer grinder wali galti dobara nahi. Couple apne sapne list karta hai — honeymoon, pehla ghar — aur guest shagun seedha couple ke UPI par bhejta hai. 0% cut, hum paisa chhoote bhi nahi.", widgetTitle: "Shagun goal", widgetBody: "Honeymoon fund · seedha UPI · 0% cut · duplicate nahi" },
       { title: "Reception aur yaadein", body: "Aakhri raat, phoolon ki baarish aur sabki photos ek jagah. Shaadi khatam ho jaati hai, par kahaani reh jaati hai — bilkul waise jaise aapne jee thi.", widgetTitle: "Yaadein", widgetBody: "Photos, RSVP aur shagun — sab ek link par." },
     ],
+    scrollCard: {
+      eyebrow: "Scroll karo — card khud complete hoga",
+      titleA: "Mehmaan khush hain.",
+      titleB: "Hustle kisi ko nahi.",
+      body: "Neeche scroll karte jao. Naam, taareekh, karyakram — invitation card khud complete hota jayega, aur sab bas shaadi enjoy karenge.",
+      steps: [
+        { title: "Do naam, ek shuruaat", body: "Couple shaadi ek baar banata hai. Excel nahi, bikhre groups nahi — ek khoobsurat page shuru." },
+        { title: "Taareekh aa gayi", body: "Har guest ko wahi sahi taareekh aur countdown, apni bhasha me." },
+        { title: "Jagah sab tak pahunchi", body: "Address aur map card ke saath chalta hai. \u201cKaha aana hai?\u201d wale phone nahi aate." },
+        { title: "Har karyakram, saaf list me", body: "Haldi, sangeet, shaadi, reception — har function ka apna samay aur jagah." },
+        { title: "RSVP khud tick hote gaye", body: "Guest ek personal link par har function ka jawab deta hai. Pakka headcount, peeche padna zero." },
+        { title: "Shagun sapna pura karta hai", body: "Shagun goals seedha bharte hain — duplicate nahi, 0% cut, paisa seedha couple ko." },
+        { title: "Card complete ho gaya", body: "Invitation, RSVP aur shagun ek live link par. Mehmaan naachte hain; list AreOne sambhalta hai." },
+      ],
+      together: "Parivaaron ke aashirvaad ke saath",
+      names: "Aarav & Diya",
+      date: "Shanivaar, 14 February 2027",
+      venue: "The Tamarind Tree, Bengaluru",
+      functions: ["Haldi · Guru 11 Feb", "Sangeet · Shukra 12 Feb", "Shaadi · Shani 14 Feb", "Reception · Ravi 15 Feb"],
+      rsvp: ["Haldi ✓ 86", "Sangeet ✓ 142", "Shaadi ✓ 248"],
+      goal: "Honeymoon fund",
+      goalAmount: "₹1,50,000 me se ₹1,02,000",
+      complete: "Invitation complete — milte hain shaadi me!",
+      example: "Example card",
+    },
     featuresEyebrow: "Sab kuch, ek jagah",
     featuresTitleA: "Ek link.",
     featuresTitleB: "Poori shaadi sambhal jaati hai.",

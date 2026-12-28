@@ -117,120 +117,192 @@ export function PhotoMarquee({ photos }: { photos: { src: string; alt: string }[
   );
 }
 
-type Chapter = {
-  id: string;
-  step: string;
-  title: string;
-  hindi: string;
-  body: string;
-  photo: string;
-  alt: string;
-  widget: ReactNode;
-};
+/**
+ * Scroll-driven invitation card: as the visitor scrolls, the card
+ * completes itself piece by piece (names -> date -> venue ->
+ * functions -> RSVP ticks -> shagun goal -> complete card with
+ * petals), over original happy-guests artwork. Guests happy,
+ * nobody hustling. Reduced-motion shows the completed card.
+ */
+export function ScrollCard({ copy }: { copy: HomeCopy }) {
+  const c = copy.scrollCard;
+  const [active, setActive] = useState(0);
+  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
 
-function Bar({ label, pct, value }: { label: string; pct: number; value: string }) {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reduced-motion: show completed card
+      setActive(c.steps.length - 1);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            const idx = Number((e.target as HTMLElement).dataset.step ?? 0);
+            setActive((prev) => Math.max(prev, idx));
+          }
+        }
+      },
+      { rootMargin: "-42% 0px -42% 0px", threshold: 0 },
+    );
+    stepRefs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [c.steps.length]);
+
+  const piece = (step: number) =>
+    `transition-all duration-700 ease-out ${
+      active >= step ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+    }`;
+  const skeleton = (step: number, cls: string) =>
+    active >= step ? "hidden" : `block rounded-full bg-[#1A1714]/10 ${cls}`;
+
   return (
-    <div>
-      <div className="flex items-center justify-between text-xs font-semibold">
-        <span>{label}</span>
-        <span className="tabular-nums">{value}</span>
-      </div>
-      <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#1A1714]/10">
-        <div
-          className="fill-bar h-full rounded-full bg-gradient-to-r from-[#C9A227] to-[#1A1714]"
-          style={{ ["--fill" as string]: `${pct}%` }}
+    <section aria-label={c.titleA} className="relative overflow-x-clip bg-[#14100D]">
+      {/* Original artwork: happy guests, no hustle (not the Pinterest reference) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/happy-guests-celebration.webp"
+          alt=""
+          loading="lazy"
+          className="sticky top-0 h-screen w-full object-cover opacity-70"
         />
       </div>
-    </div>
-  );
-}
-
-function WidgetCard({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="mt-5 rounded-3xl border border-[#E3D9C8] bg-white p-5 shadow-[0_20px_44px_-24px_rgba(26,23,20,0.45)]">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8A6D1F]">
-        {title} · example
-      </p>
-      <div className="mt-3 space-y-3 text-[#1A1714]">{children}</div>
-    </div>
-  );
-}
-
-const CHAPTER_META: Array<Omit<Chapter, "title" | "body" | "widget"> & { barPct?: number }> = [
-  { id: "puja", step: "01", hindi: "॥ शुभ आरंभ ॥", photo: "/images/story/puja.webp", alt: "Diyas and marigolds at the wedding puja" },
-  { id: "haldi", step: "02", hindi: "हल्दी", photo: "/images/story/haldi.webp", alt: "Marigold shower at the haldi ceremony", barPct: 72 },
-  { id: "mehndi", step: "03", hindi: "मेहंदी", photo: "/images/story/mehndi.webp", alt: "Mehndi being applied to the bride's hands", barPct: 64 },
-  { id: "sangeet", step: "04", hindi: "संगीत", photo: "/images/collage/first-dance.jpg", alt: "First dance at the sangeet" },
-  { id: "pheras", step: "05", hindi: "फेरे", photo: "/images/collage/jaimala-red.jpg", alt: "The jaimala moment, red dupatta" },
-  { id: "shagun", step: "06", hindi: "शगुन", photo: "/images/story/shagun.webp", alt: "A shagun envelope given by elders' hands", barPct: 68 },
-  { id: "reception", step: "07", hindi: "स्वागत", photo: "/images/collage/confetti-celebration.jpg", alt: "Family celebrating under rose petals" },
-];
-
-/** Animated wedding-story chapters: scroll and the wedding unfolds.
- *  Ivory & Ink surface; copy comes from the homepage locale catalog. */
-export function WeddingStory({ copy }: { copy: HomeCopy }) {
-  return (
-    <section aria-label={copy.storyTitleA} className="relative overflow-hidden bg-[#FAF7F2]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(20,16,13,.82), rgba(20,16,13,.38) 30%, rgba(20,16,13,.5) 70%, rgba(20,16,13,.9))",
+        }}
+      />
       <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <Reveal className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A6D1F]">
-            {copy.storyEyebrow}
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E8CF8F]">
+            {c.eyebrow}
           </p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-3xl leading-tight text-[#1A1714] sm:text-5xl">
-            {copy.storyTitleA}{" "}
-            <span className="italic text-[#5C0A1E]">{copy.storyTitleB}</span>
+          <h2 className="mx-auto mt-4 max-w-3xl text-3xl leading-tight text-[#FAF7F2] sm:text-5xl">
+            {c.titleA} <span className="italic text-[#F6E7C1]">{c.titleB}</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#5A5348]">
-            {copy.storyBody}
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#EFE8DC]">
+            {c.body}
           </p>
         </Reveal>
 
-        <div className="story-rail relative mt-16 space-y-20 sm:space-y-28">
-          {CHAPTER_META.map((meta, index) => {
-            const chapter = copy.chapters[index];
-            const flip = index % 2 === 1;
-            return (
-              <article
-                key={meta.id}
-                className="relative grid items-center gap-8 md:grid-cols-2 md:gap-14"
-              >
-                <span className="story-dot" aria-hidden>
-                  {meta.step}
+        <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          {/* The completing card — sticky while steps scroll past */}
+          <div className="sticky top-20 z-10 self-start lg:top-24">
+            <div className="relative mx-auto max-w-[420px] overflow-hidden rounded-[28px] border border-[#C9A227]/70 bg-[#FAF7F2] px-6 py-7 text-center shadow-[0_50px_100px_-40px_rgba(0,0,0,.85)] sm:px-9 sm:py-9">
+              {active >= c.steps.length - 1 && (
+                <span aria-hidden className="petals">
+                  {Array.from({ length: 18 }).map((_, i) => (
+                    <i key={i} style={{ left: `${(i * 53) % 100}%`, animationDelay: `${(i % 6) * 0.35}s` }} />
+                  ))}
                 </span>
-                <Reveal variant={flip ? "right" : "left"} className={flip ? "md:order-2" : ""}>
-                  <div className="story-photo group">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={meta.photo} alt={meta.alt} loading="lazy" />
-                    <span className="story-photo-shine" aria-hidden />
-                    <span className="absolute bottom-4 left-4 rounded-full bg-[#1A1714]/85 px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#FAF7F2] backdrop-blur">
-                      {meta.hindi}
-                    </span>
-                  </div>
-                </Reveal>
-                <Reveal variant={flip ? "left" : "right"} delay={120} className={flip ? "md:order-1" : ""}>
-                  <div className="pl-14 md:pl-0">
-                    <p className="font-editorial text-lg italic text-[#8A6D1F]">
-                      {copy.storyChapterLabel} {meta.step}
-                    </p>
-                    <h3 className="mt-2 text-3xl leading-tight text-[#1A1714] sm:text-4xl">
-                      {chapter.title}
-                    </h3>
-                    <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5A5348]">
-                      {chapter.body}
-                    </p>
-                    <WidgetCard title={chapter.widgetTitle}>
-                      {meta.barPct ? (
-                        <Bar label={chapter.widgetTitle} pct={meta.barPct} value="" />
-                      ) : null}
-                      <p className="text-sm leading-relaxed text-[#5A5348]">
-                        {chapter.widgetBody}
-                      </p>
-                    </WidgetCard>
-                  </div>
-                </Reveal>
-              </article>
-            );
-          })}
+              )}
+              <div className="flex gap-1.5" aria-hidden>
+                {c.steps.map((_, i) => (
+                  <span
+                    key={i}
+                    className={`h-1 flex-1 rounded-full transition-colors duration-500 ${
+                      active >= i ? "bg-[#C9A227]" : "bg-[#1A1714]/12"
+                    }`}
+                  />
+                ))}
+              </div>
+              <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.24em] text-[#8A6D1F]">
+                {c.example} · AreOne
+              </p>
+              <div className="invite-arch mx-auto mt-4 max-w-[320px] px-5 py-6">
+                <p className={`text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5A5348] ${piece(0)}`}>
+                  {c.together}
+                </p>
+                <p className={`font-script mt-2 text-4xl leading-tight text-[#1A1714] sm:text-[42px] ${piece(0)}`}>
+                  {c.names}
+                </p>
+                <span className={`${skeleton(0, "mx-auto mt-3 h-8 w-44")}`} aria-hidden />
+                <div className="mx-auto my-4 flex max-w-[180px] items-center gap-2" aria-hidden>
+                  <span className="h-px flex-1 bg-[#C9A227]" />
+                  <span className="text-[#C9A227]">◆</span>
+                  <span className="h-px flex-1 bg-[#C9A227]" />
+                </div>
+                <p className={`font-editorial text-lg font-semibold text-[#1A1714] ${piece(1)}`}>{c.date}</p>
+                <span className={`${skeleton(1, "mx-auto h-5 w-40")}`} aria-hidden />
+                <p className={`mt-1 text-sm text-[#5A5348] ${piece(2)}`}>{c.venue}</p>
+                <span className={`${skeleton(2, "mx-auto mt-1 h-4 w-48")}`} aria-hidden />
+              </div>
+
+              <ul className={`mt-5 grid grid-cols-2 gap-2 text-left ${piece(3)}`}>
+                {c.functions.map((fn) => (
+                  <li key={fn} className="rounded-xl border border-[#E3D9C8] bg-white px-3 py-2 text-xs font-semibold text-[#1A1714]">
+                    {fn}
+                  </li>
+                ))}
+              </ul>
+              <div className={`${skeleton(3, "mt-5 h-16 w-full !rounded-2xl")}`} aria-hidden />
+
+              <div className={`mt-4 flex flex-wrap justify-center gap-2 ${piece(4)}`}>
+                {c.rsvp.map((r) => (
+                  <span key={r} className="rounded-full bg-[#1A1714] px-3 py-1.5 text-xs font-semibold text-[#FAF7F2]">
+                    {r}
+                  </span>
+                ))}
+              </div>
+
+              <div className={`mt-5 text-left ${piece(5)}`}>
+                <div className="flex items-baseline justify-between text-xs font-semibold">
+                  <span className="uppercase tracking-[0.14em] text-[#8A6D1F]">{c.goal}</span>
+                  <span className="tabular-nums text-[#1A1714]">{c.goalAmount}</span>
+                </div>
+                <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#1A1714]/10">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#C9A227] to-[#5C0A1E] transition-[width] duration-1000 ease-out"
+                    style={{ width: active >= 5 ? "68%" : "0%" }}
+                  />
+                </div>
+              </div>
+
+              <p
+                className={`mt-6 rounded-full bg-[#5C0A1E] px-4 py-3 text-sm font-semibold text-[#FAF7F2] ${piece(6)}`}
+                aria-live="polite"
+              >
+                {active >= 6 ? c.complete : "\u00a0"}
+              </p>
+            </div>
+          </div>
+
+          {/* Steps scrolling past the card */}
+          <ol className="relative z-0 space-y-5 lg:space-y-0">
+            {c.steps.map((step, i) => (
+              <li
+                key={step.title}
+                data-step={i}
+                ref={(el) => {
+                  stepRefs.current[i] = el;
+                }}
+                className="flex items-center lg:min-h-[62vh]"
+              >
+                <article
+                  className={`w-full rounded-[26px] border p-7 backdrop-blur transition-all duration-700 sm:p-8 ${
+                    active >= i
+                      ? "border-[#C9A227]/70 bg-[#FAF7F2]/95 shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)]"
+                      : "border-white/15 bg-[#14100D]/55"
+                  }`}
+                >
+                  <p className={`font-editorial text-lg italic ${active >= i ? "text-[#8A6D1F]" : "text-[#E8CF8F]"}`}>
+                    {String(i + 1).padStart(2, "0")} / {String(c.steps.length).padStart(2, "0")}
+                  </p>
+                  <h3 className={`mt-2 text-2xl leading-snug sm:text-3xl ${active >= i ? "text-[#1A1714]" : "text-[#FAF7F2]"}`}>
+                    {step.title}
+                  </h3>
+                  <p className={`mt-3 text-base leading-relaxed ${active >= i ? "text-[#5A5348]" : "text-[#EFE8DC]"}`}>
+                    {step.body}
+                  </p>
+                </article>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

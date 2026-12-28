@@ -58,10 +58,10 @@
     font-family: var(--font-sans), var(--font-devanagari), system-ui, sans-serif;
     background-color: var(--ivory);
     color: var(--ink);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--ivory);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
@@ -226,3 +226,11 @@
   .fill-bar{transition:none}
   .story-photo img{transform:none;transition:none}
 }
+
+/* Scroll-card completion petals */
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals i{position:absolute;top:-14px;width:9px;height:13px;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#F6E7C1,#C9A227);opacity:0;animation:petalFall 3.4s ease-in infinite}
+.petals i:nth-child(odd){background:linear-gradient(135deg,#E9B7C4,#5C0A1E)}
+@keyframes petalFall{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.95}100%{transform:translateY(560px) rotate(320deg);opacity:0}}
+.hero-backdrop{filter:grayscale(1) blur(7px) brightness(.62);transform:scale(1.08)}
+@media (prefers-reduced-motion: reduce){.petals{display:none}}

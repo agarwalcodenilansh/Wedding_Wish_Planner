@@ -8,13 +8,10 @@ import {
   CheckCircle2,
   Clock,
   Copy,
-  Disc3,
   Gift,
   Heart,
   MapPin,
-  Music,
   PauseCircle,
-  Plus,
   ShieldCheck,
   Sparkles,
   Upload,
@@ -32,7 +29,6 @@ import {
   DinnerSettingIcon,
   DiscoBallPartyIcon,
   LocationArrivalIcon,
-  MusicNoteIllustration,
   ToastGlassesIcon,
   VenueChapelIcon,
 } from "@/components/WeddingIcons";
@@ -126,13 +122,6 @@ export function GuestWeddingClient({
   // Hashtag copied state
   const [copiedHashtag, setCopiedHashtag] = useState(false);
 
-  // Add song modal
-  const [showAddSongModal, setShowAddSongModal] = useState(false);
-  const [songTitle, setSongTitle] = useState("");
-  const [songArtist, setSongArtist] = useState("");
-  const [songGuestName, setSongGuestName] = useState("");
-  const [submittingSong, setSubmittingSong] = useState(false);
-  const [songSuccess, setSongSuccess] = useState(false);
 
   // Event detail modal / view details
   const [viewingEvent, setViewingEvent] = useState<{
@@ -154,7 +143,7 @@ export function GuestWeddingClient({
     seconds: number;
   }>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
-  const { wedding, goals, receivedGifts, events = [], songs = [] } = data;
+  const { wedding, goals, receivedGifts, events = [] } = data;
   const t = GUEST_COPY[lang];
   const coupleName = `${wedding.partner1Name} & ${wedding.partner2Name}`;
   const weddingHashtag = wedding.hashtag || `${wedding.partner1Name}And${wedding.partner2Name}`;
@@ -235,36 +224,6 @@ export function GuestWeddingClient({
     navigator.clipboard.writeText(`#${weddingHashtag}`);
     setCopiedHashtag(true);
     setTimeout(() => setCopiedHashtag(false), 2000);
-  }
-
-  async function handleSongSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!songTitle.trim() || !songArtist.trim()) return;
-    setSubmittingSong(true);
-    try {
-      const res = await fetch(`/api/w/${encodeURIComponent(wedding.slug)}/songs`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: songTitle.trim(),
-          artist: songArtist.trim(),
-          requestedBy: songGuestName.trim() || "A Guest",
-        }),
-      });
-      if (res.ok) {
-        setSongSuccess(true);
-        setSongTitle("");
-        setSongArtist("");
-        setSongGuestName("");
-        setTimeout(() => {
-          setSongSuccess(false);
-          setShowAddSongModal(false);
-        }, 1500);
-        await refreshPageData();
-      }
-    } finally {
-      setSubmittingSong(false);
-    }
   }
 
   function renderStatusChip(goal: PublicGoal) {
@@ -725,62 +684,6 @@ export function GuestWeddingClient({
           </div>
         </section>
 
-        {/* Playlist */}
-        {wedding.showPlaylist !== false && (
-          <section className="mt-16 text-center sm:mt-24" aria-label={lang === "hi" ? "Playlist" : "Wedding playlist"}>
-            <div className="flex justify-center">
-              <MusicNoteIllustration className="h-11 w-11 text-[#8A6D1F]" />
-            </div>
-            <h2 className="font-editorial mt-3 text-3xl font-medium uppercase tracking-[0.14em] text-[#1A1714] sm:text-4xl">
-              {lang === "hi" ? "Shaadi ki playlist" : "Our wedding playlist"}
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-base text-[#5A5348]">
-              {lang === "hi"
-                ? "Ek gaana jodein jo sabko nacha de!"
-                : "Add a song to get us dancing all night long!"}
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setShowAddSongModal(true)}
-                className="btn-invite inline-flex min-h-[52px] items-center gap-2 rounded-full px-8 text-sm font-semibold uppercase tracking-[0.14em]"
-              >
-                <Plus className="h-4 w-4" />
-                {lang === "hi" ? "Gaana jodein" : "Add a song"}
-              </button>
-              {wedding.spotifyUrl && (
-                <a
-                  href={wedding.spotifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-ivory-ghost min-h-[52px] whitespace-nowrap px-8 text-sm font-semibold uppercase tracking-[0.14em]"
-                >
-                  Spotify
-                </a>
-              )}
-            </div>
-            {songs.length > 0 && (
-              <div className="mx-auto mt-8 max-w-2xl border-t border-[#E3D9C8] pt-6 text-left">
-                <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6D1F]">
-                  {lang === "hi" ? "Mehmaanon ke gaane" : "Guest song requests"} ({songs.length})
-                </p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {songs.slice(0, 8).map((s) => (
-                    <span
-                      key={s.id}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#E3D9C8] bg-white px-3.5 py-1.5 text-sm text-[#1A1714]"
-                    >
-                      <Disc3 className="h-3.5 w-3.5 text-[#8A6D1F]" />
-                      <span className="font-medium">{s.title}</span>
-                      <span className="text-xs text-[#5A5348]">· {s.artist}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </section>
-        )}
-
         {/* ======================================================== */}
         {/* SHAGUN REGISTRY & MEANINGFUL GOALS (Preserved Backend)   */}
         {/* ======================================================== */}
@@ -1055,90 +958,6 @@ export function GuestWeddingClient({
         onClose={() => setSelectedGoal(null)}
         onClaimSuccess={refreshPageData}
       />
-
-      {/* Add a Song Modal */}
-      {showAddSongModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="paper-panel w-full max-w-sm rounded-[32px] p-6 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Music className="h-5 w-5 text-[#1A1714]" />
-                <h3 className="font-editorial text-2xl font-normal text-[#1A1714]">
-                  Add A Song
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowAddSongModal(false)}
-                className="rounded-full p-1 text-[#5A5348] hover:bg-[#EFE8DC]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <p className="mt-1.5 text-xs text-[#5A5348]">
-              Request a favorite song to get everyone dancing with {coupleName}.
-            </p>
-
-            <form onSubmit={handleSongSubmit} className="mt-4 space-y-3">
-              <div>
-                <label className="block text-xs font-semibold text-[#1A1714]">
-                  Song Title *
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Kala Chashma"
-                  value={songTitle}
-                  onChange={(e) => setSongTitle(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#C9BBA3]/40 bg-[#FAF7F2] px-3.5 py-2 text-xs text-[#1A1714] focus:bg-white focus:outline-none"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#1A1714]">
-                  Artist *
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Amar Arshi & Badshah"
-                  value={songArtist}
-                  onChange={(e) => setSongArtist(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#C9BBA3]/40 bg-[#FAF7F2] px-3.5 py-2 text-xs text-[#1A1714] focus:bg-white focus:outline-none"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#1A1714]">
-                  Your Name (Optional)
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Ananya & Vikram"
-                  value={songGuestName}
-                  onChange={(e) => setSongGuestName(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#C9BBA3]/40 bg-[#FAF7F2] px-3.5 py-2 text-xs text-[#1A1714] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  disabled={submittingSong}
-                  className="btn-olive w-full rounded-full py-2.5 text-xs font-semibold uppercase tracking-wider"
-                >
-                  {songSuccess
-                    ? "✓ Added to Playlist!"
-                    : submittingSong
-                    ? "Submitting..."
-                    : "Add to Queue"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* View Event Details Modal */}
       {viewingEvent && (

@@ -23,7 +23,7 @@ import { HOME_COPY, type HomeCopy } from "@/lib/home-copy";
 import type { SupportedLang } from "@/lib/i18n";
 import { InvitationCardPreview } from "@/components/InvitationCardPreview";
 import { PhotoCollage, type CollagePhoto } from "@/components/PhotoCollage";
-import { PhotoMarquee, Reveal, WeddingStory } from "@/components/home/HomeAnimations";
+import { PhotoMarquee, Reveal, ScrollCard } from "@/components/home/HomeAnimations";
 
 const collagePhotos: CollagePhoto[] = [
   { src: "/images/collage/couple-close.jpg", alt: "The couple sharing a quiet moment in their wedding finery", width: 452, height: 678 },
@@ -153,34 +153,34 @@ export default async function HomePage({
   ).filter((t) => t && t.artwork);
 
   return (
-    <div lang={lang} className="invite-scope overflow-x-hidden bg-[#FAF7F2] text-[#1A1714]">
+    <div lang={lang} className="invite-scope overflow-x-clip bg-[#FAF7F2] text-[#1A1714]">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-[#E3D9C8] bg-[#FAF7F2]/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#14100D]/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 sm:px-8">
           <Link href={lang === "hi" ? "/?lang=hi" : "/"} className="inline-flex items-center gap-3">
-            <span className="font-script text-3xl leading-none text-[#1A1714]">AreOne</span>
-            <span className="hidden border-l border-[#E3D9C8] pl-3 text-xs font-semibold tracking-[0.14em] text-[#5A5348] md:inline">
+            <span className="font-script text-3xl leading-none text-[#FAF7F2]">AreOne</span>
+            <span className="hidden border-l border-white/25 pl-3 text-xs font-semibold tracking-[0.14em] text-[#EFE8DC] md:inline">
               {copy.brandTagline}
             </span>
           </Link>
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-semibold tracking-[0.1em] text-[#5A5348]">
-            <a href="#features" className="hidden min-h-[40px] items-center hover:text-[#1A1714] md:inline-flex">
+          <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-semibold tracking-[0.1em] text-[#EFE8DC]">
+            <a href="#features" className="hidden min-h-[40px] items-center hover:text-white md:inline-flex">
               {copy.nav.features}
             </a>
-            <Link href="/wedding-cards" className="inline-flex min-h-[40px] items-center hover:text-[#1A1714]">
+            <Link href="/wedding-cards" className="inline-flex min-h-[40px] items-center hover:text-white">
               {copy.nav.cards}
             </Link>
-            <a href="#pricing" className="hidden min-h-[40px] items-center hover:text-[#1A1714] md:inline-flex">
+            <a href="#pricing" className="hidden min-h-[40px] items-center hover:text-white md:inline-flex">
               {copy.nav.pricing}
             </a>
-            <a href="#faq" className="hidden min-h-[40px] items-center hover:text-[#1A1714] md:inline-flex">
+            <a href="#faq" className="hidden min-h-[40px] items-center hover:text-white md:inline-flex">
               {copy.nav.faq}
             </a>
-            <Link href={`/w/${DEMO_SLUG}`} className="inline-flex min-h-[40px] items-center hover:text-[#1A1714]">
+            <Link href={`/w/${DEMO_SLUG}`} className="inline-flex min-h-[40px] items-center hover:text-white">
               {copy.nav.demo}
             </Link>
             <span
-              className="inline-flex rounded-full border border-[#E3D9C8] bg-white p-0.5"
+              className="inline-flex rounded-full border border-white/25 bg-white/10 p-0.5"
               role="group"
               aria-label="Language / भाषा"
             >
@@ -188,7 +188,7 @@ export default async function HomePage({
                 href="/"
                 aria-current={lang === "en" ? "true" : undefined}
                 className={`inline-flex min-h-[32px] items-center rounded-full px-3 text-xs font-semibold ${
-                  lang === "en" ? "bg-[#1A1714] text-[#FAF7F2]" : "text-[#5A5348] hover:text-[#1A1714]"
+                  lang === "en" ? "bg-[#FAF7F2] text-[#1A1714]" : "text-[#EFE8DC] hover:text-white"
                 }`}
               >
                 EN
@@ -197,7 +197,7 @@ export default async function HomePage({
                 href="/?lang=hi"
                 aria-current={lang === "hi" ? "true" : undefined}
                 className={`inline-flex min-h-[32px] items-center rounded-full px-3 text-xs font-semibold ${
-                  lang === "hi" ? "bg-[#1A1714] text-[#FAF7F2]" : "text-[#5A5348] hover:text-[#1A1714]"
+                  lang === "hi" ? "bg-[#FAF7F2] text-[#1A1714]" : "text-[#EFE8DC] hover:text-white"
                 }`}
               >
                 हिंदी
@@ -205,7 +205,7 @@ export default async function HomePage({
             </span>
             <Link
               href={coupleCtaHref}
-              className="btn-invite inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-5 text-xs font-semibold tracking-[0.1em]"
+              className="hidden min-h-[44px] items-center gap-1.5 rounded-full bg-[#FAF7F2] px-5 sm:inline-flex text-xs font-semibold tracking-[0.1em] text-[#1A1714] transition hover:bg-[#F6E7C1]"
             >
               {coupleCtaLabel}
               <ArrowRight className="h-4 w-4" />
@@ -215,83 +215,62 @@ export default async function HomePage({
       </header>
 
       <main>
-        {/* Hero — ivory editorial */}
-        <section className="relative overflow-hidden bg-[#FAF7F2]">
-          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-24 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-2 lg:pb-28">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A6D1F]">
-                {copy.heroEyebrow}
+        {/* Hero — owner original: dark blurred B/W backdrop, rich serif, favourite collage */}
+        <section className="relative overflow-hidden bg-[#14100D]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/wedding-backdrop.jpg"
+            alt=""
+            aria-hidden
+            className="hero-backdrop pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 75% 55% at 50% 0%, rgba(250,247,242,.14), transparent 60%), linear-gradient(180deg, rgba(20,16,13,.55), rgba(20,16,13,.78) 55%, rgba(20,16,13,.96))",
+            }}
+          />
+          <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-16 text-center sm:px-8 sm:pt-24">
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#E8CF8F]">
+                {copy.collageEyebrow}
               </p>
-              <h1 className="mt-5 text-4xl leading-[1.12] text-[#1A1714] sm:text-6xl">
-                {copy.heroTitleA}{" "}
-                <span className="italic text-[#5C0A1E]">{copy.heroTitleB}</span>
+              <h1 className="mx-auto mt-6 max-w-4xl text-[42px] leading-[1.08] text-[#FAF7F2] sm:text-7xl">
+                {copy.collageTitleA}{" "}
+                <span className="italic text-[#E8CF8F]">{copy.collageTitleB}</span>
               </h1>
-              <div className="mt-6 h-px w-24 bg-[#C9A227]" aria-hidden />
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5A5348] sm:text-lg">
-                {copy.heroBody}
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#EFE8DC] sm:text-lg">
+                {copy.collageBody}
               </p>
-              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
+              <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
                 <Link
                   href={coupleCtaHref}
-                  className="btn-invite inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full px-8 text-sm font-semibold tracking-[0.08em]"
+                  className="inline-flex min-h-[54px] items-center gap-2 rounded-full bg-[#FAF7F2] px-8 text-sm font-semibold tracking-[0.08em] text-[#1A1714] shadow-[0_20px_44px_-16px_rgba(0,0,0,.8)] transition hover:bg-[#F6E7C1]"
                 >
                   {coupleCtaLabel}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href={`/w/${DEMO_SLUG}`}
-                  className="btn-ivory-ghost min-h-[54px] px-8 text-sm font-semibold tracking-[0.08em]"
+                  className="btn-ghost-light min-h-[54px] px-8 text-sm font-semibold tracking-[0.08em]"
                 >
                   {copy.heroDemo}
                 </Link>
               </div>
-              <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-[#5A5348]">
+              <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-[#EFE8DC]">
                 {copy.heroChecks.map((item) => (
                   <li key={item} className="inline-flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-[#8A6D1F]" /> {item}
+                    <Check className="h-4 w-4 text-[#E8CF8F]" /> {item}
                   </li>
                 ))}
               </ul>
-            </div>
-            <Reveal variant="zoom" delay={150}>
-              <div className="float-slow">
-                <WhatsAppMock copy={copy} />
-              </div>
             </Reveal>
-          </div>
-        </section>
-
-        {/* Trust strip — honest badges only */}
-        <section aria-label="AreOne" className="border-y border-[#E3D9C8] bg-[#EFE8DC]/60">
-          <ul className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-5 text-sm font-semibold text-[#1A1714] sm:px-8">
-            {copy.trustBadges.map((badge) => (
-              <li key={badge} className="inline-flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#8A6D1F]" />
-                {badge}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Photo collage — owner favourite B/W → colour, on ink */}
-        <section className="relative overflow-hidden bg-[#1A1714]">
-          <div className="relative mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <Reveal className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C9A227]">
-                {copy.collageEyebrow}
-              </p>
-              <h2 className="mx-auto mt-4 max-w-3xl text-3xl leading-tight text-[#FAF7F2] sm:text-5xl">
-                {copy.collageTitleA}{" "}
-                <span className="italic text-[#F6E7C1]">{copy.collageTitleB}</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#EFE8DC]">
-                {copy.collageBody}
-              </p>
-            </Reveal>
-            <Reveal variant="zoom" delay={120} className="mt-12">
+            <Reveal variant="zoom" delay={140} className="mt-14 text-left">
               <PhotoCollage photos={collagePhotos} />
             </Reveal>
-            <div className="mt-12">
+            <div className="mt-10">
               <PhotoMarquee
                 photos={[
                   { src: "/images/story/puja.webp", alt: "Puja" },
@@ -305,6 +284,57 @@ export default async function HomePage({
                 ]}
               />
             </div>
+          </div>
+        </section>
+
+        {/* Trust strip — honest badges only */}
+        <section aria-label="AreOne" className="border-b border-[#E3D9C8] bg-[#EFE8DC]/60">
+          <ul className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-5 text-sm font-semibold text-[#1A1714] sm:px-8">
+            {copy.trustBadges.map((badge) => (
+              <li key={badge} className="inline-flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-[#8A6D1F]" />
+                {badge}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* New features on the original theme: one link replaces the group chats */}
+        <section className="relative overflow-hidden bg-[#FAF7F2]">
+          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A6D1F]">
+                {copy.heroEyebrow}
+              </p>
+              <h2 className="mt-5 text-4xl leading-[1.12] text-[#1A1714] sm:text-6xl">
+                {copy.heroTitleA}{" "}
+                <span className="italic text-[#5C0A1E]">{copy.heroTitleB}</span>
+              </h2>
+              <div className="mt-6 h-px w-24 bg-[#C9A227]" aria-hidden />
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5A5348] sm:text-lg">
+                {copy.heroBody}
+              </p>
+              <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
+                <Link
+                  href={coupleCtaHref}
+                  className="btn-invite inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full px-8 text-sm font-semibold tracking-[0.08em]"
+                >
+                  {coupleCtaLabel}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="#features"
+                  className="btn-ivory-ghost min-h-[54px] px-8 text-sm font-semibold tracking-[0.08em]"
+                >
+                  {copy.nav.features}
+                </Link>
+              </div>
+            </div>
+            <Reveal variant="zoom" delay={150}>
+              <div className="float-slow">
+                <WhatsAppMock copy={copy} />
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -331,7 +361,7 @@ export default async function HomePage({
           </div>
         </section>
 
-        <WeddingStory copy={copy} />
+        <ScrollCard copy={copy} />
 
         {/* Features */}
         <section id="features" className="scroll-mt-24 border-y border-[#E3D9C8] bg-[#EFE8DC]/50">
@@ -588,21 +618,21 @@ export default async function HomePage({
         </section>
 
         {/* Final CTA — the one dark maroon section */}
-        <section className="relative overflow-hidden bg-[#5C0A1E]">
+        <section className="relative overflow-hidden bg-[#14100D]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/collage/flower-shower.jpg"
             alt=""
             aria-hidden
             loading="lazy"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
+            className="hero-backdrop pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60"
           />
           <div
             className="pointer-events-none absolute inset-0"
             aria-hidden
             style={{
               background:
-                "radial-gradient(ellipse 70% 60% at 50% -10%, rgba(201,162,39,.25), transparent 60%), linear-gradient(170deg, rgba(92,10,30,.88), rgba(66,6,21,.94) 75%)",
+                "radial-gradient(ellipse 70% 60% at 50% -10%, rgba(201,162,39,.22), transparent 60%), linear-gradient(170deg, rgba(20,16,13,.82), rgba(20,16,13,.94) 75%)",
             }}
           />
           <div className="relative mx-auto max-w-3xl px-5 py-20 text-center sm:px-8 sm:py-28">
@@ -650,14 +680,14 @@ export default async function HomePage({
               aria-label="Footer"
               className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm font-medium text-[#5A5348]"
             >
-              <a href="#features" className="hover:text-[#1A1714]">{copy.nav.features}</a>
-              <Link href="/wedding-cards" className="hover:text-[#1A1714]">{copy.nav.cards}</Link>
-              <a href="#pricing" className="hover:text-[#1A1714]">{copy.nav.pricing}</a>
-              <a href="#faq" className="hover:text-[#1A1714]">{copy.nav.faq}</a>
-              <Link href={`/w/${DEMO_SLUG}`} className="hover:text-[#1A1714]">{copy.nav.demo}</Link>
-              <Link href="/couple/login" className="hover:text-[#1A1714]">Couple login</Link>
-              <Link href="/privacy" className="hover:text-[#1A1714]">Privacy</Link>
-              <Link href="/terms" className="hover:text-[#1A1714]">Terms</Link>
+              <a href="#features" className="hover:text-white">{copy.nav.features}</a>
+              <Link href="/wedding-cards" className="hover:text-white">{copy.nav.cards}</Link>
+              <a href="#pricing" className="hover:text-white">{copy.nav.pricing}</a>
+              <a href="#faq" className="hover:text-white">{copy.nav.faq}</a>
+              <Link href={`/w/${DEMO_SLUG}`} className="hover:text-white">{copy.nav.demo}</Link>
+              <Link href="/couple/login" className="hover:text-white">Couple login</Link>
+              <Link href="/privacy" className="hover:text-white">Privacy</Link>
+              <Link href="/terms" className="hover:text-white">Terms</Link>
             </nav>
           </div>
           <p className="mt-10 border-t border-[#E3D9C8] pt-6 text-xs text-[#5A5348]">
